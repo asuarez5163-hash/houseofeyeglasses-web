@@ -39,7 +39,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
-  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are computer glasses the same as blue light glasses?","acceptedAnswer":{"@type":"Answer","text":"No. Office lenses change where the lens focuses; a blue-light filter only filters part of the light. You can have both."}},{"@type":"Question","name":"Can I drive with office lenses?","acceptedAnswer":{"@type":"Answer","text":"No. They have no distance zone. Use your regular glasses to drive."}},{"@type":"Question","name":"Office lenses or progressives?","acceptedAnswer":{"@type":"Answer","text":"Progressives are one pair for everything, with a small computer zone. Office lenses give a much wider screen and reading area, but no distance. Many people own both."}}]}</script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are computer glasses the same as blue light glasses?","acceptedAnswer":{"@type":"Answer","text":"No. Office lenses change where the lens focuses; a blue-light filter only filters part of the light. You can have both."}},{"@type":"Question","name":"Can I drive with office lenses?","acceptedAnswer":{"@type":"Answer","text":"No. They have no distance zone. Use your regular glasses to drive."}},{"@type":"Question","name":"Office lenses or progressives?","acceptedAnswer":{"@type":"Answer","text":"Progressives are one pair for everything, with a small computer zone. Office lenses give a much wider screen and reading area, but no distance. Many people own both."}},{"@type":"Question","name":"Do I need office lenses if I am under 40?","acceptedAnswer":{"@type":"Answer","text":"Usually not: office lenses are for prescriptions with an ADD, which most people only need after 40. Under 40, single vision lenses with an anti-glare coating already cover the screen."}},{"@type":"Question","name":"Can I add anti-glare or a blue-light filter to office lenses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Anti-reflective and scratch-resistant coatings and a blue-light filter are chosen in the last step, the same as for any lens we make."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/"},{"@type":"ListItem","position":2,"name":"Prescription lenses","item":"https://houseofeyeglasses.com/prescription-glasses.html"},{"@type":"ListItem","position":3,"name":"Computer glasses"}]}</script>
 </head>
 <body data-page="computer-glasses">
@@ -136,6 +136,14 @@
           <h2 data-i18n="tp.computer.r4h">Computer glasses without an ADD</h2>
           <div class="tp-txt" data-i18n-html="tp.computer.r4p"><p>If your prescription has no ADD, single vision lenses already cover the screen. Add an anti-reflective coating and, if you like, a <a href="blue-light-glasses.html">blue-light filter</a>.</p></div>
         </div>
+        <div class="tp-row">
+          <h2 data-i18n="tp.computer.r5h">What your prescription needs</h2>
+          <div class="tp-txt" data-i18n-html="tp.computer.r5p"><p>We make office lenses from the prescription you already have, as long as it includes an <strong>ADD</strong>: SPH, CYL and AXIS for each eye plus the ADD, and your <a href="pd.html">pupillary distance (PD)</a>. Type the numbers or upload a photo; <a href="receta.html">here is how to read a prescription</a>. An optician checks every prescription before the lab starts.</p></div>
+        </div>
+        <div class="tp-row">
+          <h2 data-i18n="tp.computer.r6h">A desk that is easier on your eyes</h2>
+          <div class="tp-txt" data-i18n-html="tp.computer.r6p"><p>The American Academy of Ophthalmology suggests sitting about 25 inches from the screen, about an arm’s length, with the screen placed so you look slightly down, and giving your eyes a break now and then by looking at something in the distance. It also notes that computer glasses can reduce eye strain for people who work at a computer for many hours.</p><p>Source: <a href="https://www.aao.org/eye-health/tips-prevention/computer-usage" rel="noopener">American Academy of Ophthalmology, computer usage</a>.</p></div>
+        </div>
       </div>
     </section>
 
@@ -171,6 +179,14 @@
           <details class="faq-item">
             <summary><span class="faq-q" data-i18n="tp.computer.q3">Office lenses or progressives?</span><span class="faq-ico" aria-hidden="true"></span></summary>
             <div class="faq-a" data-i18n-html="tp.computer.a3">Progressives are one pair for everything, with a small computer zone. Office lenses give a much wider screen and reading area, but no distance. Many people own both.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.computer.q4">Do I need office lenses if I am under 40?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.computer.a4">Usually not: office lenses are for prescriptions with an ADD, which most people only need after 40. Under 40, <a href="single-vision-glasses.html">single vision</a> lenses with an <a href="anti-glare-glasses.html">anti-glare</a> coating already cover the screen.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.computer.q5">Can I add anti-glare or a blue-light filter to office lenses?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.computer.a5">Yes. Anti-reflective and scratch-resistant coatings and a <a href="blue-light-glasses.html">blue-light filter</a> are chosen in the last step, the same as for any lens we make.</div>
           </details>
         </div>
         <p class="tp-help offset-1"><a class="link-u" href="ayuda.html" data-i18n="tp.more.help">More answers in Help &amp; FAQ</a></p>
@@ -376,6 +392,7 @@
   <script src="js/i18n/tipo.js?v=20261127a"></script>
   <script src="js/i18n/tipo2.js?v=20261127a"></script>
   <script src="js/i18n/guias.js?v=20261127a"></script>
+  <script src="js/i18n/tipo3.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

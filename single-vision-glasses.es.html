@@ -39,7 +39,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
-  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Monofocal es lo mismo que espejuelos para lejos?","acceptedAnswer":{"@type":"Answer","text":"Monofocal quiere decir una sola graduación; puede ser para lejos o para cerca. Tu receta nos lo dice: la mayoría está escrita para lejos."}},{"@type":"Question","name":"¿Cómo sé si mi receta es monofocal?","acceptedAnswer":{"@type":"Answer","text":"Si no trae ADD, es monofocal. Nuestra guía de la receta muestra dónde está cada número."}},{"@type":"Question","name":"¿Qué grosor de lente necesito?","acceptedAnswer":{"@type":"Answer","text":"Hasta más o menos ±4, el policarbonato es suficientemente delgado. De ±4 a ±8 sugerimos alto índice 1.67 y, por encima, 1.74. Compara los materiales ."}}]}</script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Monofocal es lo mismo que espejuelos para lejos?","acceptedAnswer":{"@type":"Answer","text":"Monofocal quiere decir una sola graduación; puede ser para lejos o para cerca. Tu receta nos lo dice: la mayoría está escrita para lejos."}},{"@type":"Question","name":"¿Cómo sé si mi receta es monofocal?","acceptedAnswer":{"@type":"Answer","text":"Si no trae ADD, es monofocal. Nuestra guía de la receta muestra dónde está cada número."}},{"@type":"Question","name":"¿Qué grosor de lente necesito?","acceptedAnswer":{"@type":"Answer","text":"Hasta más o menos ±4, el policarbonato es suficientemente delgado. De ±4 a ±8 sugerimos alto índice 1.67 y, por encima, 1.74. Compara los materiales ."}},{"@type":"Question","name":"¿Puedo tener lentes de sol con receta monofocales?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elige un tinte solar en el último paso, o escoge uno de nuestros lentes de sol y cambia sus lentes por monofocales con tinte solar. Mira los lentes de sol con receta ."}},{"@type":"Question","name":"¿Cuánto tardan en llegar?","acceptedAnswer":{"@type":"Answer","text":"Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes. El envío estándar en EE. UU. es gratis y los pedidos llegan en 5 a 10 días hábiles. Mira nuestra política de envíos ."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Lentes con receta","item":"https://houseofeyeglasses.com/prescription-glasses.es.html"},{"@type":"ListItem","position":3,"name":"Espejuelos monofocales por internet"}]}</script>
 </head>
 <body data-page="single-vision-glasses">
@@ -136,6 +136,14 @@
           <h2 data-i18n="tp.single.r4h">Espejuelos de lectura hechos con tu receta</h2>
           <div class="tp-txt" data-i18n-html="tp.single.r4p"><p>Los lentes de lectura de farmacia tienen la misma graduación en los dos ojos y no corrigen astigmatismo. Si tus ojos son distintos, unos monofocales para cerca te dan espejuelos de lectura hechos con tu propia receta.</p></div>
         </div>
+        <div class="tp-row">
+          <h2 data-i18n="tp.single.r5h">Lo que necesitas para pedirlos</h2>
+          <div class="tp-txt" data-i18n-html="tp.single.r5p"><p>Tu receta vigente, con SPH, CYL y AXIS de cada ojo, y tu <a href="pd.es.html">distancia pupilar (DP)</a>. Escribe los números o sube una foto de la receta; <a href="receta.es.html">aquí te explicamos cómo leerla</a>. Un óptico revisa cada receta antes de que empiece el laboratorio. Las recetas tienen fecha de vencimiento: <a href="how-long-is-a-prescription-valid.es.html">cuánto dura una receta</a>.</p></div>
+        </div>
+        <div class="tp-row">
+          <h2 data-i18n="tp.single.r6h">Capas que vale la pena agregar</h2>
+          <div class="tp-txt" data-i18n-html="tp.single.r6p"><p>El <a href="anti-glare-glasses.es.html">antirreflejo</a> quita reflejos al manejar de noche y en las videollamadas, y la capa antirrayas mantiene el lente claro por más tiempo. Agrega un <a href="blue-light-glasses.es.html">filtro de luz azul</a> para muchas horas de pantalla, lentes <a href="photochromic-glasses.es.html">fotocromáticos</a> que se oscurecen afuera, o un tinte solar para tener <a href="sunglasses.es.html">lentes de sol con receta</a>. Los fotocromáticos y el tinte solar no se pueden combinar en un mismo par.</p></div>
+        </div>
       </div>
     </section>
 
@@ -171,6 +179,14 @@
           <details class="faq-item">
             <summary><span class="faq-q" data-i18n="tp.single.q3">¿Qué grosor de lente necesito?</span><span class="faq-ico" aria-hidden="true"></span></summary>
             <div class="faq-a" data-i18n-html="tp.single.a3">Hasta más o menos ±4, el policarbonato es suficientemente delgado. De ±4 a ±8 sugerimos alto índice 1.67 y, por encima, 1.74. <a href="lentes.es.html">Compara los materiales</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.single.q4">¿Puedo tener lentes de sol con receta monofocales?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.single.a4">Sí. Elige un tinte solar en el último paso, o escoge uno de nuestros lentes de sol y cambia sus lentes por monofocales con tinte solar. Mira los <a href="sunglasses.es.html">lentes de sol con receta</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.single.q5">¿Cuánto tardan en llegar?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.single.a5">Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes. El envío estándar en EE. UU. es gratis y los pedidos llegan en 5 a 10 días hábiles. Mira nuestra <a href="legal.html#shipping">política de envíos</a>.</div>
           </details>
         </div>
         <p class="tp-help offset-1"><a class="link-u" href="ayuda.es.html" data-i18n="tp.more.help">Más respuestas en Ayuda</a></p>
@@ -376,6 +392,7 @@
   <script src="js/i18n/tipo.js?v=20261127a"></script>
   <script src="js/i18n/tipo2.js?v=20261127a"></script>
   <script src="js/i18n/guias.js?v=20261127a"></script>
+  <script src="js/i18n/tipo3.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
