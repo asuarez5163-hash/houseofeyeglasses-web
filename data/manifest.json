@@ -1,17 +1,16 @@
 {
- "v": "2026-11-28T11:04:02Z",
- "total": 13194,
+ "v": "2026-11-28T23:02:51Z",
+ "total": 12792,
  "chunks": {
-  "men": "data/c/men.b9aa7c86.json",
-  "women": "data/c/women.1fff87bc.json",
-  "kids": "data/c/kids.73754a8e.json",
-  "sun": "data/c/sun.de110b15.json"
+  "men": "data/c/men.aba1e5aa.json",
+  "women": "data/c/women.8a215276.json",
+  "kids": "data/c/kids.583068fa.json",
+  "sun": "data/c/sun.2f503155.json"
  },
- "search": "data/s/index.bbcee6a1.json",
+ "search": "data/s/index.8d06273e.json",
  "featured": [
   "HOE-K-58",
   "HOE-W-4026",
-  "HOE-W-155",
   "HOE-M-72",
   "HOE-W-1084",
   "HOE-M-924",
@@ -20,7 +19,8 @@
   "HOE-M-3370",
   "HOE-W-1144",
   "HOE-M-3464",
-  "HOE-W-3007"
+  "HOE-W-3007",
+  "HOE-W-816"
  ],
  "facets": {
   "brand": [
@@ -29,7 +29,6 @@
    "Adidas",
    "Adidas Original",
    "Adidas Sport",
-   "Agent Provocateur by Linda Farrow",
    "Airlock",
    "Alexander McQueen",
    "Anne Klein",
@@ -38,12 +37,10 @@
    "Azzedine Alaïa",
    "BMW",
    "Balenciaga",
-   "Bally",
    "Banana Republic",
    "Bebe",
    "Berluti",
    "Bolle",
-   "Bolon",
    "Bottega Veneta",
    "Briko",
    "Bulgari",
@@ -51,7 +48,6 @@
    "Calvin Klein",
    "Calvin Klein Jeans",
    "Canada Goose",
-   "Canali",
    "Carolina Herrera",
    "Carrera",
    "Carrera Ducati",
@@ -74,10 +70,8 @@
    "Donna Karan",
    "Donna Karan New York",
    "Draper James",
-   "Dries Van Noten by Linda Farrow",
    "Dsquared2",
    "Elasta",
-   "Elie Saab",
    "Emilio Pucci",
    "Emozioni",
    "Emporio Armani",
@@ -125,19 +119,16 @@
    "Kenneth Cole New York",
    "Kenneth Cole Reaction",
    "Kenzo",
-   "Kris Van Assche by Linda Farrow",
    "L.G.R.",
    "Lacoste",
    "Levis",
    "Liz Claiborne",
    "Loewe",
    "Longchamp",
-   "Lotto",
    "Lucky Brand",
    "M Missoni",
    "MCM",
    "Maison Margiela",
-   "Maje",
    "Marc Jacobs",
    "Marc Jacobs Runway",
    "Marchon",
@@ -166,7 +157,6 @@
    "Pepe Jeans",
    "Persol",
    "Philipp Plein",
-   "Phillip Lim by Linda Farrow",
    "Pierre Cardin",
    "Polaroid",
    "Polaroid Core",
@@ -184,8 +174,6 @@
    "Rag & Bone",
    "Ralph Lauren",
    "Ralph by Ralph Lauren",
-   "Reebok",
-   "Revo",
    "Rims",
    "Roberto Cavalli",
    "Roxy",
@@ -323,10 +311,10 @@
   }
  },
  "tryon": {
-  "kids": "data/t/kids.89dd654f.json",
-  "men": "data/t/men.4134c49a.json",
-  "sun": "data/t/sun.ed8c732c.json",
-  "women": "data/t/women.d33b54a2.json"
+  "kids": "data/t/kids.a9e7b961.json",
+  "men": "data/t/men.31fa65bd.json",
+  "sun": "data/t/sun.2372836c.json",
+  "women": "data/t/women.1dac1a85.json"
  },
  "pages": 1
 }
