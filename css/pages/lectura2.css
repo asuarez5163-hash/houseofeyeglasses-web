@@ -1,0 +1,4 @@
+/* reading-glasses.html, 11/30: the table's hairlines follow the text colour (the page sits on the dark background, where the
+   dark rgba lines of lectura.css did not show). A new file: the CDN keeps lectura.css 30 days under the same ?v=. */
+.tp-table th, .tp-table td { border-bottom-color: color-mix(in srgb, currentColor 22%, transparent); }
+.tp-table tbody tr:last-child > * { border-bottom-color: color-mix(in srgb, currentColor 45%, transparent); }
