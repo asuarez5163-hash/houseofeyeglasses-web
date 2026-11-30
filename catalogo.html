@@ -54,7 +54,17 @@
       };
       var ALIAS = { sunglasses: 'sun', sun: 'sun', men: 'men', women: 'women', kids: 'kids' };
       var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
-      var srcset = function (c) { var f = 'assets/img/' + PHOTO[c][0]; return f + '.jpg 1x, ' + f + '@2x.jpg 2x'; };
+      // 11/30: width descriptors, so a phone takes the size it needs (it took the @2x, 1.2 MB, and painted it at 12 s on a slow
+      // 4G). Extra widths made from the @2x (assets/img/<file>-<w>w.jpg). sizes: a landscape photo covers a band up to ~960px
+      // wide on a phone (object-fit: cover on a tall band), a portrait one the screen width.
+      var WIDTHS = { all: [960, 1440, 1920, 2880], men: [960, 1440, 2880], women: [960, 1440, 2880], kids: [640, 960, 1920], sun: [640, 960, 1920] };
+      var srcset = function (c) {
+        var p = PHOTO[c], f = 'assets/img/' + p[0], l = WIDTHS[c].map(function (w) { return [w, f + '-' + w + 'w.jpg']; });
+        l.push([p[1], f + '.jpg'], [p[1] * 2, f + '@2x.jpg']);
+        l.sort(function (a, b) { return a[0] - b[0]; });
+        return l.map(function (x) { return x[1] + ' ' + x[0] + 'w'; }).join(', ');
+      };
+      var sizes = function (c) { return PHOTO[c][1] > PHOTO[c][2] ? '(max-width: 860px) 960px, 100vw' : '100vw'; };
       // the category of the address, by the rule of js/pages/catalogo.js (readURL + singleCat): exactly one known ?cat=, else all
       var first = 'all', seen = [];
       try {
@@ -65,7 +75,7 @@
       } catch (e) { /* no URLSearchParams: "all" */ }
       // imagesrcset alone (no href): a browser that does not know it preloads nothing, never the wrong file
       var link = document.createElement('link');
-      link.rel = 'preload'; link.as = 'image'; link.setAttribute('imagesrcset', srcset(first)); link.setAttribute('fetchpriority', 'high');
+      link.rel = 'preload'; link.as = 'image'; link.setAttribute('imagesrcset', srcset(first)); link.setAttribute('imagesizes', sizes(first)); link.setAttribute('fetchpriority', 'high');
       document.head.appendChild(link);
 
       window.hoeCatPhoto = {
@@ -78,6 +88,7 @@
             media.dataset.photo = c;
             if (p[3]) { media.style.setProperty('--cat-pos', p[3]); media.style.setProperty('--cat-pos-m', p[4]); }
             else { media.style.removeProperty('--cat-pos'); media.style.removeProperty('--cat-pos-m'); }
+            img.setAttribute('sizes', sizes(c));
             img.setAttribute('srcset', srcset(c));
           };
           var show = function () {
@@ -104,6 +115,7 @@
   <link rel="stylesheet" href="css/styles.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/catalogo.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/catalogo2.css?v=20261127a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
