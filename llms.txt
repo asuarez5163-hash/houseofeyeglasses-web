@@ -7,7 +7,7 @@ Every frame has its own page with brand, model, color code, size in millimetres,
 ## Shop
 - [All brands](https://houseofeyeglasses.com/brands.html): every brand carried, with the number of frames in stock and a page per brand
 - [All styles](https://houseofeyeglasses.com/styles.html): eyeglasses by shape, material, rim and color, with the number of frames in stock and a page per style
-- [Designer Eyeglasses Frames](https://houseofeyeglasses.com/catalogo.html): Shop designer eyeglasses frames from 150+ brands by brand, shape, material, color and size. Add prescription lenses to any frame. Free U.S. shipping.
+- [Glasses Frames: 150+ Designer Brands](https://houseofeyeglasses.com/catalogo.html): Shop glasses frames and eyeglass frames from 150+ designer brands, new and in stock. Add prescription lenses to any frame. Free U.S. shipping.
 - [Men’s Prescription Eyeglasses](https://houseofeyeglasses.com/men.html): Men’s designer frames in stock with lenses made to your prescription and free U.S. shipping. A licensed optician checks every prescription.
 - [Women’s Prescription Eyeglasses](https://houseofeyeglasses.com/women.html): Women’s designer frames in stock with lenses made to your prescription and free U.S. shipping. A licensed optician checks every prescription.
 - [Kids’ Eyeglasses](https://houseofeyeglasses.com/kids.html): Kids’ prescription eyeglasses: flexible frames for small faces with impact-resistant lenses made to the prescription, and free U.S. shipping.
