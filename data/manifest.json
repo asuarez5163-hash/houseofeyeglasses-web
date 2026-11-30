@@ -1,11 +1,11 @@
 {
- "v": "2026-11-29T23:02:47Z",
+ "v": "2026-11-30T06:28:44Z",
  "total": 13091,
  "chunks": {
-  "men": "data/c/men.7b141346.json",
-  "women": "data/c/women.da037bb5.json",
-  "kids": "data/c/kids.fb8046ca.json",
-  "sun": "data/c/sun.77cdc71c.json"
+  "men": "data/c/men.b50e59fe.json",
+  "women": "data/c/women.d2717718.json",
+  "kids": "data/c/kids.41994bc4.json",
+  "sun": "data/c/sun.78fd39fb.json"
  },
  "search": "data/s/index.e4f038a0.json",
  "featured": [
@@ -275,7 +275,7 @@
   ],
   "price": [
    37,
-   2245
+   1347
   ]
  },
  "colors": {
@@ -330,4 +330,3 @@
  },
  "pages": 1
 }
-
