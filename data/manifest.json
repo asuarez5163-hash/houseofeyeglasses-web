@@ -1,26 +1,26 @@
 {
- "v": "2026-12-03T11:02:55Z",
- "total": 12983,
+ "v": "2026-12-03T23:10:10Z",
+ "total": 13226,
  "chunks": {
-  "men": "data/c/men.ae3cfe4b.json",
-  "women": "data/c/women.398c8b5c.json",
-  "kids": "data/c/kids.27861668.json",
-  "sun": "data/c/sun.5a66766b.json"
+  "men": "data/c/men.3b0467b8.json",
+  "women": "data/c/women.23f35f86.json",
+  "kids": "data/c/kids.acc2d44d.json",
+  "sun": "data/c/sun.406b56df.json"
  },
- "search": "data/s/index.b8a5c076.json",
+ "search": "data/s/index.e8e6a0bd.json",
  "featured": [
   "HOE-K-58",
+  "HOE-M-3648",
   "HOE-W-4026",
-  "HOE-W-155",
+  "HOE-W-4598",
   "HOE-M-72",
-  "HOE-W-1084",
+  "HOE-W-155",
+  "HOE-M-896",
   "HOE-M-924",
   "HOE-W-928",
-  "HOE-M-896",
   "HOE-M-3370",
-  "HOE-W-1144",
-  "HOE-M-3464",
-  "HOE-W-3007"
+  "HOE-W-723",
+  "HOE-W-978"
  ],
  "facets": {
   "brand": [
@@ -128,6 +128,7 @@
    "Kris Van Assche by Linda Farrow",
    "L.G.R.",
    "Lacoste",
+   "Lanvin",
    "Levis",
    "Liz Claiborne",
    "Loewe",
@@ -323,10 +324,10 @@
   }
  },
  "tryon": {
-  "kids": "data/t/kids.a4c8524b.json",
-  "men": "data/t/men.2f451ebd.json",
+  "kids": "data/t/kids.3343bb2f.json",
+  "men": "data/t/men.6cdc0f10.json",
   "sun": "data/t/sun.9180c9cf.json",
-  "women": "data/t/women.73ad8458.json"
+  "women": "data/t/women.bbc22040.json"
  },
  "pages": 1
 }
