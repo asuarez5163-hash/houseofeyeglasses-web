@@ -1,13 +1,13 @@
 {
- "v": "2026-12-04T08:18:52Z",
- "total": 13226,
+ "v": "2026-12-04T11:03:46Z",
+ "total": 13186,
  "chunks": {
-  "men": "data/c/men.3f42b964.json",
-  "women": "data/c/women.b27dcdb9.json",
+  "men": "data/c/men.ae3db55e.json",
+  "women": "data/c/women.c1b92f68.json",
   "kids": "data/c/kids.94cdbc11.json",
-  "sun": "data/c/sun.406b56df.json"
+  "sun": "data/c/sun.26c6fa05.json"
  },
- "search": "data/s/index.e899816a.json",
+ "search": "data/s/index.4205b150.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -129,6 +129,7 @@
    "L.G.R.",
    "Lacoste",
    "Lanvin",
+   "Levi's",
    "Levis",
    "Liz Claiborne",
    "Loewe",
@@ -325,9 +326,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.567e02e7.json",
-  "men": "data/t/men.cc073a40.json",
+  "men": "data/t/men.c77a5aae.json",
   "sun": "data/t/sun.9180c9cf.json",
-  "women": "data/t/women.6c3faecf.json"
+  "women": "data/t/women.f758592b.json"
  },
  "pages": 1
 }
