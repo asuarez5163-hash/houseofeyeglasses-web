@@ -39,7 +39,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
-  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿De verdad funcionan los espejuelos de luz azul?","acceptedAnswer":{"@type":"Answer","text":"Sí filtran parte de la luz azul-violeta de las pantallas. Si eso alivia el cansancio visual varía de persona a persona: los doctores de la vista señalan que importan más los descansos, parpadear y tener la receta correcta. Ofrecemos el filtro como una opción de comodidad."}},{"@type":"Question","name":"¿Puedo pedirlos sin receta?","acceptedAnswer":{"@type":"Answer","text":"Hoy el filtro de luz azul se hace con lentes con receta."}},{"@type":"Question","name":"¿El filtro cambia el color del lente?","acceptedAnswer":{"@type":"Answer","text":"Los lentes con filtro de luz azul pueden mostrar un tinte muy leve o un reflejo azulado. En el uso diario es sutil."}}]}</script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿De verdad funcionan los espejuelos de luz azul?","acceptedAnswer":{"@type":"Answer","text":"Sí filtran parte de la luz azul-violeta de las pantallas. Si eso alivia el cansancio visual varía de persona a persona: los doctores de la vista señalan que importan más los descansos, parpadear y tener la receta correcta. Ofrecemos el filtro como una opción de comodidad."}},{"@type":"Question","name":"¿Puedo pedirlos sin receta?","acceptedAnswer":{"@type":"Answer","text":"Hoy el filtro de luz azul se hace con lentes con receta."}},{"@type":"Question","name":"¿El filtro cambia el color del lente?","acceptedAnswer":{"@type":"Answer","text":"Los lentes con filtro de luz azul pueden mostrar un tinte muy leve o un reflejo azulado. En el uso diario es sutil."}},{"@type":"Question","name":"¿Puedo pedir espejuelos de luz azul con mi receta?","acceptedAnswer":{"@type":"Answer","text":"Sí. El filtro de luz azul se agrega a los lentes con receta que hacemos: monofocales, progresivos o de oficina, en cualquier armazón de la tienda. Lo agregas en el último paso, con tu receta."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Lentes con receta","item":"https://houseofeyeglasses.com/prescription-glasses.es.html"},{"@type":"ListItem","position":3,"name":"Espejuelos con filtro de luz azul"}]}</script>
 </head>
 <body data-page="blue-light-glasses">
@@ -171,6 +171,10 @@
           <details class="faq-item">
             <summary><span class="faq-q" data-i18n="tp.blue.q3">¿El filtro cambia el color del lente?</span><span class="faq-ico" aria-hidden="true"></span></summary>
             <div class="faq-a" data-i18n-html="tp.blue.a3">Los lentes con filtro de luz azul pueden mostrar un tinte muy leve o un reflejo azulado. En el uso diario es sutil.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="f3.blue.rx.q">¿Puedo pedir espejuelos de luz azul con mi receta?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="f3.blue.rx.a">Sí. El filtro de luz azul se agrega a los lentes con receta que hacemos: monofocales, progresivos o de oficina, en cualquier armazón de la tienda. Lo agregas en el último paso, con tu receta.</div>
           </details>
         </div>
         <p class="tp-help offset-1"><a class="link-u" href="ayuda.es.html" data-i18n="tp.more.help">Más respuestas en Ayuda</a></p>
@@ -381,6 +385,7 @@
   <script src="js/i18n/guias.js?v=20261127a"></script>
   <script src="js/i18n/guias2.js?v=20261127a"></script>
   <script src="js/i18n/lectura.js?v=20261127a"></script>
+  <script src="js/i18n/fijas3.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

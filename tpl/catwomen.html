@@ -28,6 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/categoria.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/ayuda.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261127a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
@@ -37,6 +38,8 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which frame shape suits my face?","acceptedAnswer":{"@type":"Answer","text":"Choose a frame that contrasts with the lines of your face: angles for a round face, curves for a square one. The frame should be about as wide as the widest part of your face. Our face shape guide goes through each shape, and the style quiz suggests three."}},{"@type":"Question","name":"What size frames should I get?","acceptedAnswer":{"@type":"Answer","text":"Look inside the left arm of a pair that fits you well: three numbers, like 52-18-140, are the lens width, the bridge and the temple length in millimeters. Each frame here lists its own measurements, so compare them. Our fit guide turns those numbers into a size, or measures your face with a card if you have no glasses."}},{"@type":"Question","name":"Can I get prescription lenses in any of these frames?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every frame on this page can be made with single-vision , progressive or computer lenses, clear or as prescription sunglasses . You add your prescription in four short steps, and an optician checks every prescription before the lab starts."}},{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Standard U.S. shipping is free and the estimated delivery time is 5–10 business days. Prescription lenses are made to order, so they need lab time before they ship. See the shipping policy ."}},{"@type":"Question","name":"Can I return them?","acceptedAnswer":{"@type":"Answer","text":"Frames bought without prescription lenses can be returned within 30 days, unworn. Prescription lenses are made for you, so they cannot be returned once the lab starts; if we made a mistake, we remake them free. Details in the returns policy ."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/"},{"@type":"ListItem","position":2,"name":"Women’s glasses frames"}]}</script>
 </head>
 <body data-page="women">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -111,7 +114,7 @@
       <div class="cp-hero__veil" aria-hidden="true"></div>
       <div class="cp-hero__copy">
         <p class="kicker" data-i18n="catpage.kicker">Shop</p>
-        <h1 id="cp-title" class="display" data-i18n="catpage.women.title">Women’s Glasses</h1>
+        <h1 id="cp-title" class="display" data-i18n="catpage.women.title">Women’s glasses frames</h1>
         <p class="lead" data-i18n="catpage.women.lead">Frames in acetate and metal, from cat-eye to round, made to your prescription and checked by an optician before they ship.</p>
       </div>
     </section>
@@ -159,6 +162,38 @@
             <span class="tool-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></span>
           </a></li>
         </ul>
+      </div>
+    </section>
+    <!-- 12/07 questions people ask before buying (build.py turns these .faq-item blocks into the questions schema) -->
+    <section class="sec tp-faq cp-faq" aria-labelledby="cp-faq-title">
+      <div class="wrap">
+        <div class="page-head offset-1" data-reveal-self>
+          <p class="kicker" data-i18n="tp.faq.kicker">Questions</p>
+          <h2 id="cp-faq-title" data-i18n="tp.faq.title">Good to know</h2>
+        </div>
+        <div class="faq offset-1">
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cp3.shape.q">Which frame shape suits my face?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cp3.shape.a">Choose a frame that contrasts with the lines of your face: angles for a round face, curves for a square one. The frame should be about as wide as the widest part of your face. Our <a href="face-shape-guide.html">face shape guide</a> goes through each shape, and the <a href="quiz.html">style quiz</a> suggests three.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cp3.size.q">What size frames should I get?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cp3.size.a">Look inside the left arm of a pair that fits you well: three numbers, like 52-18-140, are the lens width, the bridge and the temple length in millimeters. Each frame here lists its own measurements, so compare them. Our <a href="talla.html">fit guide</a> turns those numbers into a size, or measures your face with a card if you have no glasses.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cp3.rx.q">Can I get prescription lenses in any of these frames?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cp3.rx.a">Yes. Every frame on this page can be made with <a href="single-vision-glasses.html">single-vision</a>, <a href="progressive-glasses.html">progressive</a> or <a href="computer-glasses.html">computer</a> lenses, clear or as <a href="sunglasses.html">prescription sunglasses</a>. You add your prescription in four short steps, and an optician checks every prescription before the lab starts.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.rx.q3">How long does delivery take?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.rx.a3">Standard U.S. shipping is free and the estimated delivery time is 5–10 business days. Prescription lenses are made to order, so they need lab time before they ship. See the <a href="legal.html#shipping">shipping policy</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="tp.rx.q4">Can I return them?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="tp.rx.a4">Frames bought without prescription lenses can be returned within 30 days, unworn. Prescription lenses are made for you, so they cannot be returned once the lab starts; if we made a mistake, we remake them free. Details in the <a href="legal.html#returns">returns policy</a>.</div>
+          </details>
+        </div>
+        <p class="tp-help offset-1"><a class="link-u" href="ayuda.html" data-i18n="tp.more.help">More answers in Help &amp; FAQ</a></p>
       </div>
     </section>
   </main>
@@ -320,6 +355,8 @@
   <script src="js/i18n.js?v=20261127a"></script>
   <script src="js/i18n/categoria.js?v=20261127a"></script>
   <script src="js/i18n/categoria2.js?v=20261127a"></script>
+  <script src="js/i18n/tipo.js?v=20261127a"></script>
+  <script src="js/i18n/categoria3.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
