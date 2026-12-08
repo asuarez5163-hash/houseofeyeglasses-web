@@ -41,7 +41,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
-  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué graduación de lectura necesito?","acceptedAnswer":{"@type":"Answer","text":"Te lo dice un examen de la vista, y cada ojo puede necesitar una distinta. Como guía aproximada, la AAO estima unas +1.25 a los 44 años, sumando +0.25 cada dos años (+2.00 a los 50)."}},{"@type":"Question","name":"¿Los espejuelos de lectura pueden corregir el astigmatismo?","acceptedAnswer":{"@type":"Answer","text":"Sí, cuando se hacen con tu receta. Si tu receta de lectura trae CYL y AXIS, hacemos los lentes con esos números, para cada ojo."}},{"@type":"Question","name":"¿Los espejuelos de lectura son lo mismo que los progresivos?","acceptedAnswer":{"@type":"Answer","text":"No. Los de lectura están ajustados solo para cerca. Los progresivos cambian de graduación poco a poco de arriba hacia abajo, sin línea, así que ves de lejos, en la computadora y de cerca con un solo par. Mira los espejuelos progresivos ."}},{"@type":"Question","name":"¿Venden lentes de lectura sin receta?","acceptedAnswer":{"@type":"Answer","text":"No. Hacemos los lentes de lectura con tu receta. Nuestros lentes sin graduación no tienen corrección: son transparentes, por estilo o con filtro de luz azul."}}]}</script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué graduación de lectura necesito?","acceptedAnswer":{"@type":"Answer","text":"Te lo dice un examen de la vista, y cada ojo puede necesitar una distinta. Como guía aproximada, la AAO estima unas +1.25 a los 44 años, sumando +0.25 cada dos años (+2.00 a los 50)."}},{"@type":"Question","name":"¿Los espejuelos de lectura pueden corregir el astigmatismo?","acceptedAnswer":{"@type":"Answer","text":"Sí, cuando se hacen con tu receta. Si tu receta de lectura trae CYL y AXIS, hacemos los lentes con esos números, para cada ojo."}},{"@type":"Question","name":"¿Los espejuelos de lectura son lo mismo que los progresivos?","acceptedAnswer":{"@type":"Answer","text":"No. Los de lectura están ajustados solo para cerca. Los progresivos cambian de graduación poco a poco de arriba hacia abajo, sin línea, así que ves de lejos, en la computadora y de cerca con un solo par. Mira los espejuelos progresivos ."}},{"@type":"Question","name":"¿Venden lentes de lectura sin receta?","acceptedAnswer":{"@type":"Answer","text":"No. Hacemos los lentes de lectura con tu receta. Nuestros lentes sin graduación no tienen corrección: son transparentes, por estilo o con filtro de luz azul."}},{"@type":"Question","name":"¿House of Eyeglasses vende espejuelos de lectura?","acceptedAnswer":{"@type":"Answer","text":"Sí, hechos con tu receta: lentes monofocales ajustados para cerca, cada ojo con su graduación, en cualquiera de nuestros armazones de marca. No vendemos lectores ya hechos. Si también necesitas ver de lejos o en la computadora, mira los espejuelos progresivos ."}},{"@type":"Question","name":"¿Cuánto tardan en llegar los espejuelos de lectura con receta?","acceptedAnswer":{"@type":"Answer","text":"Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes, y luego llegan en 5–10 días hábiles. El envío estándar en EE. UU. es gratis y recibes un número de rastreo por correo cuando sale tu pedido."}},{"@type":"Question","name":"¿Puedo devolver espejuelos de lectura con receta?","acceptedAnswer":{"@type":"Answer","text":"Los lentes con receta se hacen para ti, así que no se pueden devolver una vez empezada la fabricación. Si cometimos un error con tu receta, rehacemos los lentes sin costo ( política de devoluciones )."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Lentes con receta","item":"https://houseofeyeglasses.com/prescription-glasses.es.html"},{"@type":"ListItem","position":3,"name":"Espejuelos de lectura hechos con tu receta"}]}</script>
 </head>
 <body data-page="reading-glasses">
@@ -190,6 +190,18 @@
             <summary><span class="faq-q" data-i18n="tp.reading.q4">¿Venden lentes de lectura sin receta?</span><span class="faq-ico" aria-hidden="true"></span></summary>
             <div class="faq-a" data-i18n-html="tp.reading.a4">No. Hacemos los lentes de lectura con tu receta. Nuestros lentes sin graduación no tienen corrección: son transparentes, por estilo o con filtro de luz azul.</div>
           </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s8.reading.q">¿House of Eyeglasses vende espejuelos de lectura?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s8.reading.a">Sí, hechos con tu receta: lentes monofocales ajustados para cerca, cada ojo con su graduación, en cualquiera de nuestros armazones de marca. No vendemos lectores ya hechos. Si también necesitas ver de lejos o en la computadora, mira los <a href="progressive-glasses.es.html">espejuelos progresivos</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s8.ship.q.reading">¿Cuánto tardan en llegar los espejuelos de lectura con receta?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s7.ship.a">Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes, y luego llegan en 5–10 días hábiles. El envío estándar en EE. UU. es gratis y recibes un número de rastreo por correo cuando sale tu pedido.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s8.reading.ret.q">¿Puedo devolver espejuelos de lectura con receta?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s7.prog.ret.a">Los lentes con receta se hacen para ti, así que no se pueden devolver una vez empezada la fabricación. Si cometimos un error con tu receta, rehacemos los lentes sin costo (<a href="legal.html#returns">política de devoluciones</a>).</div>
+          </details>
         </div>
         <p class="tp-help offset-1"><a class="link-u" href="ayuda.es.html" data-i18n="tp.more.help">Más respuestas en Ayuda</a></p>
       </div>
@@ -214,6 +226,7 @@
           <li><a href="anti-glare-glasses.es.html"><span data-i18n="tp.n.ar">Espejuelos antirreflejo</span></a></li>
           <li><a href="polycarbonate-lenses.es.html"><span data-i18n="tp.n.poly">Lentes de policarbonato</span></a></li>
       </ul>
+      <p class="tp-help offset-1"><span data-i18n="s7.links.lead">Compra en House of Eyeglasses:</span> <a class="link-u" href="prescription-glasses.es.html" data-i18n="s8.links.rx">Espejuelos con receta de House of Eyeglasses</a> · <a class="link-u" href="progressive-glasses.es.html" data-i18n="s7.links.prog">Espejuelos progresivos de House of Eyeglasses</a></p>
     </section>
 
     <!-- the eye care guides (11/16, js/i18n/guias.js) -->
@@ -400,6 +413,8 @@
   <script src="js/i18n/guias2.js?v=20261127a"></script>
   <script src="js/i18n/tipo3.js?v=20261127a"></script>
   <script src="js/i18n/lectura.js?v=20261127a"></script>
+  <script src="js/i18n/seo1207.js?v=20261127a"></script>
+  <script src="js/i18n/seo1208.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
