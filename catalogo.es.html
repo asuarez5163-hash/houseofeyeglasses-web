@@ -116,6 +116,7 @@
   <link rel="stylesheet" href="css/pages/catalogo.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261127a">
   <link rel="stylesheet" href="css/pages/catalogo2.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/ayuda.css?v=20261127a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -124,6 +125,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Sus armazones de diseñador son nuevos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada armazón de este sitio es nuevo, está fotografiado tal cual es y está físicamente en existencia, de más de 150 marcas de diseñador. Cada armazón trae su medida en milímetros, para que lo compares con unos que te queden bien ( encuentra tu talla )."}},{"@type":"Question","name":"¿Puedo comprar el armazón sin lentes graduados?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elige Sin graduación: el armazón viene con sus propios lentes transparentes y sus tratamientos, tal como llega. Los armazones comprados sin lentes graduados se pueden devolver sin usar, en su empaque original, dentro de los 30 días de la entrega ( política de devoluciones )."}},{"@type":"Question","name":"¿Cómo pido lentes graduados para un armazón por internet?","acceptedAnswer":{"@type":"Answer","text":"Elige un armazón, escoge lentes monofocales, progresivos o de oficina y danos tu receta (escríbela o sube una foto) en cuatro pasos cortos. Un óptico revisa cada receta antes de que empiece el laboratorio. Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes, y luego llegan en 5–10 días hábiles; el envío estándar en EE. UU. es gratis ( cómo funcionan los espejuelos graduados aquí )."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Armazones de espejuelos"}]}</script>
 </head>
 <body data-page="catalogo">
@@ -274,12 +276,35 @@
         <div class="tp-rows offset-1">
         <div class="tp-row">
           <h2 id="cat2-h" data-i18n="cat2.r1h">Armazones de más de 150 marcas de diseñador</h2>
-          <div class="tp-txt" data-i18n-html="cat2.r1p"><p>Todos los armazones son nuevos y están en existencia, de más de 150 marcas de diseñador. Mira armazones para <a href="men.es.html">hombre</a>, <a href="women.es.html">mujer</a> y <a href="kids.es.html">niños</a> y <a href="sunglasses.es.html">lentes de sol</a>, o busca <a href="brands.html">por marca</a> y <a href="styles.html">por estilo</a>. Cada armazón trae su medida en milímetros, y puedes <a href="talla.es.html">encontrar tu talla</a> con los espejuelos que ya tienes.</p></div>
+          <div class="tp-txt" data-i18n-html="cat2.r1p"><p>Todos los armazones son nuevos y están en existencia, de más de 150 marcas de diseñador. Mira armazones para <a href="men.es.html">hombre</a>, <a href="women.es.html">mujer</a> y <a href="kids.es.html">niños</a> y <a href="sunglasses.es.html">lentes de sol</a>, o busca <a href="brands.html">por marca</a> y <a href="styles.html">por estilo</a>. Cada armazón trae su medida en milímetros, y puedes <a href="talla.es.html">encontrar tu talla</a> con los espejuelos que ya tienes. Para una talla más grande, mira nuestros <a href="extra-wide-glasses.html">armazones extra anchos</a>.</p></div>
         </div>
         <div class="tp-row">
           <h2 data-i18n="cat2.r2h">Agrega lentes graduados a cualquier armazón</h2>
           <div class="tp-txt" data-i18n-html="cat2.r2p"><p>Elige lentes <a href="single-vision-glasses.es.html">monofocales</a>, <a href="progressive-glasses.es.html">progresivos</a> o <a href="computer-glasses.es.html">de oficina</a>, o haz de cualquier armazón unos <a href="reading-glasses.es.html">espejuelos de lectura</a>, en <a href="polycarbonate-lenses.es.html">policarbonato</a> o <a href="high-index-lenses.es.html">alto índice 1.67 y 1.74</a>, con <a href="anti-glare-glasses.es.html">antirreflejo</a>, <a href="blue-light-glasses.es.html">filtro de luz azul</a> o <a href="photochromic-glasses.es.html">fotocromáticos</a>. Agregas tu receta en cuatro pasos cortos y un óptico revisa cada receta. El envío estándar en EE. UU. es gratis. <a href="prescription-glasses.es.html">Cómo funcionan los espejuelos graduados aquí</a>.</p></div>
         </div>
+        </div>
+      </div>
+    </section>
+    <!-- 12/09 questions about buying frames here (build.py turns these .faq-item blocks into the questions schema; js/i18n/seo1209.js) -->
+    <section class="sec tp-faq cp-faq" aria-labelledby="cat9-faq-title">
+      <div class="wrap">
+        <div class="page-head offset-1" data-reveal-self>
+          <p class="kicker" data-i18n="s9.faq.kicker">Preguntas</p>
+          <h2 id="cat9-faq-title" data-i18n="s9.faq.title">Comprar armazones de espejuelos por internet</h2>
+        </div>
+        <div class="faq offset-1">
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.new.q">¿Sus armazones de diseñador son nuevos?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.new.a">Sí. Cada armazón de este sitio es nuevo, está fotografiado tal cual es y está físicamente en existencia, de más de 150 marcas de diseñador. Cada armazón trae su medida en milímetros, para que lo compares con unos que te queden bien (<a href="talla.es.html">encuentra tu talla</a>).</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.frame.q">¿Puedo comprar el armazón sin lentes graduados?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.frame.a">Sí. Elige Sin graduación: el armazón viene con sus propios lentes transparentes y sus tratamientos, tal como llega. Los armazones comprados sin lentes graduados se pueden devolver sin usar, en su empaque original, dentro de los 30 días de la entrega (<a href="legal.html#returns">política de devoluciones</a>).</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.rx.q">¿Cómo pido lentes graduados para un armazón por internet?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.rx.a">Elige un armazón, escoge lentes monofocales, progresivos o de oficina y danos tu receta (escríbela o sube una foto) en cuatro pasos cortos. Un óptico revisa cada receta antes de que empiece el laboratorio. Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes, y luego llegan en 5–10 días hábiles; el envío estándar en EE. UU. es gratis (<a href="prescription-glasses.es.html">cómo funcionan los espejuelos graduados aquí</a>).</div>
+          </details>
         </div>
       </div>
     </section>
@@ -442,6 +467,7 @@
   <script src="js/i18n.js?v=20261127a"></script>
   <script src="js/i18n/catalogo.js?v=20261127a"></script>
   <script src="js/i18n/catalogo2.js?v=20261127a"></script>
+  <script src="js/i18n/seo1209.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
