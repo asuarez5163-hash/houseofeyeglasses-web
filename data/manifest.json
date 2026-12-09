@@ -1,8 +1,8 @@
 {
- "v": "2026-12-08T23:03:54Z",
+ "v": "2026-12-09T02:13:23Z",
  "total": 12832,
  "chunks": {
-  "men": "data/c/men.8698fa5b.json",
+  "men": "data/c/men.90507588.json",
   "women": "data/c/women.11eeaa9e.json",
   "kids": "data/c/kids.61ab4f05.json",
   "sun": "data/c/sun.181f994d.json"
@@ -276,7 +276,7 @@
    "other"
   ],
   "price": [
-   46,
+   2,
    1303
   ]
  },
