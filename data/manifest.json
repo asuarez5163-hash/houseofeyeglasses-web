@@ -1,13 +1,13 @@
 {
- "v": "2026-12-10T23:03:41Z",
+ "v": "2026-12-11T07:34:47Z",
  "total": 12680,
  "chunks": {
-  "men": "data/c/men.d7dd12e4.json",
-  "women": "data/c/women.d6f15989.json",
+  "men": "data/c/men.c1f730bb.json",
+  "women": "data/c/women.6e60a88a.json",
   "kids": "data/c/kids.b9b7b14b.json",
   "sun": "data/c/sun.7494cd34.json"
  },
- "search": "data/s/index.870a02ec.json",
+ "search": "data/s/index.9a3b9991.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -326,10 +326,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.68426fed.json",
-  "men": "data/t/men.baf0d06c.json",
+  "men": "data/t/men.d3176ee9.json",
   "sun": "data/t/sun.efcf7624.json",
-  "women": "data/t/women.ba5d4313.json"
+  "women": "data/t/women.9358ddfe.json"
  },
  "pages": 1
 }
-
