@@ -1,13 +1,13 @@
 {
- "v": "2026-12-14T17:38:12Z",
- "total": 12631,
+ "v": "2026-12-14T23:03:14Z",
+ "total": 12536,
  "chunks": {
-  "men": "data/c/men.8f89396d.json",
-  "women": "data/c/women.2b3e122c.json",
-  "kids": "data/c/kids.ac000224.json",
-  "sun": "data/c/sun.5e3dbb44.json"
+  "men": "data/c/men.4efe6d2a.json",
+  "women": "data/c/women.e7a45aa2.json",
+  "kids": "data/c/kids.cc54ce84.json",
+  "sun": "data/c/sun.a52616a6.json"
  },
- "search": "data/s/index.760e77ae.json",
+ "search": "data/s/index.d20a91c0.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -277,7 +277,7 @@
   ],
   "price": [
    53,
-   1313
+   997
   ]
  },
  "colors": {
@@ -326,9 +326,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.68426fed.json",
-  "men": "data/t/men.a2782898.json",
+  "men": "data/t/men.e8813b95.json",
   "sun": "data/t/sun.efcf7624.json",
-  "women": "data/t/women.b538ccda.json"
+  "women": "data/t/women.1cf7426d.json"
  },
  "pages": 1
 }
