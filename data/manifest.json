@@ -1,5 +1,5 @@
 {
- "v": "2026-12-15T07:33:39Z",
+ "v": "2026-12-15T07:55:51Z",
  "total": 12509,
  "chunks": {
   "men": "data/c/men.9200accf.json",
@@ -328,7 +328,7 @@
   "kids": "data/t/kids.68426fed.json",
   "men": "data/t/men.27c038b0.json",
   "sun": "data/t/sun.efcf7624.json",
-  "women": "data/t/women.6fdbfe19.json"
+  "women": "data/t/women.72ffa43c.json"
  },
  "pages": 1
 }
