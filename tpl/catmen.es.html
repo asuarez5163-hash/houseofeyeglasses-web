@@ -109,7 +109,12 @@
     <!-- the photo owns the top of the page; the headline sits on the diffuse side -->
     <section class="cp-hero grain" aria-labelledby="cp-title" style="--media-pos: 50% 30%; width: 100%; min-width: 0">
       <div class="cp-hero__media" data-gs-trigger>
-        <img src="assets/img/foto-hombre-grande.webp" srcset="assets/img/foto-hombre-grande-960w.webp 960w, assets/img/foto-hombre-grande-1440w.webp 1440w, assets/img/foto-hombre-grande.webp 1800w, assets/img/foto-hombre-grande-2880w.webp 2880w, assets/img/foto-hombre-grande@2x.webp 3600w" sizes="(max-width: 860px) 600px, 100vw" width="1800" height="1200" alt="" fetchpriority="high" decoding="async" data-gs="parallax">
+        <picture style="display:contents">
+          <source media="(max-width: 500px) and (max-aspect-ratio: 3/5)" type="image/avif" srcset="assets/img/foto-hombre-grande-phone.avif" width="1040" height="1200">
+          <source media="(max-width: 500px) and (max-aspect-ratio: 3/5)" type="image/webp" srcset="assets/img/foto-hombre-grande-phone.webp" width="1040" height="1200">
+          <source type="image/avif" srcset="assets/img/foto-hombre-grande-960w.avif 960w, assets/img/foto-hombre-grande-1440w.avif 1440w, assets/img/foto-hombre-grande.avif 1800w, assets/img/foto-hombre-grande-2880w.avif 2880w, assets/img/foto-hombre-grande@2x.avif 3600w" sizes="(max-width: 860px) 600px, 100vw">
+          <img src="assets/img/foto-hombre-grande.webp" srcset="assets/img/foto-hombre-grande-960w.webp 960w, assets/img/foto-hombre-grande-1440w.webp 1440w, assets/img/foto-hombre-grande.webp 1800w, assets/img/foto-hombre-grande-2880w.webp 2880w, assets/img/foto-hombre-grande@2x.webp 3600w" sizes="(max-width: 860px) 600px, 100vw" width="1800" height="1200" alt="" fetchpriority="high" decoding="async" data-gs="parallax">
+        </picture>
       </div>
       <div class="cp-hero__veil" aria-hidden="true"></div>
       <div class="cp-hero__copy">

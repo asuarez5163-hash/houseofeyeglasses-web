@@ -104,6 +104,23 @@
   <!-- ============ MAIN ============ -->
 <main id="main">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"OnlineStore","@id":"https://houseofeyeglasses.com/#store","name":"House of Eyeglasses","alternateName":["houseofeyeglasses.com","houseofeyeglasses","House of Eyeglasses LLC"],"legalName":"House of Eyeglasses LLC","url":"https://houseofeyeglasses.com/","logo":"https://houseofeyeglasses.com/assets/brand/favicon-192.png","image":"https://houseofeyeglasses.com/assets/brand/og-image.jpg","description":"House of Eyeglasses is an online eyeglasses store based in Florida: new, in-stock designer frames from more than 150 brands, with single vision, progressive and office lenses made to your prescription. Free standard shipping in the USA.","email":"amm@houseofeyeglasses.com","telephone":"+1-786-316-6252","address":{"@type":"PostalAddress","addressRegion":"FL","addressCountry":"US"},"areaServed":"US","sameAs":["https://www.instagram.com/houseof.eyeglasses/","https://www.facebook.com/1435986029590321","https://www.facebook.com/p/House-of-Eyeglasses-61596408475959/","https://www.tiktok.com/@houseofeyeglasses","https://www.youtube.com/channel/UCtgRhVhlfF3bFtDdITpBTww","https://www.threads.com/@houseof.eyeglasses","https://www.trustpilot.com/review/houseofeyeglasses.com","https://www.yelp.com/biz/house-of-eyeglasses-tampa","https://www.bbb.org/us/fl/tampa/profile/optician/house-of-eyeglasses-llc-0653-90467204","https://maps.apple.com/place?place-id=IB393C0AA69432071","https://www.pinterest.com/asuarez5163/","https://www.linkedin.com/company/houseofeyeglasses"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Designer eyeglasses, sunglasses and prescription lenses","itemListElement":[{"@type":"OfferCatalog","name":"Men’s eyeglasses","url":"https://houseofeyeglasses.com/men.html"},{"@type":"OfferCatalog","name":"Women’s eyeglasses","url":"https://houseofeyeglasses.com/women.html"},{"@type":"OfferCatalog","name":"Kids’ eyeglasses","url":"https://houseofeyeglasses.com/kids.html"},{"@type":"OfferCatalog","name":"Sunglasses","url":"https://houseofeyeglasses.com/sunglasses.html"},{"@type":"OfferCatalog","name":"Prescription glasses","url":"https://houseofeyeglasses.com/prescription-glasses.html"},{"@type":"OfferCatalog","name":"Prescription reading glasses","url":"https://houseofeyeglasses.com/reading-glasses.html"}]}},{"@type":"WebSite","@id":"https://houseofeyeglasses.com/#site","url":"https://houseofeyeglasses.com/","name":"House of Eyeglasses","alternateName":["houseofeyeglasses.com","houseofeyeglasses"],"publisher":{"@id":"https://houseofeyeglasses.com/#store"}}]}</script>
+    <!-- 12/16 · load choreography in CSS: the same moves and times js/main.js had (veil, kicker, headline out of its mask, lead,
+         buttons), but they start with the first paint instead of waiting for GSAP and the web fonts (the lead took 2.8 s to show on a
+         slow phone). The script swaps html.intro (head.html) for html.entra, so main.js finds nothing left to do. -->
+    <style>
+      .entra .hero-veil { animation: ent-velo .9s cubic-bezier(.215, .61, .355, 1) backwards; }
+      .entra .hero-text > * { animation: ent-sube .8s cubic-bezier(.16, 1, .3, 1) backwards; }
+      .entra .hero-text > .kicker { --y: 0; animation-duration: .6s; animation-delay: .1s; }
+      .entra .hero-text > h1 { animation: ent-titular 1s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+      .entra .hero-text > .hero-lead { animation-delay: .3s; }
+      .entra .hero-text > .hero-actions { --y: 12px; animation-delay: .45s; }
+      .entra .hero-scroll { animation: ent-velo .6s ease-out .8s backwards; }
+      @keyframes ent-velo { from { opacity: 0; } }
+      @keyframes ent-sube { from { opacity: 0; transform: translateY(var(--y, 16px)); } }
+      @keyframes ent-titular { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -12% 0); } }
+    </style>
+    <script>(function (c) { if (c.contains('intro')) { c.remove('intro'); c.add('entra'); try { sessionStorage.setItem('hoe-intro', '1'); } catch (e) {} } })(document.documentElement.classList);</script>
+
     <!-- 1 · HERO: the owner's model full screen, the headline on the diffuse side, one primary button -->
     <section class="hero grain" aria-labelledby="hero-title">
       <div class="hero-media">

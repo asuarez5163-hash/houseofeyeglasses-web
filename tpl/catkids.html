@@ -109,7 +109,10 @@
     <!-- the photo owns the top of the page; the headline sits on the diffuse side -->
     <section class="cp-hero grain" aria-labelledby="cp-title" style="--media-pos: 50% 30%; width: 100%; min-width: 0">
       <div class="cp-hero__media" data-gs-trigger>
-        <img src="assets/img/foto-ninos-retrato.webp" srcset="assets/img/foto-ninos-retrato-640w.webp 640w, assets/img/foto-ninos-retrato-960w.webp 960w, assets/img/foto-ninos-retrato.webp 1200w, assets/img/foto-ninos-retrato-1920w.webp 1920w, assets/img/foto-ninos-retrato@2x.webp 2400w" sizes="100vw" width="1200" height="1800" alt="" fetchpriority="high" decoding="async" data-gs="parallax">
+        <picture style="display:contents">
+          <source type="image/avif" srcset="assets/img/foto-ninos-retrato-640w.avif 640w, assets/img/foto-ninos-retrato-960w.avif 960w, assets/img/foto-ninos-retrato.avif 1200w, assets/img/foto-ninos-retrato-1920w.avif 1920w, assets/img/foto-ninos-retrato@2x.avif 2400w" sizes="100vw">
+          <img src="assets/img/foto-ninos-retrato.webp" srcset="assets/img/foto-ninos-retrato-640w.webp 640w, assets/img/foto-ninos-retrato-960w.webp 960w, assets/img/foto-ninos-retrato.webp 1200w, assets/img/foto-ninos-retrato-1920w.webp 1920w, assets/img/foto-ninos-retrato@2x.webp 2400w" sizes="100vw" width="1200" height="1800" alt="" fetchpriority="high" decoding="async" data-gs="parallax">
+        </picture>
       </div>
       <div class="cp-hero__veil" aria-hidden="true"></div>
       <div class="cp-hero__copy">
