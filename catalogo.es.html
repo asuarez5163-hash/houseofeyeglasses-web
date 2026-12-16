@@ -58,9 +58,12 @@
       // 4G). Extra widths made from the @2x (assets/img/<file>-<w>w.jpg). sizes: a landscape photo covers a band up to ~960px
       // wide on a phone (object-fit: cover on a tall band), a portrait one the screen width.
       var WIDTHS = { all: [960, 1440, 1920, 2880], men: [960, 1440, 2880], women: [960, 1440, 2880], kids: [640, 960, 1920], sun: [640, 960, 1920] };
-      var srcset = function (c) {
-        var p = PHOTO[c], f = 'assets/img/' + p[0], l = WIDTHS[c].map(function (w) { return [w, f + '-' + w + 'w.jpg']; });
-        l.push([p[1], f + '.jpg'], [p[1] * 2, f + '@2x.jpg']);
+      // 12/16: AVIF first, WebP for the browsers without it, and for a phone held upright the centre of a landscape photo alone
+      // (<file>-phone.avif, the part it shows): the photo of "All frames" went from 292 KB to 40-odd (3.9 s on a slow phone).
+      var PHONE = { all: 1, men: 1, women: 1 }, TEL = '(max-width: 500px) and (max-aspect-ratio: 3/5)';   // = the media of the first <source>
+      var srcset = function (c, ext) {
+        var p = PHOTO[c], f = 'assets/img/' + p[0], l = WIDTHS[c].map(function (w) { return [w, f + '-' + w + 'w.' + ext]; });
+        l.push([p[1], f + '.' + ext], [p[1] * 2, f + '@2x.' + ext]);
         l.sort(function (a, b) { return a[0] - b[0]; });
         return l.map(function (x) { return x[1] + ' ' + x[0] + 'w'; }).join(', ');
       };
@@ -73,23 +76,35 @@
         });
         if (seen.length === 1) first = seen[0];
       } catch (e) { /* no URLSearchParams: "all" */ }
-      // imagesrcset alone (no href): a browser that does not know it preloads nothing, never the wrong file
-      var link = document.createElement('link');
-      link.rel = 'preload'; link.as = 'image'; link.setAttribute('imagesrcset', srcset(first)); link.setAttribute('imagesizes', sizes(first)); link.setAttribute('fetchpriority', 'high');
-      document.head.appendChild(link);
+      // imagesrcset alone (no href): a browser that does not know it preloads nothing, never the wrong file (nor one without AVIF: `type`)
+      var early = function (set, size, media) {
+        var link = document.createElement('link');
+        link.rel = 'preload'; link.as = 'image'; link.type = 'image/avif'; link.setAttribute('imagesrcset', set); if (size) link.setAttribute('imagesizes', size);
+        if (media) link.media = media; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link);
+      };
+      var tel = function (c) { return 'assets/img/' + PHOTO[c][0] + '-phone.avif'; };
+      if (PHONE[first]) early(tel(first), '', TEL);
+      early(srcset(first, 'avif'), sizes(first), PHONE[first] ? 'not all and ' + TEL : '');
+      // the two <source> (phone crop, AVIF) and the <img> (WebP) of a <picture>, for one category
+      var fill = function (pic, c) {
+        var s = pic.querySelectorAll('source'), i = pic.querySelector('img');
+        if (PHONE[c]) s[0].setAttribute('srcset', tel(c)); else s[0].removeAttribute('srcset');
+        s[1].setAttribute('sizes', sizes(c)); s[1].setAttribute('srcset', srcset(c, 'avif'));
+        i.setAttribute('sizes', sizes(c)); i.setAttribute('srcset', srcset(c, 'webp'));
+        return i;
+      };
 
       window.hoeCatPhoto = {
         go: function () {
           var img = document.getElementById('cat-photo-img'), main = document.getElementById('main');
           if (!img || !main) return;
-          var media = img.parentNode, wanted = null;
+          var pic = img.parentNode, media = pic.parentNode, wanted = null;
           var put = function (c) {                                             // the photo and its crop, in the same frame
             var p = PHOTO[c];
             media.dataset.photo = c;
             if (p[3]) { media.style.setProperty('--cat-pos', p[3]); media.style.setProperty('--cat-pos-m', p[4]); }
             else { media.style.removeProperty('--cat-pos'); media.style.removeProperty('--cat-pos-m'); }
-            img.setAttribute('sizes', sizes(c));
-            img.setAttribute('srcset', srcset(c));
+            fill(pic, c);
           };
           var show = function () {
             var c = has(PHOTO, main.dataset.cat) ? main.dataset.cat : 'all';
@@ -97,8 +112,7 @@
             wanted = c;
             if (!img.getAttribute('srcset')) { put(c); return; }               // first paint: at once (its download began above)
             // a change of category: the photo on screen stays until the next one is ready, then both change together
-            var next = new Image(), done = function () { if (wanted === c) put(c); };
-            next.srcset = srcset(c); next.src = 'assets/img/' + PHOTO[c][0] + '.jpg';
+            var next = fill(pic.cloneNode(true), c), done = function () { if (wanted === c) put(c); };
             if (next.decode) next.decode().then(done, done); else next.onload = next.onerror = done;
           };
           main.dataset.cat = first;
@@ -196,7 +210,7 @@
     <header class="catp-hero grain" id="cat-head">
       <div class="catp-hero__media" data-photo="all" data-gs="parallax" data-speed=".06">
         <noscript><img src="assets/img/ambiente-armazon.jpg" srcset="assets/img/ambiente-armazon.jpg 1x, assets/img/ambiente-armazon@2x.jpg 2x" width="2400" height="1600" alt=""></noscript>
-        <img id="cat-photo-img" width="2400" height="1600" alt="" decoding="async" fetchpriority="high">
+        <picture style="display:contents"><source media="(max-width: 500px) and (max-aspect-ratio: 3/5)" type="image/avif"><source type="image/avif"><img id="cat-photo-img" width="2400" height="1600" alt="" decoding="async" fetchpriority="high"></picture>
         <script>window.hoeCatPhoto && hoeCatPhoto.go();</script>
       </div>
       <div class="catp-hero__veil" aria-hidden="true"></div>
