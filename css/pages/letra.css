@@ -1,0 +1,8 @@
+/* 12/16: the letter that shows while Jost arrives takes the same room as Jost, so the text does not change its number of lines and
+   the page does not jump (progressive-glasses.html: layout shift 0.294 on a slow phone). Widths and heights measured against Arial, one
+   face per weight the site uses; a device without these local fonts goes on as before. The look does not change: once Jost is in, this
+   is not used. Only the lens pages, the guides and the face pages load it; when ASSET_V goes up, move it to styles.css for every page. */
+@font-face { font-family: "Jost Espera"; font-weight: 300; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 93.3%; ascent-override: 113.2%; descent-override: 41.7%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Espera"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 95.7%; ascent-override: 110.3%; descent-override: 40.6%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Espera"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 99.8%; ascent-override: 105.8%; descent-override: 39%; line-gap-override: 0%; }
+:root { --font-ui: "Jost", "Jost Espera", "Avenir Next", "Futura", sans-serif; }
