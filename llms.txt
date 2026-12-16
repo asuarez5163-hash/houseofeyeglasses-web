@@ -14,9 +14,17 @@ Every frame has its own page with brand, model, color code, size in millimetres,
 - [Virtual Try-On](https://houseofeyeglasses.com/pruebatelos.html): Try our frames on with your camera or a photo. The frame sits on your face in 3D, with the temples behind your ears. Nothing leaves your device.
 - [Popular Eyeglasses Frames](https://houseofeyeglasses.com/popular-frames.html): The eyeglasses frames people found most often on Google over the last 28 days, all new and in stock.
 
+## Prices (US dollars, today's; standard U.S. shipping is free)
+- Frames: from $53
+- Single vision lenses: $59 added to the frame; a complete pair of prescription glasses starts at $112
+- Progressive lenses: Standard $89, Premium $169, Ultimate $299, added to the frame; a complete pair of progressive glasses starts at $142
+- Office (computer) lenses: $109 added to the frame; a complete pair starts at $162
+- Thinner lenses: high-index 1.67 $129, high-index 1.74 $149; polycarbonate is included
+- Coatings and extras: anti-reflective $39, scratch-resistant $19, blue-light filter $29, light-responsive $109, sun tint $29
+
 ## Prescription lenses (one page per lens type; the lens prices shown on them are added to the price of the frame)
 - [Prescription Glasses Online](https://houseofeyeglasses.com/prescription-glasses.html): Order prescription glasses online: thousands of designer frames in stock, with single vision, progressive or office lenses. Free U.S. shipping.
-- [Progressive Glasses Online](https://houseofeyeglasses.com/progressive-glasses.html): Order no-line progressive glasses online from {{precio:estandar}} (Standard, Premium {{precio:premium}}, Ultimate {{precio:ultimate}}). Far, computer & reading vision in one pair. Free U.S. shipping.
+- [Progressive Glasses Online](https://houseofeyeglasses.com/progressive-glasses.html): Order no-line progressive glasses online from $89 (Standard, Premium $169, Ultimate $299). Far, computer & reading vision in one pair. Free U.S. shipping.
 - [Single Vision Glasses Online](https://houseofeyeglasses.com/single-vision-glasses.html): Single vision glasses online: one clear power for distance or for reading, in any of our designer frames, made to your prescription. Free U.S. shipping.
 - [Prescription Reading Glasses Online](https://houseofeyeglasses.com/reading-glasses.html): Reading glasses made to your prescription, each eye with its own power, in any designer frame we carry. Strength by age from the AAO. Free U.S. shipping.
 - [Blue Light Glasses with Prescription](https://houseofeyeglasses.com/blue-light-glasses.html): Add a blue-light filter to prescription lenses in any of our designer frames. Made to your prescription, with free U.S. shipping.
