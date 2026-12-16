@@ -37,6 +37,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anti-reflective coating: is it worth adding?","acceptedAnswer":{"@type":"Answer","text":"It cuts the reflections that bounce off the lens surfaces. You get less glare from headlights and screens, and people see your eyes instead of a shine in photos and video calls. It matters more with thinner, high-index lenses, which reflect more light than standard ones."}},{"@type":"Question","name":"Blue-light filter: does it help with screens?","acceptedAnswer":{"@type":"Answer","text":"It reduces part of the blue light from screens and daylight, and some people like the slightly warmer view. Studies so far have not shown that it prevents eye strain or eye disease. For tired eyes at the computer, regular breaks and an up-to-date prescription are the usual advice."}},{"@type":"Question","name":"Progressive: how long does it take to get used to them?","acceptedAnswer":{"@type":"Answer","text":"Most people adapt in a few days to two weeks. Wear them all day from the start, turn your head toward what you want to see instead of only moving your eyes, and look through the lower part of the lens to read. If something still feels off after two weeks, contact us so we can check the fit."}},{"@type":"Question","name":"Light-responsive: do they darken in the car?","acceptedAnswer":{"@type":"Answer","text":"Usually only a little, or not at all. Most light-responsive lenses react to UV light, and windshields block most of it. Some versions are made to darken partly behind the windshield. If you drive a lot in bright sun, a separate pair of sunglasses is often the better choice."}},{"@type":"Question","name":"Sun tint or light-responsive: what is the difference?","acceptedAnswer":{"@type":"Answer","text":"A sun tint keeps its color all the time, solid or gradient, so that pair is your sunglasses. Light-responsive lenses are clear indoors and darken in sunlight, so one pair works in both places. Both can be made with your prescription. How dark a lens looks says nothing about its UV protection, so check for UV protection either way."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/"},{"@type":"ListItem","position":2,"name":"Types of lenses for glasses"}]}</script>
 </head>
 <body data-page="lentes">
@@ -137,8 +138,8 @@
       <!-- the same −6.00 lens, edge on, from 1.50 to 1.74 (drawn by js/pages/lentes.js from js/data/lenses.js) -->
       <figure class="lx-hero-fig" data-reveal-self>
         <p class="kicker lx-fig-k" data-i18n="lentes.cut.kicker">The same −6.00 lens, five materials</p>
-        <div id="lx-hero-cut" class="lx-cut" role="group" data-i18n-aria="lentes.cut.group" aria-label="Lens thickness by material"></div>
-        <figcaption id="lx-hero-cap" class="lx-cut-cap"></figcaption>
+        <div id="lx-hero-cut" class="lx-cut" role="group" data-i18n-aria="lentes.cut.group" aria-label="Lens thickness by material"><button type="button" class="lx-cut-item" data-id="poly-159" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -19.30Q0 16.30 71 -19.30L71 19.30Q0 -16.30 -71 19.30Z"/></g></svg><span class="lx-cut-idx">1.59</span><span class="lx-cut-name">Polycarbonate</span></button><button type="button" class="lx-cut-item" data-id="index-167" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -17.17Q0 14.17 71 -17.17L71 17.17Q0 -14.17 -71 17.17Z"/></g></svg><span class="lx-cut-idx">1.67</span><span class="lx-cut-name">High Index</span></button><button type="button" class="lx-cut-item" data-id="index-174" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -15.69Q0 12.69 71 -15.69L71 15.69Q0 -12.69 -71 15.69Z"/></g></svg><span class="lx-cut-idx">1.74</span><span class="lx-cut-name">High Index</span></button></div>
+        <figcaption id="lx-hero-cap" class="lx-cut-cap">The same −6.00 lens, edge on, in each material. Illustration only.</figcaption>
       </figure>
     </section>
 
@@ -147,10 +148,30 @@
       <div class="lx-group-head page-head" data-reveal-self>
         <p class="kicker" data-i18n="lentes.uses.kicker">01 · Use</p>
         <h2 id="uses-title" data-i18n="lentes.uses.title">What you’ll use them for</h2>
-        <p class="lead" data-i18n="lentes.uses.lead"></p>
+        <p class="lead" data-i18n="lentes.uses.lead">Your prescription decides this step. If it has an ADD number, progressives are an option.</p>
       </div>
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Option</span><span data-i18n="lentes.col.does">What it does</span><span data-i18n="lentes.col.for">Best for</span></div>
-      <ul class="lx-list" data-group="uses" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="uses" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-single">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><circle cx="20" cy="20" r="1.6"/></svg></span>
+        <h3 class="lx-opt-name">Single vision</h3>
+        <p class="lx-opt-text">One power across the whole lens, set for one distance: far (driving, TV, walking around) or near (reading). The most common lens.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Best if you are nearsighted or farsighted, with or without astigmatism, and your prescription has no ADD.</span></p>
+      </li><li class="lx-opt" id="lens-progressive">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M10 15h20M14 21h12M17.5 27h5"/></svg></span>
+        <h3 class="lx-opt-name">Progressive</h3>
+        <p class="lx-opt-text">Three zones in one lens, with no visible line: far at the top, computer in the middle, reading at the bottom. One pair for everything, no switching glasses.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Best if you need help seeing both far and near (your prescription has an ADD), usually after 40.</span><span class="lx-opt-note">Needs an ADD number on your prescription.</span></p>
+      </li><li class="lx-opt" id="lens-office">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M12 17h16M15 24h10"/></svg></span>
+        <h3 class="lx-opt-name">Office Lens</h3>
+        <p class="lx-opt-text">Made for the desk: sharp for the computer and for reading, and clear across the room. It has no far-distance zone, so it is not for driving or walking around.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Best for long hours on screens and paper, if your prescription has an ADD. Wear it at the desk and keep another pair for the street.</span><span class="lx-opt-note">Needs an ADD number on your prescription.</span></p>
+      </li><li class="lx-opt" id="lens-non-rx">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M11 19l5-5M13 25l9-9"/></svg></span>
+        <h3 class="lx-opt-name">Non-prescription</h3>
+        <p class="lx-opt-text">Clear lenses with no correction, for style or with a blue-light filter.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Fashion frames, or sunglasses with no correction.</span></p>
+      </li></ul>
     </section>
 
     <!-- 2 · material and thickness -->
@@ -158,12 +179,27 @@
       <div class="lx-group-head page-head" data-reveal-self>
         <p class="kicker" data-i18n="lentes.materials.kicker">02 · Material</p>
         <h2 id="materials-title" data-i18n="lentes.materials.title">Material and thickness</h2>
-        <p class="lead" data-i18n="lentes.materials.lead"></p>
+        <p class="lead" data-i18n="lentes.materials.lead">Stronger prescriptions make thicker lenses. A higher index bends light more, so the same prescription fits in a thinner, lighter lens.</p>
       </div>
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Option</span><span data-i18n="lentes.col.does">What it does</span><span data-i18n="lentes.col.for">Best for</span></div>
-      <ul class="lx-list" data-group="materials" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="materials" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-poly-159">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.59</span></span>
+        <h3 class="lx-opt-name">Polycarbonate</h3>
+        <p class="lx-opt-text">Impact-resistant, light and shatter-safe: the material we start every pair with, for adults and kids alike.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Prescriptions up to about ±4. Everyday wear, work, sports and safety, at any age. · Prescriptions up to ±4.00</span></p>
+      </li><li class="lx-opt" id="lens-index-167">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.67</span></span>
+        <h3 class="lx-opt-name">High Index</h3>
+        <p class="lx-opt-text">About 20% thinner than polycarbonate, with slimmer, lighter edges so stronger prescriptions look and feel better.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Prescriptions from about ±4 to ±8. · Prescriptions from ±4.25 to ±8.00</span></p>
+      </li><li class="lx-opt" id="lens-index-174">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.74</span></span>
+        <h3 class="lx-opt-name">High Index</h3>
+        <p class="lx-opt-text">About 10% thinner than 1.67: the thinnest lens we offer, for very strong prescriptions.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Prescriptions from about ±8 and up. · Prescriptions above ±8.00</span></p>
+      </li></ul>
       <div class="lx-group-foot">
-        <p class="lx-cap" id="lx-mat-cap"></p>
+        <p class="lx-cap" id="lx-mat-cap">Each drawing shows the edge of the same −6.00 lens in that material. Illustration only; real thickness also depends on the frame and your measurements.</p>
         <a class="link-u" href="#lens-index" data-i18n="lentes.materials.cta">Which thickness do I need?</a>
       </div>
     </section>
@@ -184,7 +220,37 @@
     </section>
     <section class="lx-group lx-group--band" aria-labelledby="coatings-title">
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Option</span><span data-i18n="lentes.col.does">What it does</span><span data-i18n="lentes.col.for">Best for</span></div>
-      <ul class="lx-list" data-group="coatings" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="coatings" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-anti-reflective">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M12 20c2.4-3 13.6-3 16 0-2.4 3-13.6 3-16 0z"/><circle cx="20" cy="20" r="1.6"/></svg></span>
+        <h3 class="lx-opt-name">Anti-reflective coating</h3>
+        <p class="lx-opt-text">Cuts glare and reflections, for sharper vision, better night driving and clearer video calls.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Night driving, screen work and video calls.</span></p>
+      </li><li class="lx-opt" id="lens-scratch">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5 9 9.5V18c0 7.5 4.8 13 11 16 6.2-3 11-8.5 11-16V9.5z"/><path d="m15 19.5 3.5 3.5L26 15.5"/></svg></span>
+        <h3 class="lx-opt-name">Scratch-resistant coating</h3>
+        <p class="lx-opt-text">A hard coat that protects the lens from everyday scratches, wipes and drops. It keeps the lens clear for longer.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Every pair, at any age.</span></p>
+      </li><li class="lx-opt" id="lens-uv">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10.1 10.1l2.8 2.8M27.1 27.1l2.8 2.8M10.1 29.9l2.8-2.8M27.1 12.9l2.8-2.8"/></svg></span>
+        <h3 class="lx-opt-name">UV protection</h3>
+        <p class="lx-opt-text">Blocks ultraviolet light that can harm your eyes over time.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Time outdoors, all year round.</span></p>
+      </li><li class="lx-opt" id="lens-blue-light">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="18" rx="2"/><path d="M15 33h10M20 26v7"/></svg></span>
+        <h3 class="lx-opt-name">Blue-light filter</h3>
+        <p class="lx-opt-text">For long hours in front of phones and computers.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Long hours on phones and computers.</span></p>
+      </li><li class="lx-opt" id="lens-light-responsive">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path class="lx-fill" d="M20 8a12 12 0 0 1 0 24z"/></svg></span>
+        <h3 class="lx-opt-name">Light-responsive</h3>
+        <p class="lx-opt-text">Clear indoors and darkens in sunlight, so one pair works everywhere.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Going in and out all day with one pair.</span></p>
+      </li><li class="lx-opt" id="lens-tint">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path class="lx-fill" d="M5 15c0-5 5-7 15-7s15 2 15 7v4H5z"/></svg></span>
+        <h3 class="lx-opt-name">Sun tint</h3>
+        <p class="lx-opt-text">A solid or gradient color tint for everyday sunglasses.</p>
+        <p class="lx-opt-for"><span class="lx-k">Best for</span> <span>Everyday sunglasses and a fashion look.</span></p>
+      </li></ul>
     </section>
 
     <!-- thickness helper -->
@@ -255,30 +321,30 @@
     <!-- good to know -->
     <section class="lx-faq" id="good-to-know" aria-labelledby="faq-title">
       <div class="lx-faq-head page-head" data-reveal-self>
-        <p class="kicker" data-i18n="lentes.faq.kicker">Good to know</p>
+        <p class="kicker" data-i18n="lentes.faq.kicker">Questions</p>
         <h2 id="faq-title" data-i18n="lentes.faq.title">Good to know</h2>
         <p class="lead" data-i18n="lentes.faq.lead">Short answers about the choices on this page.</p>
       </div>
       <div class="lx-faq-list">
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="anti-reflective"></span><span data-i18n="lentes.faq.q1">is it worth adding?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="anti-reflective">Anti-reflective coating:</span><span data-i18n="lentes.faq.q1">is it worth adding?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a1">It cuts the reflections that bounce off the lens surfaces. You get less glare from headlights and screens, and people see your eyes instead of a shine in photos and video calls. It matters more with thinner, high-index lenses, which reflect more light than standard ones.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="blue-light"></span><span data-i18n="lentes.faq.q2">does it help with screens?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="blue-light">Blue-light filter:</span><span data-i18n="lentes.faq.q2">does it help with screens?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a2">It reduces part of the blue light from screens and daylight, and some people like the slightly warmer view. Studies so far have not shown that it prevents eye strain or eye disease. For tired eyes at the computer, regular breaks and an up-to-date prescription are the usual advice.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="progressive"></span><span data-i18n="lentes.faq.q3">how long does it take to get used to them?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="progressive">Progressive:</span><span data-i18n="lentes.faq.q3">how long does it take to get used to them?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a3">Most people adapt in a few days to two weeks. Wear them all day from the start, turn your head toward what you want to see instead of only moving your eyes, and look through the lower part of the lens to read. If something still feels off after two weeks, contact us so we can check the fit.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="light-responsive"></span><span data-i18n="lentes.faq.q4">do they darken in the car?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="light-responsive">Light-responsive:</span><span data-i18n="lentes.faq.q4">do they darken in the car?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a4">Usually only a little, or not at all. Most light-responsive lenses react to UV light, and windshields block most of it. Some versions are made to darken partly behind the windshield. If you drive a lot in bright sun, a separate pair of sunglasses is often the better choice.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="polarized,tint"></span><span data-i18n="lentes.faq.q5">what is the difference?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
-          <div class="lx-q-a"><p data-i18n="lentes.faq.a5">Both make bright light easier on the eyes. Polarized lenses also block the glare that reflects off water, snow and wet roads, which a tint alone does not, but they can make some phone and car screens look dark at certain angles. A tint comes in solid or gradient colors. How dark a lens looks says nothing about its UV protection, so check for UV protection either way.</p></div>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="tint,light-responsive">Sun tint or light-responsive:</span><span data-i18n="lentes.faq.q5">what is the difference?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <div class="lx-q-a"><p data-i18n="lentes.faq.a5">A sun tint keeps its color all the time, solid or gradient, so that pair is your sunglasses. Light-responsive lenses are clear indoors and darken in sunlight, so one pair works in both places. Both can be made with your prescription. How dark a lens looks says nothing about its UV protection, so check for UV protection either way.</p></div>
         </details>
       </div>
     </section>
@@ -519,6 +585,7 @@
   <script src="js/i18n/seo1213.js?v=20261127a"></script>
   <script src="js/i18n/seo1215.js?v=20261127a"></script>
   <script src="js/i18n/seo1216.js?v=20261127a"></script>
+  <script src="js/i18n/lentes1216.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -527,6 +594,7 @@
   <script src="js/main.js?v=20261127a"></script>
   <script src="js/data/lenses.js?v=20261127a"></script>
   <script src="js/cart.js?v=20261127a"></script>
+  <script src="js/data/lenses2.js?v=20261127a"></script>
   <script src="js/pages/lentes.js?v=20261127a"></script>
 </body>
 </html>

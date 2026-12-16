@@ -37,6 +37,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Capa antirreflejo: ¿vale la pena agregarlo?","acceptedAnswer":{"@type":"Answer","text":"Reduce los reflejos que rebotan en las superficies del lente. Hay menos brillo de los faros y de las pantallas, y en fotos y videollamadas se ven tus ojos en lugar de un destello. Importa más en lentes delgados de alto índice, que reflejan más luz que los estándar."}},{"@type":"Question","name":"Filtro de luz azul: ¿ayuda con las pantallas?","acceptedAnswer":{"@type":"Answer","text":"Reduce parte de la luz azul de las pantallas y del día, y a algunas personas les gusta la vista un poco más cálida. Hasta ahora, los estudios no muestran que prevenga el cansancio visual ni enfermedades de los ojos. Para los ojos cansados frente a la computadora, lo que se suele recomendar son pausas frecuentes y una receta al día."}},{"@type":"Question","name":"Progresivos: ¿cuánto toma acostumbrarse?","acceptedAnswer":{"@type":"Answer","text":"La mayoría se adapta en unos días o hasta dos semanas. Úsalos todo el día desde el principio, gira la cabeza hacia lo que quieres ver en lugar de mover solo los ojos, y mira por la parte de abajo del lente para leer. Si después de dos semanas algo no se siente bien, escríbenos para revisar el ajuste."}},{"@type":"Question","name":"Fotocromáticos: ¿se oscurecen dentro del carro?","acceptedAnswer":{"@type":"Answer","text":"Por lo general poco o nada. La mayoría de los fotocromáticos reaccionan a la luz UV, y el parabrisas bloquea casi toda. Algunas versiones están hechas para oscurecerse en parte detrás del parabrisas. Si manejas mucho bajo el sol, muchas veces conviene un par de lentes de sol aparte."}},{"@type":"Question","name":"Tinte solar o fotocromáticos: ¿cuál es la diferencia?","acceptedAnswer":{"@type":"Answer","text":"El tinte solar mantiene su color todo el tiempo, sólido o degradado: ese par son tus lentes de sol. Los fotocromáticos son transparentes adentro y se oscurecen al sol, así que un solo par sirve para los dos lados. Los dos se pueden hacer con tu receta. Lo oscuro de un lente no indica su protección UV, así que revisa que la tenga en cualquier caso."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Qué lleva un par de lentes"}]}</script>
 </head>
 <body data-page="lentes">
@@ -137,8 +138,8 @@
       <!-- the same −6.00 lens, edge on, from 1.50 to 1.74 (drawn by js/pages/lentes.js from js/data/lenses.js) -->
       <figure class="lx-hero-fig" data-reveal-self>
         <p class="kicker lx-fig-k" data-i18n="lentes.cut.kicker">El mismo lente de −6.00, cinco materiales</p>
-        <div id="lx-hero-cut" class="lx-cut" role="group" data-i18n-aria="lentes.cut.group" aria-label="Grosor del lente según el material"></div>
-        <figcaption id="lx-hero-cap" class="lx-cut-cap"></figcaption>
+        <div id="lx-hero-cut" class="lx-cut" role="group" data-i18n-aria="lentes.cut.group" aria-label="Grosor del lente según el material"><button type="button" class="lx-cut-item" data-id="poly-159" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -19.30Q0 16.30 71 -19.30L71 19.30Q0 -16.30 -71 19.30Z"/></g></svg><span class="lx-cut-idx">1.59</span><span class="lx-cut-name">Policarbonato</span></button><button type="button" class="lx-cut-item" data-id="index-167" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -17.17Q0 14.17 71 -17.17L71 17.17Q0 -14.17 -71 17.17Z"/></g></svg><span class="lx-cut-idx">1.67</span><span class="lx-cut-name">Alto índice</span></button><button type="button" class="lx-cut-item" data-id="index-174" aria-pressed="false"><svg viewBox="0 0 104 160" aria-hidden="true"><g transform="translate(52 77.0) rotate(90)"><path class="lx-cut-lens" d="M-71 -15.69Q0 12.69 71 -15.69L71 15.69Q0 -12.69 -71 15.69Z"/></g></svg><span class="lx-cut-idx">1.74</span><span class="lx-cut-name">Alto índice</span></button></div>
+        <figcaption id="lx-hero-cap" class="lx-cut-cap">El mismo lente de −6.00, visto de canto, en cada material. Solo ilustrativo.</figcaption>
       </figure>
     </section>
 
@@ -150,7 +151,27 @@
         <p class="lead" data-i18n="lentes.uses.lead">Tu receta decide este paso. Si trae un número ADD, puedes elegir progresivos.</p>
       </div>
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Opción</span><span data-i18n="lentes.col.does">Qué hace</span><span data-i18n="lentes.col.for">Ideal para</span></div>
-      <ul class="lx-list" data-group="uses" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="uses" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-single">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><circle cx="20" cy="20" r="1.6"/></svg></span>
+        <h3 class="lx-opt-name">Monofocales</h3>
+        <p class="lx-opt-text">Una sola graduación en todo el lente, para una sola distancia: lejos (manejar, ver TV, caminar) o cerca (leer). El lente más común.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Ideal si eres miope o hipermétrope, con o sin astigmatismo, y tu receta no trae ADD.</span></p>
+      </li><li class="lx-opt" id="lens-progressive">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M10 15h20M14 21h12M17.5 27h5"/></svg></span>
+        <h3 class="lx-opt-name">Progresivos</h3>
+        <p class="lx-opt-text">Tres zonas en un solo lente, sin línea visible: lejos arriba, computadora en el medio y lectura abajo. Un solo par para todo, sin cambiar de lentes.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Ideal si necesitas ver bien de lejos y de cerca (tu receta trae ADD), por lo general después de los 40.</span><span class="lx-opt-note">Tu receta debe tener un número ADD.</span></p>
+      </li><li class="lx-opt" id="lens-office">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M12 17h16M15 24h10"/></svg></span>
+        <h3 class="lx-opt-name">Lente de oficina</h3>
+        <p class="lx-opt-text">Hecho para el escritorio: nítido para la computadora y para leer, y claro hasta el otro lado del cuarto. No tiene zona de lejos, así que no es para manejar ni para caminar por la calle.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Ideal para muchas horas frente a pantallas y papeles, si tu receta trae ADD. Úsalo en el escritorio y ten otro par para la calle.</span><span class="lx-opt-note">Tu receta debe tener un número ADD.</span></p>
+      </li><li class="lx-opt" id="lens-non-rx">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M11 19l5-5M13 25l9-9"/></svg></span>
+        <h3 class="lx-opt-name">Sin graduación</h3>
+        <p class="lx-opt-text">Lentes transparentes sin corrección, por estilo o con filtro de luz azul.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Armazones de moda o lentes de sol sin corrección.</span></p>
+      </li></ul>
     </section>
 
     <!-- 2 · material and thickness -->
@@ -161,9 +182,24 @@
         <p class="lead" data-i18n="lentes.materials.lead">Las graduaciones fuertes hacen lentes más gruesos. Un índice más alto desvía más la luz, así que la misma graduación cabe en un lente más delgado y liviano.</p>
       </div>
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Opción</span><span data-i18n="lentes.col.does">Qué hace</span><span data-i18n="lentes.col.for">Ideal para</span></div>
-      <ul class="lx-list" data-group="materials" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="materials" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-poly-159">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.59</span></span>
+        <h3 class="lx-opt-name">Policarbonato</h3>
+        <p class="lx-opt-text">Resistente a golpes, liviano y que no se astilla: el material con el que empieza cada par, para adultos y niños por igual.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Graduaciones hasta más o menos ±4. Uso diario, trabajo, deporte y seguridad, a cualquier edad. · Graduaciones de hasta ±4.00</span></p>
+      </li><li class="lx-opt" id="lens-index-167">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.67</span></span>
+        <h3 class="lx-opt-name">Alto índice</h3>
+        <p class="lx-opt-text">Alrededor de un 20% más delgado que el policarbonato, con bordes más finos y livianos para que las graduaciones altas se vean y se sientan mejor.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Graduaciones de más o menos ±4 a ±8. · Graduaciones de ±4.25 a ±8.00</span></p>
+      </li><li class="lx-opt" id="lens-index-174">
+        <span class="lx-opt-art" aria-hidden="true"><span class="lx-idx">1.74</span></span>
+        <h3 class="lx-opt-name">Alto índice</h3>
+        <p class="lx-opt-text">Alrededor de un 10% más delgado que el 1.67: el lente más delgado que ofrecemos, para graduaciones muy fuertes.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Graduaciones de más o menos ±8 en adelante. · Graduaciones de más de ±8.00</span></p>
+      </li></ul>
       <div class="lx-group-foot">
-        <p class="lx-cap" id="lx-mat-cap"></p>
+        <p class="lx-cap" id="lx-mat-cap">Cada dibujo muestra el borde de un mismo lente de −6.00 en ese material. Solo ilustrativo; el grosor real también depende del armazón y de tus medidas.</p>
         <a class="link-u" href="#lens-index" data-i18n="lentes.materials.cta">¿Qué grosor necesito?</a>
       </div>
     </section>
@@ -184,7 +220,37 @@
     </section>
     <section class="lx-group lx-group--band" aria-labelledby="coatings-title">
       <div class="lx-cols" aria-hidden="true"><span data-i18n="lentes.col.option">Opción</span><span data-i18n="lentes.col.does">Qué hace</span><span data-i18n="lentes.col.for">Ideal para</span></div>
-      <ul class="lx-list" data-group="coatings" role="list" data-reveal="stagger" style="--rv-step:40ms"></ul>
+      <ul class="lx-list" data-group="coatings" role="list" data-reveal="stagger" style="--rv-step:40ms"><li class="lx-opt" id="lens-anti-reflective">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path d="M12 20c2.4-3 13.6-3 16 0-2.4 3-13.6 3-16 0z"/><circle cx="20" cy="20" r="1.6"/></svg></span>
+        <h3 class="lx-opt-name">Capa antirreflejo</h3>
+        <p class="lx-opt-text">Reduce brillos y reflejos: visión más nítida, mejor al manejar de noche y videollamadas más claras.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Manejar de noche, trabajar en pantalla y videollamadas.</span></p>
+      </li><li class="lx-opt" id="lens-scratch">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5 9 9.5V18c0 7.5 4.8 13 11 16 6.2-3 11-8.5 11-16V9.5z"/><path d="m15 19.5 3.5 3.5L26 15.5"/></svg></span>
+        <h3 class="lx-opt-name">Capa antirrayas</h3>
+        <p class="lx-opt-text">Capa dura que protege el lente de los rayones del día a día, de las limpiezas y de los roces. Lo mantiene claro por más tiempo.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Todos los pares, a cualquier edad.</span></p>
+      </li><li class="lx-opt" id="lens-uv">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="6"/><path d="M20 6v4M20 30v4M6 20h4M30 20h4M10.1 10.1l2.8 2.8M27.1 27.1l2.8 2.8M10.1 29.9l2.8-2.8M27.1 12.9l2.8-2.8"/></svg></span>
+        <h3 class="lx-opt-name">Protección UV</h3>
+        <p class="lx-opt-text">Bloquea la luz ultravioleta que con el tiempo daña los ojos.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Quien pasa tiempo al aire libre, todo el año.</span></p>
+      </li><li class="lx-opt" id="lens-blue-light">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="18" rx="2"/><path d="M15 33h10M20 26v7"/></svg></span>
+        <h3 class="lx-opt-name">Filtro de luz azul</h3>
+        <p class="lx-opt-text">Para muchas horas frente al celular y la computadora.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Muchas horas con el celular y la computadora.</span></p>
+      </li><li class="lx-opt" id="lens-light-responsive">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path class="lx-fill" d="M20 8a12 12 0 0 1 0 24z"/></svg></span>
+        <h3 class="lx-opt-name">Fotocromáticos</h3>
+        <p class="lx-opt-text">Transparentes adentro y se oscurecen al sol: un solo par para todo.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Entrar y salir todo el día con un solo par.</span></p>
+      </li><li class="lx-opt" id="lens-tint">
+        <span class="lx-opt-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15c0-5 5-7 15-7s15 2 15 7v3c0 9-6 14-15 14S5 27 5 18z"/><path class="lx-fill" d="M5 15c0-5 5-7 15-7s15 2 15 7v4H5z"/></svg></span>
+        <h3 class="lx-opt-name">Tinte solar</h3>
+        <p class="lx-opt-text">Tinte de color sólido o degradado para lentes de sol del día a día.</p>
+        <p class="lx-opt-for"><span class="lx-k">Ideal para</span> <span>Lentes de sol del día a día y un look de moda.</span></p>
+      </li></ul>
     </section>
 
     <!-- thickness helper -->
@@ -261,24 +327,24 @@
       </div>
       <div class="lx-faq-list">
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="anti-reflective"></span><span data-i18n="lentes.faq.q1">¿vale la pena agregarlo?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="anti-reflective">Capa antirreflejo:</span><span data-i18n="lentes.faq.q1">¿vale la pena agregarlo?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a1">Reduce los reflejos que rebotan en las superficies del lente. Hay menos brillo de los faros y de las pantallas, y en fotos y videollamadas se ven tus ojos en lugar de un destello. Importa más en lentes delgados de alto índice, que reflejan más luz que los estándar.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="blue-light"></span><span data-i18n="lentes.faq.q2">¿ayuda con las pantallas?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="blue-light">Filtro de luz azul:</span><span data-i18n="lentes.faq.q2">¿ayuda con las pantallas?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a2">Reduce parte de la luz azul de las pantallas y del día, y a algunas personas les gusta la vista un poco más cálida. Hasta ahora, los estudios no muestran que prevenga el cansancio visual ni enfermedades de los ojos. Para los ojos cansados frente a la computadora, lo que se suele recomendar son pausas frecuentes y una receta al día.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="progressive"></span><span data-i18n="lentes.faq.q3">¿cuánto toma acostumbrarse?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="progressive">Progresivos:</span><span data-i18n="lentes.faq.q3">¿cuánto toma acostumbrarse?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a3">La mayoría se adapta en unos días o hasta dos semanas. Úsalos todo el día desde el principio, gira la cabeza hacia lo que quieres ver en lugar de mover solo los ojos, y mira por la parte de abajo del lente para leer. Si después de dos semanas algo no se siente bien, escríbenos para revisar el ajuste.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="light-responsive"></span><span data-i18n="lentes.faq.q4">¿se oscurecen dentro del carro?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="light-responsive">Fotocromáticos:</span><span data-i18n="lentes.faq.q4">¿se oscurecen dentro del carro?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
           <div class="lx-q-a"><p data-i18n="lentes.faq.a4">Por lo general poco o nada. La mayoría de los fotocromáticos reaccionan a la luz UV, y el parabrisas bloquea casi toda. Algunas versiones están hechas para oscurecerse en parte detrás del parabrisas. Si manejas mucho bajo el sol, muchas veces conviene un par de lentes de sol aparte.</p></div>
         </details>
         <details class="lx-q">
-          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="polarized,tint"></span><span data-i18n="lentes.faq.q5">¿cuál es la diferencia?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
-          <div class="lx-q-a"><p data-i18n="lentes.faq.a5">Los dos hacen más cómoda la luz fuerte. Los polarizados además bloquean el reflejo que rebota en el agua, la nieve y el pavimento mojado, algo que un tinte solo no hace, pero pueden hacer que algunas pantallas del celular o del carro se vean oscuras en ciertos ángulos. El tinte viene en color sólido o degradado. Lo oscuro de un lente no indica su protección UV, así que revisa que la tenga en cualquier caso.</p></div>
+          <summary><span class="lx-q-q"><span class="lx-q-tag" data-opt="tint,light-responsive">Tinte solar o fotocromáticos:</span><span data-i18n="lentes.faq.q5">¿cuál es la diferencia?</span></span><svg class="lx-q-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></summary>
+          <div class="lx-q-a"><p data-i18n="lentes.faq.a5">El tinte solar mantiene su color todo el tiempo, sólido o degradado: ese par son tus lentes de sol. Los fotocromáticos son transparentes adentro y se oscurecen al sol, así que un solo par sirve para los dos lados. Los dos se pueden hacer con tu receta. Lo oscuro de un lente no indica su protección UV, así que revisa que la tenga en cualquier caso.</p></div>
         </details>
       </div>
     </section>
@@ -519,6 +585,7 @@
   <script src="js/i18n/seo1213.js?v=20261127a"></script>
   <script src="js/i18n/seo1215.js?v=20261127a"></script>
   <script src="js/i18n/seo1216.js?v=20261127a"></script>
+  <script src="js/i18n/lentes1216.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -527,6 +594,7 @@
   <script src="js/main.js?v=20261127a"></script>
   <script src="js/data/lenses.js?v=20261127a"></script>
   <script src="js/cart.js?v=20261127a"></script>
+  <script src="js/data/lenses2.js?v=20261127a"></script>
   <script src="js/pages/lentes.js?v=20261127a"></script>
 </body>
 </html>

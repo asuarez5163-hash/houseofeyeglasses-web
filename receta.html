@@ -191,10 +191,11 @@
               </button>
             </span>
           </div>
+          <h2 class="visually-hidden" data-i18n="rx2.kicker">Every abbreviation</h2>
           <div class="rx-explain-body" id="rx-explain-body" aria-live="polite">
             <p class="rx-explain-abbr num">SPH</p>
             <h3 class="rx-explain-name" data-i18n="receta.t.sph.name">Sphere</h3>
-            <p class="rx-explain-text" data-i18n="receta.t.sph.text">The main power of the lens, in diopters.</p>
+            <p class="rx-explain-text" data-i18n="receta.t.sph.text">The main power of the lens, in diopters. A minus sign (−) corrects nearsightedness: near is clear, far is blurry. A plus sign (+) corrects farsightedness. The bigger the number, the stronger the lens. PL or plano means zero.</p>
           </div>
         </div>
       </div>
@@ -389,13 +390,13 @@
         <li>
           <svg class="rx-way-ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="19" rx="2"/><path d="M9 16.5h2M14.5 16.5h2M20 16.5h2M25.5 16.5h2M31 16.5h.01M9 21h2M31 21h.01M14.5 21h11M12 25.5h16"/></svg>
           <h3 data-i18n="receta.way1.t">Type it in</h3>
-          <p data-i18n="receta.way1.d">Enter the numbers from your paper in the lens step, with the same fields as the tool above.</p>
+          <p data-i18n="receta.way1.d">Enter the numbers from your paper in the lens step, with the same fields as the tool above. Before you pay, we show them back with every sign spelled out.</p>
           <p class="rx-status" data-i18n="receta.way1.s">When you order</p>
         </li>
         <li>
           <svg class="rx-way-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 13.5h7.5l3-4.5h11l3 4.5H36V32H4z"/><circle cx="20" cy="22" r="6"/></svg>
           <h3 data-i18n="receta.way2.t">Upload a photo</h3>
-          <p data-i18n="receta.way2.d">Take a clear photo of the whole prescription. An optician reads it and checks it against your order.</p>
+          <p data-i18n="receta.way2.d">Take a clear photo of the whole prescription, with the date and your doctor’s name in view. An optician reads it and checks it against your order.</p>
           <button type="button" class="rx-drop" disabled aria-describedby="rx-way2-s">
             <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 27V11M13.5 17.5 20 11l6.5 6.5M8 27v6h24v-6"/></svg>
             <span data-i18n="receta.way2.drop">Choose a photo or PDF</span>
@@ -409,7 +410,7 @@
         <li>
           <svg class="rx-way-ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5.5H8.5A2.5 2.5 0 0 0 6 8c0 14.4 11.6 26 26 26a2.5 2.5 0 0 0 2.5-2.5V27l-7-3-3.5 3.5c-4.4-2.1-8-5.7-10-10L17.5 14l-3-7z"/><path d="M24 6v10M19 11h10"/></svg>
           <h3 data-i18n="receta.way3.t">We contact your eye doctor</h3>
-          <p data-i18n="receta.way3.d">Give us your doctor’s name and phone number. We request your prescription from their office.</p>
+          <p data-i18n="receta.way3.d">Give us your doctor’s name and phone number. We request your prescription from their office and let you know when we have it.</p>
           <p class="rx-status" data-i18n="receta.way3.s">When you order</p>
         </li>
       </ul>
@@ -434,7 +435,7 @@
       <div class="rx-head page-head" data-reveal-self>
         <p class="kicker" data-i18n="receta.pdgKicker">Measure</p>
         <h2 id="pdg-title" data-i18n="receta.pdgTitle">Measure your PD</h2>
-        <p class="lead" data-i18n="receta.pdgLead">PD (pupillary distance) is the space between the centers of your pupils, in millimeters.</p>
+        <p class="lead" data-i18n="receta.pdgLead">PD (pupillary distance) is the space between the centers of your pupils, in millimeters. The lab uses it to put the center of each lens right in front of your eye. You need a ruler with millimeters and five minutes.</p>
       </div>
 
       <div class="rx-pdg-grid" data-reveal="stagger" style="--rv-step:80ms">
@@ -462,9 +463,9 @@
           <div class="rx-method">
             <h3 data-i18n="receta.mirror.t">With a mirror</h3>
             <ol class="rx-howto" role="list">
-              <li data-i18n="receta.mirror.s1">Stand about 8 inches (20 cm) from a mirror, in good light.</li>
+              <li data-i18n="receta.mirror.s1">Stand about 8 inches (20 cm) from a mirror, in good light. Hold a millimeter ruler flat against your brow, just above your eyes.</li>
               <li data-i18n="receta.mirror.s2">Close your right eye. Line up the ruler’s 0 with the center of your left pupil.</li>
-              <li data-i18n="receta.mirror.s3">Close your left eye, open your right, and read the mark at the center of your right pupil.</li>
+              <li data-i18n="receta.mirror.s3">Keep the ruler still. Close your left eye, open your right, and read the mark at the center of your right pupil. That number is your PD.</li>
               <li data-i18n="receta.mirror.s4">Repeat three times and use the average.</li>
             </ol>
           </div>
@@ -472,8 +473,8 @@
             <h3 data-i18n="receta.friend.t">With a friend</h3>
             <ol class="rx-howto" role="list">
               <li data-i18n="receta.friend.s1">Sit face to face at the same height, about an arm’s length apart.</li>
-              <li data-i18n="receta.friend.s2">Look past your friend at something at least 10 feet (3 m) away.</li>
-              <li data-i18n="receta.friend.s3">Your friend lines up 0 with the center of one pupil and reads the mark at the other.</li>
+              <li data-i18n="receta.friend.s2">Look past your friend at something at least 10 feet (3 m) away, and keep your eyes there.</li>
+              <li data-i18n="receta.friend.s3">Your friend holds the ruler against your brow, lines up 0 with the center of one pupil and reads the mark at the center of the other.</li>
               <li data-i18n="receta.friend.s4">Measure three times and use the average.</li>
             </ol>
           </div>
@@ -483,10 +484,10 @@
       <dl class="rx-facts" data-reveal="stagger">
         <div><dt>50–75<small>mm</small></dt><dd><strong data-i18n="receta.fact1.t">Typical adult range</strong><span data-i18n="receta.fact1.d">The average adult measures about 63 mm. Kids measure less.</span></dd></div>
         <div><dt>63</dt><dd><strong data-i18n="receta.fact2.t">Single PD</strong><span data-i18n="receta.fact2.d">One number: the whole distance from pupil to pupil.</span></dd></div>
-        <div><dt>31.5 / 31.5</dt><dd><strong data-i18n="receta.fact3.t">Dual PD</strong><span data-i18n="receta.fact3.d">Two numbers, one per eye, from the center of your nose to each pupil.</span></dd></div>
+        <div><dt>31.5 / 31.5</dt><dd><strong data-i18n="receta.fact3.t">Dual PD</strong><span data-i18n="receta.fact3.d">Two numbers, one per eye, from the center of your nose to each pupil. More precise, especially for progressives and strong prescriptions.</span></dd></div>
       </dl>
       <p class="rx-pdg-note" data-i18n-html="rx2.pdCam">Prefer your camera? <a href="pd.html">Measure your PD online</a>: it takes about a minute, and no photo leaves your device.</p>
-      <p class="rx-pdg-note" data-i18n="receta.pdgNote">Two numbers like 63/60 on a prescription usually mean distance and near PD, not right and left.</p>
+      <p class="rx-pdg-note" data-i18n="receta.pdgNote">Two numbers like 63/60 on a prescription usually mean distance and near PD, not right and left. When in doubt, ask us and our optician will check.</p>
 
       <form class="rx-calc" id="rx-calc" novalidate onsubmit="return false" aria-labelledby="calc-title">
         <h3 id="calc-title" data-i18n="receta.calc.title">Two numbers? Add them up</h3>
@@ -538,7 +539,7 @@
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 18v10M20 12.5v.5"/></svg>
         <div>
           <h2 id="disc-title" data-i18n="receta.discTitle">Educational information, not medical advice</h2>
-          <p data-i18n="receta.discText">This page explains prescriptions in general. It is not an eye exam or a diagnosis. Our optician verifies every prescription before we make your lenses.</p>
+          <p data-i18n="receta.discText">This page explains prescriptions in general. It is not an eye exam or a diagnosis, and it can’t tell whether a prescription is right for you. Our optician verifies every prescription before we make your lenses. If your vision changes or your eyes hurt, see an eye doctor.</p>
           <a class="link-u" href="ayuda.html#contacto" data-i18n="receta.discContact">Questions? Contact us</a>
         </div>
       </div>
@@ -704,6 +705,7 @@
   <script src="js/i18n/fijas2.js?v=20261127a"></script>
   <script src="js/i18n/guias.js?v=20261127a"></script>
   <script src="js/i18n/guias2.js?v=20261127a"></script>
+  <script src="js/i18n/metas1216.js?v=20261127a"></script>
   <script src="js/catalog.js?v=20261127a"></script>
   <script src="js/data/search.js?v=20261127a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
