@@ -284,8 +284,9 @@
     // a frame with a twin (same model and colour, another size) says its size in the title: the Central decides (pdp-data.twin)
     document.title = fill(T(twin ? 'prod.metaTwin' : 'prod.meta'), head).replace(/\s{2,}/g, ' ');
     setHead('meta[property="og:title"]', 'content', document.title);
-    setHead('meta[name="description"]', 'content', fill(T('prod.desc'), head).replace(/\s{2,}/g, ' '));
-    setHead('meta[property="og:description"]', 'content', fill(T('prod.desc'), head).replace(/\s{2,}/g, ' '));
+    const metaDesc = fill(T(twin && T('prod.descTwin') !== 'prod.descTwin' ? 'prod.descTwin' : 'prod.desc'), head).replace(/\s{2,}/g, ' ');       // 12/16: the twin's size too, as the Central writes it
+    setHead('meta[name="description"]', 'content', metaDesc);
+    setHead('meta[property="og:description"]', 'content', metaDesc);
     // kicker: who it is for and the material ("Women · Acetate", "Sunglasses · Metal")
     const who = isSun ? T('prod.kickerSun') : T('gender.' + (['men', 'women', 'kids', 'unisex'].includes(frame.g) ? frame.g : 'unisex'));
     $('#pdp-kicker').textContent = [who, T('mat.' + frame.mat)].join(' · ');

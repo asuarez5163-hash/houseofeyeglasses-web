@@ -27,7 +27,7 @@
   --gold-text: var(--gold); --gold-deep: var(--gold-2);
 
   /* ---- type: Jost for everything (geometric, light); Caslon italic only for the footer line ---- */
-  --font-ui: "Jost", "Avenir Next", "Futura", sans-serif;
+  --font-ui: "Jost", "Jost Espera", "Avenir Next", "Futura", sans-serif;
   --font-display: var(--font-ui);
   --font-serif: "Libre Caslon Text", "Caslon Fallback", "Iowan Old Style", Georgia, serif;
   --track-caps: .18em;
@@ -66,6 +66,11 @@
   /* logos claros: PNG pre-renderizados (logo-*-light.png); sin filter CSS, que Safari iOS a veces no pinta */
 }
 
+/* 12/16: "Jost Espera" = the letter that shows while Jost arrives, with the same room as Jost: the text keeps its number of lines and the
+   page does not jump (layout shift 0.294 on a slow phone). Measured against Arial, one face per weight; never seen once Jost is in. */
+@font-face { font-family: "Jost Espera"; font-weight: 300; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 93.3%; ascent-override: 113.2%; descent-override: 41.7%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Espera"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 95.7%; ascent-override: 110.3%; descent-override: 40.6%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Espera"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica"), local("Liberation Sans"); size-adjust: 99.8%; ascent-override: 105.8%; descent-override: 39%; line-gap-override: 0%; }
 @font-face {
   font-family: "Caslon Fallback";
   src: local("Iowan Old Style"), local("IowanOldStyle-Roman"), local("Georgia");

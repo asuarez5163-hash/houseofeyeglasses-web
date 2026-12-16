@@ -26,8 +26,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261127a">
-  <link rel="stylesheet" href="css/pages/categoria.css?v=20261127a">
+  <link rel="stylesheet" href="css/styles.css?v=20261216a">
+  <link rel="stylesheet" href="css/pages/categoria.css?v=20261216a">
+  <link rel="stylesheet" href="css/pages/ayuda.css?v=20261216a">
+  <link rel="stylesheet" href="css/pages/tipo.css?v=20261216a">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -36,6 +38,7 @@
     // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
     try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
   </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuándo puedo comprar lentes de contacto aquí?","acceptedAnswer":{"@type":"Answer","text":"Todavía no. Escríbenos por WhatsApp y te avisamos el día que lleguen. Hoy hacemos espejuelos con receta: armazones de marca con lentes hechos a tu receta de espejuelos."}},{"@type":"Question","name":"¿Sirve mi receta de espejuelos para comprar lentes de contacto?","acceptedAnswer":{"@type":"Answer","text":"No. La receta de lentes de contacto es otra. Se escribe después de una adaptación y nombra el lente, su curva base y, cuando hace falta, su diámetro. La receta de espejuelos no trae nada de eso."}},{"@type":"Question","name":"¿Qué uso mientras tanto?","acceptedAnswer":{"@type":"Answer","text":"Unos espejuelos con receta. Elige un armazón, mándanos tu receta y un óptico con licencia la revisa antes de empezar. ¿Todavía decides entre los dos? Lee lentes de contacto o espejuelos o mira los armazones en existencia."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/index.es.html"},{"@type":"ListItem","position":2,"name":"Lentes de contacto"}]}</script>
 </head>
 <body data-page="contacts">
@@ -144,6 +147,29 @@
           <span class="tool-go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></span>
         </a></li>
       </ul>
+    </section>
+
+    <section class="sec sec--alt tp-faq" aria-labelledby="cont-faq-title">
+      <div class="wrap">
+        <div class="page-head offset-1" data-reveal-self>
+          <p class="kicker" data-i18n="tp.faq.kicker">Preguntas</p>
+          <h2 id="cont-faq-title" data-i18n="cont.t">Lentes de contacto: lo que conviene saber</h2>
+        </div>
+        <div class="faq offset-1">
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cont.q1">¿Cuándo puedo comprar lentes de contacto aquí?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cont.a1">Todavía no. Escríbenos por WhatsApp y te avisamos el día que lleguen. Hoy hacemos espejuelos con receta: armazones de marca con lentes hechos a tu receta de espejuelos.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cont.q2">¿Sirve mi receta de espejuelos para comprar lentes de contacto?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cont.a2">No. La receta de lentes de contacto es otra. Se escribe después de una adaptación y nombra el lente, su curva base y, cuando hace falta, su diámetro. La receta de espejuelos no trae nada de eso.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="cont.q3">¿Qué uso mientras tanto?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="cont.a3">Unos espejuelos con receta. Elige un armazón, mándanos tu receta y un óptico con licencia la revisa antes de empezar. ¿Todavía decides entre los dos? Lee <a class="link-u" href="contacts-vs-glasses.es.html">lentes de contacto o espejuelos</a> o mira los <a class="link-u" href="catalogo.es.html">armazones en existencia</a>.</div>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -301,16 +327,18 @@
   </aside>
 
 
-  <script src="js/i18n.js?v=20261127a"></script>
-  <script src="js/i18n/categoria.js?v=20261127a"></script>
-  <script src="js/catalog.js?v=20261127a"></script>
-  <script src="js/data/search.js?v=20261127a"></script>
+  <script src="js/i18n.js?v=20261216a"></script>
+  <script src="js/i18n/categoria.js?v=20261216a"></script>
+  <script src="js/i18n/tipo.js?v=20261216a"></script>
+  <script src="js/i18n/contactos1216.js?v=20261216a"></script>
+  <script src="js/catalog.js?v=20261216a"></script>
+  <script src="js/data/search.js?v=20261216a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="js/motion.js?v=20261127a"></script>
-  <script src="js/main.js?v=20261127a"></script>
-  <script src="js/data/lenses.js?v=20261127a"></script>
-  <script src="js/cart.js?v=20261127a"></script>
-  <script src="js/pages/categoria.js?v=20261127a"></script>
+  <script src="js/motion.js?v=20261216a"></script>
+  <script src="js/main.js?v=20261216a"></script>
+  <script src="js/data/lenses.js?v=20261216a"></script>
+  <script src="js/cart.js?v=20261216a"></script>
+  <script src="js/pages/categoria.js?v=20261216a"></script>
 </body>
 </html>

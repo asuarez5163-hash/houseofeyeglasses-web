@@ -1360,7 +1360,7 @@
 "marca.about.stock": "We carry {n} {brand} frames ({models}), every one new and in stock, {price}.",
 "marca.about.stock1": "We carry one {brand} frame right now, new and in stock, at {min}.",
 "marca.all": "All brands",
-"marca.desc": "{brand} eyeglasses frames, new and in stock ({n}), from {min}. Free U.S. shipping. Add lenses made to your prescription, checked by a licensed optician.",
+"marca.desc": "{brand} eyeglasses frames, new and in stock ({n}), from {min}. Free U.S. shipping. Add lenses made to your prescription, optician-checked.",
 "marca.filter": "Filter and sort these frames",
 "marca.h1": "{brand} eyeglasses",
 "marca.kicker": "Designer brands",
@@ -1440,6 +1440,7 @@
 "prod.d.shape": "Shape",
 "prod.d.size": "Size",
 "prod.desc": "{name} {kind} in {color} ({cc}), {price} for the frame with free U.S. shipping. Add your prescription lenses in four short steps; a licensed optician checks every prescription.",
+"prod.descTwin": "{name} {kind} in {color} ({cc}), size {size}, {price} for the frame with free U.S. shipping. Add your prescription lenses; a licensed optician checks every prescription.",
 "prod.details": "Details",
 "prod.fav": "Save to favorites",
 "prod.included": "with your lenses",
@@ -3040,6 +3041,7 @@
 "prod.d.shape": "Forma",
 "prod.d.size": "Medida",
 "prod.desc": "{kind} {name} en {color} ({cc}), {price} el armazón con envío gratis en EE. UU. Agrega tus lentes graduados en cuatro pasos cortos; un óptico con licencia revisa cada receta.",
+"prod.descTwin": "{kind} {name} en {color} ({cc}), medida {size}, {price} el armazón con envío gratis en EE. UU. Agrega tus lentes graduados; un óptico con licencia revisa cada receta.",
 "prod.details": "Detalles",
 "prod.fav": "Guardar en favoritos",
 "prod.included": "con tus lentes",
@@ -4697,5 +4699,5 @@ null,
 }
 ]
 },
-"v": "20261127a"
+"v": "20261216a"
 }
