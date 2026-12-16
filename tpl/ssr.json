@@ -812,6 +812,7 @@
 "about.r4h": "Company details",
 "about.r4p": "<p>House of Eyeglasses LLC<br>16064 Dawnview Dr, Tampa, FL 33624<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
 "about.r5h": "What does House of Eyeglasses sell?",
+"about.r5p": "<p>Prescription glasses for <a href=\"men.html\">men</a>, <a href=\"women.html\">women</a> and <a href=\"kids.html\">kids</a>, and <a href=\"sunglasses.html\">sunglasses</a> to wear as supplied or with prescription lenses. Browse <a href=\"brands.html\">all designer brands</a> or <a href=\"catalogo.html\">all eyeglass frames</a> in stock.</p><p>The lenses we make: <a href=\"single-vision-glasses.html\">single vision</a>, <a href=\"progressive-glasses.html\">progressive</a> and <a href=\"computer-glasses.html\">office (computer)</a> lenses, in <a href=\"polycarbonate-lenses.html\">polycarbonate</a> or <a href=\"high-index-lenses.html\">high-index 1.67 and 1.74</a>, with <a href=\"anti-glare-glasses.html\">anti-glare</a>, <a href=\"blue-light-glasses.html\">blue-light</a> or <a href=\"photochromic-glasses.html\">light-responsive</a> options. <a href=\"prescription-glasses.html\">How prescription glasses work here</a>.</p>",
 "account": "Account",
 "band.medium": "Medium",
 "band.narrow": "Narrow",
@@ -881,6 +882,10 @@
 "cat.about.who.women": "women’s",
 "cat.contacts": "Contact Lenses",
 "cat.updating": "The catalog is being updated. Come back in a moment.",
+"cat2.r1h": "Glasses frames from 150+ designer brands",
+"cat2.r1p": "<p>Every frame here is new and in stock, from more than 150 designer brands. Shop eyeglass frames for <a href=\"men.html\">men</a>, <a href=\"women.html\">women</a> and <a href=\"kids.html\">kids</a> and <a href=\"sunglasses.html\">sunglasses</a>, or browse <a href=\"brands.html\">by brand</a> and <a href=\"styles.html\">by style</a>. Each frame lists its size in millimetres, and you can <a href=\"talla.html\">find your size</a> from the glasses you already own. For a bigger fit, see our <a href=\"extra-wide-glasses.html\">extra wide glasses</a>.</p>",
+"cat2.r2h": "Add prescription lenses to any frame",
+"cat2.r2p": "<p>Choose <a href=\"single-vision-glasses.html\">single vision</a>, <a href=\"progressive-glasses.html\">progressive</a> or <a href=\"computer-glasses.html\">office</a> lenses, or make any frame into <a href=\"reading-glasses.html\">reading glasses</a>, in <a href=\"polycarbonate-lenses.html\">polycarbonate</a> or <a href=\"high-index-lenses.html\">high-index 1.67 and 1.74</a>, with <a href=\"anti-glare-glasses.html\">anti-glare</a>, <a href=\"blue-light-glasses.html\">blue-light</a> or <a href=\"photochromic-glasses.html\">light-responsive</a> options. You add your prescription in four short steps, and an optician checks every prescription. Standard U.S. shipping is free. <a href=\"prescription-glasses.html\">How prescription glasses work here</a>.</p>",
 "catalogo.active": "Active filters",
 "catalogo.apply": "Show {n} frames",
 "catalogo.apply0": "No frames match",
@@ -1650,6 +1655,14 @@
 "s8.ship.q.reading": "How long do prescription reading glasses take to arrive?",
 "s8.ship.where.a": "Within the United States, and standard shipping is free. Orders arrive within 5–10 business days; prescription orders first need extra time for lab verification and lens fabrication. See the <a href=\"legal.html#shipping\">shipping policy</a>.",
 "s8.ship.where.q": "Where does House of Eyeglasses ship?",
+"s9.faq.kicker": "Questions",
+"s9.faq.title": "Buying eyeglass frames online",
+"s9.frame.a": "Yes. Choose Non-prescription: the frame comes with its own clear lenses and their coatings, just as it arrives. Frames bought without prescription lenses can be returned unworn, in their original packaging, within 30 days of delivery (<a href=\"legal.html#returns\">returns policy</a>).",
+"s9.frame.q": "Can I buy eyeglass frames without prescription lenses?",
+"s9.new.a": "Yes. Every frame on this site is new, photographed as it is and physically in stock, from more than 150 designer brands. Each frame lists its size in millimetres, so you can compare it with a pair that fits you (<a href=\"talla.html\">find your size</a>).",
+"s9.new.q": "Are your designer eyeglass frames new?",
+"s9.rx.a": "Choose a frame, pick single vision, progressive or office lenses and give us your prescription (type it or upload a photo) in four short steps. An optician checks every prescription before the lab starts. Prescription orders need extra time for lab verification and lens fabrication, and then arrive within 5–10 business days; standard U.S. shipping is free (<a href=\"prescription-glasses.html\">how prescription glasses work here</a>).",
+"s9.rx.q": "How do I get prescription lenses in eyeglass frames online?",
 "search": "Search",
 "search.none": "No matches for “{q}”. Try “prescription”, “progressive” or “size”, or ask us on WhatsApp.",
 "search.tools": "Guides & tools",
@@ -1757,6 +1770,7 @@
 "srv.of.premium": "Premium progressive lenses",
 "srv.of.scratch": "Scratch-resistant coating",
 "srv.of.single": "Single vision lenses",
+"srv.of.tint": "Sun tint",
 "srv.of.ultimate": "Ultimate progressive lenses",
 "srv.photo.a": "A complete pair starts at {frame_min+single+light_responsive}: our lowest-priced frame, {frame_min}, single vision lenses, {single}, and the light-responsive option, {light_responsive}. Standard U.S. shipping is free.",
 "srv.photo.c": "Light-responsive (photochromic) lenses are {light_responsive}. With single vision lenses, {single}, and our lowest-priced frame, {frame_min}, a complete pair of photochromic glasses starts at {frame_min+single+light_responsive}.",
@@ -1779,6 +1793,9 @@
 "srv.single.c": "Single vision lenses are {single}, added to the price of the frame. With our lowest-priced frame, {frame_min}, a complete pair of single vision glasses starts at {frame_min+single}.",
 "srv.single.n": "Single vision glasses online",
 "srv.single.q": "How much do single vision glasses cost?",
+"srv.sun.a": "A complete pair starts at {frame_min+single+tint}: our lowest-priced frame, {frame_min}, with single vision lenses, {single}, and a sun tint, {tint}. Light-responsive lenses, which darken outdoors, are {light_responsive} instead of the tint. Standard U.S. shipping is free.",
+"srv.sun.n": "Prescription sunglasses online",
+"srv.sun.q": "How much do prescription sunglasses cost?",
 "sun.rx.kicker": "Prescription options",
 "sun.rx.lead": "Buy a sunglass as supplied, make it prescription, or turn an optical frame into a dedicated sun pair.",
 "sun.rx.primary": "Shop prescription-ready sunglasses",
@@ -2397,6 +2414,7 @@
 "about.r4h": "Datos de la empresa",
 "about.r4p": "<p>House of Eyeglasses LLC<br>16064 Dawnview Dr, Tampa, FL 33624<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
 "about.r5h": "¿Qué vende House of Eyeglasses?",
+"about.r5p": "<p>Espejuelos graduados para <a href=\"men.html\">hombre</a>, <a href=\"women.html\">mujer</a> y <a href=\"kids.html\">niños</a>, y <a href=\"sunglasses.html\">lentes de sol</a> para usar como vienen o con lentes graduados. Mira <a href=\"brands.html\">todas las marcas</a> o <a href=\"catalogo.html\">todos los armazones de espejuelos</a> en existencia.</p><p>Los lentes que hacemos: <a href=\"single-vision-glasses.html\">monofocales</a>, <a href=\"progressive-glasses.html\">progresivos</a> y <a href=\"computer-glasses.html\">de oficina (computadora)</a>, en <a href=\"polycarbonate-lenses.html\">policarbonato</a> o <a href=\"high-index-lenses.html\">alto índice 1.67 y 1.74</a>, con <a href=\"anti-glare-glasses.html\">antirreflejo</a>, <a href=\"blue-light-glasses.html\">filtro de luz azul</a> o <a href=\"photochromic-glasses.html\">fotocromáticos</a>. <a href=\"prescription-glasses.html\">Cómo funcionan los espejuelos graduados aquí</a>.</p>",
 "account": "Mi cuenta",
 "band.medium": "Mediano",
 "band.narrow": "Angosto",
@@ -2466,6 +2484,10 @@
 "cat.about.who.women": "para mujer",
 "cat.contacts": "Lentes de contacto",
 "cat.updating": "Estamos actualizando el catálogo. Vuelve en un momento.",
+"cat2.r1h": "Armazones de más de 150 marcas de diseñador",
+"cat2.r1p": "<p>Todos los armazones son nuevos y están en existencia, de más de 150 marcas de diseñador. Mira armazones para <a href=\"men.html\">hombre</a>, <a href=\"women.html\">mujer</a> y <a href=\"kids.html\">niños</a> y <a href=\"sunglasses.html\">lentes de sol</a>, o busca <a href=\"brands.html\">por marca</a> y <a href=\"styles.html\">por estilo</a>. Cada armazón trae su medida en milímetros, y puedes <a href=\"talla.html\">encontrar tu talla</a> con los espejuelos que ya tienes. Para una talla más grande, mira nuestros <a href=\"extra-wide-glasses.html\">armazones extra anchos</a>.</p>",
+"cat2.r2h": "Agrega lentes graduados a cualquier armazón",
+"cat2.r2p": "<p>Elige lentes <a href=\"single-vision-glasses.html\">monofocales</a>, <a href=\"progressive-glasses.html\">progresivos</a> o <a href=\"computer-glasses.html\">de oficina</a>, o haz de cualquier armazón unos <a href=\"reading-glasses.html\">espejuelos de lectura</a>, en <a href=\"polycarbonate-lenses.html\">policarbonato</a> o <a href=\"high-index-lenses.html\">alto índice 1.67 y 1.74</a>, con <a href=\"anti-glare-glasses.html\">antirreflejo</a>, <a href=\"blue-light-glasses.html\">filtro de luz azul</a> o <a href=\"photochromic-glasses.html\">fotocromáticos</a>. Agregas tu receta en cuatro pasos cortos y un óptico revisa cada receta. El envío estándar en EE. UU. es gratis. <a href=\"prescription-glasses.html\">Cómo funcionan los espejuelos graduados aquí</a>.</p>",
 "catalogo.active": "Filtros activos",
 "catalogo.apply": "Ver {n} armazones",
 "catalogo.apply0": "Ningún armazón coincide",
@@ -3233,6 +3255,14 @@
 "s8.ship.q.reading": "¿Cuánto tardan en llegar los espejuelos de lectura con receta?",
 "s8.ship.where.a": "Dentro de Estados Unidos, y el envío estándar es gratis. Los pedidos llegan en 5–10 días hábiles; los pedidos con receta necesitan antes tiempo extra para la verificación en el laboratorio y la fabricación de los lentes. Mira la <a href=\"legal.html#shipping\">política de envíos</a>.",
 "s8.ship.where.q": "¿A dónde envía House of Eyeglasses?",
+"s9.faq.kicker": "Preguntas",
+"s9.faq.title": "Comprar armazones de espejuelos por internet",
+"s9.frame.a": "Sí. Elige Sin graduación: el armazón viene con sus propios lentes transparentes y sus tratamientos, tal como llega. Los armazones comprados sin lentes graduados se pueden devolver sin usar, en su empaque original, dentro de los 30 días de la entrega (<a href=\"legal.html#returns\">política de devoluciones</a>).",
+"s9.frame.q": "¿Puedo comprar el armazón sin lentes graduados?",
+"s9.new.a": "Sí. Cada armazón de este sitio es nuevo, está fotografiado tal cual es y está físicamente en existencia, de más de 150 marcas de diseñador. Cada armazón trae su medida en milímetros, para que lo compares con unos que te queden bien (<a href=\"talla.html\">encuentra tu talla</a>).",
+"s9.new.q": "¿Sus armazones de diseñador son nuevos?",
+"s9.rx.a": "Elige un armazón, escoge lentes monofocales, progresivos o de oficina y danos tu receta (escríbela o sube una foto) en cuatro pasos cortos. Un óptico revisa cada receta antes de que empiece el laboratorio. Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes, y luego llegan en 5–10 días hábiles; el envío estándar en EE. UU. es gratis (<a href=\"prescription-glasses.html\">cómo funcionan los espejuelos graduados aquí</a>).",
+"s9.rx.q": "¿Cómo pido lentes graduados para un armazón por internet?",
 "search": "Buscar",
 "search.none": "No encontramos “{q}”. Prueba con “receta”, “progresivos” o “medida”, o escríbenos por WhatsApp.",
 "search.tools": "Guías y herramientas",
@@ -3340,6 +3370,7 @@
 "srv.of.premium": "Lentes progresivos Premium",
 "srv.of.scratch": "Capa antirrayas",
 "srv.of.single": "Lentes monofocales",
+"srv.of.tint": "Tinte solar",
 "srv.of.ultimate": "Lentes progresivos Ultimate",
 "srv.photo.a": "Un par completo empieza en {frame_min+single+light_responsive}: nuestro armazón de menor precio, {frame_min}, lentes monofocales, {single}, y la opción fotocromática, {light_responsive}. El envío estándar en EE. UU. es gratis.",
 "srv.photo.c": "Los lentes fotocromáticos cuestan {light_responsive}. Con lentes monofocales, {single}, y nuestro armazón de menor precio, {frame_min}, un par completo de fotocromáticos empieza en {frame_min+single+light_responsive}.",
@@ -3362,6 +3393,9 @@
 "srv.single.c": "Los lentes monofocales cuestan {single}, sumados al precio del armazón. Con nuestro armazón de menor precio, {frame_min}, un par completo de monofocales empieza en {frame_min+single}.",
 "srv.single.n": "Espejuelos monofocales online",
 "srv.single.q": "¿Cuánto cuestan los espejuelos monofocales?",
+"srv.sun.a": "Un par completo empieza en {frame_min+single+tint}: nuestro armazón de menor precio, {frame_min}, con lentes monofocales, {single}, y tinte solar, {tint}. Los lentes fotocromáticos, que se oscurecen al aire libre, cuestan {light_responsive} en lugar del tinte. El envío estándar en EE. UU. es gratis.",
+"srv.sun.n": "Lentes de sol con receta online",
+"srv.sun.q": "¿Cuánto cuestan los lentes de sol con receta?",
 "sun.rx.kicker": "Opciones con receta",
 "sun.rx.lead": "Compra un lente de sol como viene, hazlo con receta o convierte un armazón óptico en un par para el sol.",
 "sun.rx.primary": "Ver lentes de sol para receta",
@@ -4036,7 +4070,10 @@
 "sibs"
 ],
 "solhub": [
-"hub"
+"cards",
+"count",
+"hub",
+"ld"
 ],
 "srvar": [
 "cards",
@@ -4047,6 +4084,10 @@
 "ld"
 ],
 "srvblue": [
+"cards",
+"ld"
+],
+"srvcat": [
 "cards",
 "ld"
 ],
@@ -4067,6 +4108,10 @@
 "ld"
 ],
 "srvhi": [
+"cards",
+"ld"
+],
+"srvhome": [
 "cards",
 "ld"
 ],

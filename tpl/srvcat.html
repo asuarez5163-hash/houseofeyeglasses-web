@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eyeglass Frames: 150+ Designer Brands | House of Eyeglasses</title>
+  <meta name="description" content="Shop designer eyeglass frames online from 150+ brands, new and in stock. Add prescription lenses to any frame. Free U.S. shipping.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="canonical" href="https://houseofeyeglasses.com/catalogo.html">
+  <link rel="alternate" hreflang="en" href="https://houseofeyeglasses.com/catalogo.html">
+  <link rel="alternate" hreflang="es" href="https://houseofeyeglasses.com/catalogo.es.html">
+  <link rel="alternate" hreflang="x-default" href="https://houseofeyeglasses.com/catalogo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="House of Eyeglasses">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Eyeglass Frames: 150+ Designer Brands | House of Eyeglasses">
+  <meta property="og:description" content="Shop designer eyeglass frames online from 150+ brands, new and in stock. Add prescription lenses to any frame. Free U.S. shipping.">
+  <meta property="og:url" content="https://houseofeyeglasses.com/catalogo.html">
+  <meta property="og:image" content="https://houseofeyeglasses.com/assets/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <style>
+    /* the band is as wide as the page at every window width. Its aspect-ratio turned min-height (480px) and max-height
+       (760px) into a min-width of 1120px and a max-width of 1773px: narrower windows scrolled sideways and wider ones
+       left the right of the band empty. A stated width stops that transfer; the heights stay as they were. */
+    .catp-hero { width: 100%; }
+    /* catalog page head, "All frames": a frame alone (the people are one per category). Its crop follows the HEIGHT of
+       the band, not only its width (the band stops growing at 760px and at 480px, the photo does not): the frame's rims
+       sit about a third down the band, under the header and over the title. A phone crops the sides of a landscape photo
+       and leaves no room up or down: there the photo is raised instead (the strip it uncovers lies under the band). */
+    .catp-hero__media[data-photo="all"] img { object-position: 50% max(100%, calc(36.6% - 8.6vw)); }
+    @media (max-width: 860px) { .catp-hero__media[data-photo="all"] img { object-position: 50% 50%; position: relative; top: -6%; } }
+  </style>
+  <script>
+    // Catalog page head: ONE photo per category (Armando 11/14: the man's photo came up for every category).
+    // Why: js/pages/catalogo.js only changes `src` of #cat-photo-img, and a `srcset` that has a 1x candidate wins over
+    // `src`, so the photo written in the HTML (the man) never left. This script owns the srcset: it follows
+    // <main data-cat> (that script keeps it on the category shown), so Men is the only place with the man and
+    // "All frames" shows a frame alone. It runs in the <head> BEFORE the stylesheets (head_first) so the photo of ?cat=
+    // starts downloading with the page; the <img> takes it the moment it is parsed (hoeCatPhoto.go(), called right
+    // after the <img> in src/pages/catalogo.html), so no other photo is ever painted or downloaded first.
+    (function () {
+      // assets/img/<file>.jpg + <file>@2x.jpg · its pixels · its crop (the 21:9 band · a tall phone); "all": the style above
+      var PHOTO = {
+        all:   ['ambiente-armazon',   2400, 1600],
+        men:   ['foto-hombre-grande', 1800, 1200, '50% 28%', '50% 22%'],
+        women: ['foto-mujer-grande',  1800, 1200, '50% 36%', '50% 30%'],
+        kids:  ['foto-ninos-retrato', 1200, 1800, '50% 30%', '50% 26%'],
+        sun:   ['foto-sol-retrato',   1200, 1800, '50% 34%', '50% 30%']
+      };
+      var ALIAS = { sunglasses: 'sun', sun: 'sun', men: 'men', women: 'women', kids: 'kids' };
+      var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+      // 11/30: width descriptors, so a phone takes the size it needs (it took the @2x, 1.2 MB, and painted it at 12 s on a slow
+      // 4G). Extra widths made from the @2x (assets/img/<file>-<w>w.jpg). sizes: a landscape photo covers a band up to ~960px
+      // wide on a phone (object-fit: cover on a tall band), a portrait one the screen width.
+      var WIDTHS = { all: [960, 1440, 1920, 2880], men: [960, 1440, 2880], women: [960, 1440, 2880], kids: [640, 960, 1920], sun: [640, 960, 1920] };
+      var srcset = function (c) {
+        var p = PHOTO[c], f = 'assets/img/' + p[0], l = WIDTHS[c].map(function (w) { return [w, f + '-' + w + 'w.jpg']; });
+        l.push([p[1], f + '.jpg'], [p[1] * 2, f + '@2x.jpg']);
+        l.sort(function (a, b) { return a[0] - b[0]; });
+        return l.map(function (x) { return x[1] + ' ' + x[0] + 'w'; }).join(', ');
+      };
+      var sizes = function (c) { return PHOTO[c][1] > PHOTO[c][2] ? '(max-width: 860px) 960px, 100vw' : '100vw'; };
+      // the category of the address, by the rule of js/pages/catalogo.js (readURL + singleCat): exactly one known ?cat=, else all
+      var first = 'all', seen = [];
+      try {
+        (new URLSearchParams(location.search).get('cat') || '').split(',').forEach(function (v) {
+          if (has(ALIAS, v) && seen.indexOf(ALIAS[v]) < 0) seen.push(ALIAS[v]);
+        });
+        if (seen.length === 1) first = seen[0];
+      } catch (e) { /* no URLSearchParams: "all" */ }
+      // imagesrcset alone (no href): a browser that does not know it preloads nothing, never the wrong file
+      var link = document.createElement('link');
+      link.rel = 'preload'; link.as = 'image'; link.setAttribute('imagesrcset', srcset(first)); link.setAttribute('imagesizes', sizes(first)); link.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(link);
+
+      window.hoeCatPhoto = {
+        go: function () {
+          var img = document.getElementById('cat-photo-img'), main = document.getElementById('main');
+          if (!img || !main) return;
+          var media = img.parentNode, wanted = null;
+          var put = function (c) {                                             // the photo and its crop, in the same frame
+            var p = PHOTO[c];
+            media.dataset.photo = c;
+            if (p[3]) { media.style.setProperty('--cat-pos', p[3]); media.style.setProperty('--cat-pos-m', p[4]); }
+            else { media.style.removeProperty('--cat-pos'); media.style.removeProperty('--cat-pos-m'); }
+            img.setAttribute('sizes', sizes(c));
+            img.setAttribute('srcset', srcset(c));
+          };
+          var show = function () {
+            var c = has(PHOTO, main.dataset.cat) ? main.dataset.cat : 'all';
+            if (c === wanted) return;
+            wanted = c;
+            if (!img.getAttribute('srcset')) { put(c); return; }               // first paint: at once (its download began above)
+            // a change of category: the photo on screen stays until the next one is ready, then both change together
+            var next = new Image(), done = function () { if (wanted === c) put(c); };
+            next.srcset = srcset(c); next.src = 'assets/img/' + PHOTO[c][0] + '.jpg';
+            if (next.decode) next.decode().then(done, done); else next.onload = next.onerror = done;
+          };
+          main.dataset.cat = first;
+          show();
+          img.width = PHOTO[first][1]; img.height = PHOTO[first][2]; img.src = 'assets/img/' + PHOTO[first][0] + '.jpg';
+          if (window.MutationObserver) new MutationObserver(show).observe(main, { attributes: true, attributeFilter: ['data-cat'] });
+        }
+      };
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/catalogo.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/tipo.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/catalogo2.css?v=20261127a">
+  <link rel="stylesheet" href="css/pages/ayuda.css?v=20261127a">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // home, first visit of the session, motion allowed: the headline, button and price line wait for the load choreography
+    // (js/main.js). The class falls on its own after 2.6 s, so nothing can stay hidden if a script never runs.
+    try { if (/(\/|index\.html)$/.test(location.pathname) && !sessionStorage.getItem('hoe-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('intro'); setTimeout(function () { document.documentElement.classList.remove('intro'); }, 2600); } } catch (e) {}
+  </script>
+  <script type="application/ld+json" id="faq-schema">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are your designer eyeglass frames new?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every frame on this site is new, photographed as it is and physically in stock, from more than 150 designer brands. Each frame lists its size in millimetres, so you can compare it with a pair that fits you ( find your size )."}},{"@type":"Question","name":"Can I buy eyeglass frames without prescription lenses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Non-prescription: the frame comes with its own clear lenses and their coatings, just as it arrives. Frames bought without prescription lenses can be returned unworn, in their original packaging, within 30 days of delivery ( returns policy )."}},{"@type":"Question","name":"How do I get prescription lenses in eyeglass frames online?","acceptedAnswer":{"@type":"Answer","text":"Choose a frame, pick single vision, progressive or office lenses and give us your prescription (type it or upload a photo) in four short steps. An optician checks every prescription before the lab starts. Prescription orders need extra time for lab verification and lens fabrication, and then arrive within 5–10 business days; standard U.S. shipping is free ( how prescription glasses work here )."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"House of Eyeglasses","item":"https://houseofeyeglasses.com/"},{"@type":"ListItem","position":2,"name":"Eyeglass frames"}]}</script>
+</head>
+<body data-page="catalogo">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+
+  <!-- ============ HEADER: one 72 px row, transparent over the hero, glass once the page moves (main.js .is-glass) ============ -->
+  <header class="site-header" id="top">
+    <div class="hdr-in">
+      <div class="header-bar">
+        <button class="icon-btn menu-btn" type="button" aria-controls="drawer" aria-expanded="false" data-i18n-aria="openMenu" aria-label="Open menu">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8h22M3 14h22M3 20h22"/></svg>
+        </button>
+
+        <a class="brand" href="index.html" aria-label="House of Eyeglasses — Home">
+          <img class="brand-mark" src="assets/brand/logo-mark-light-150.webp" width="462" height="360" alt="">
+          <span class="brand-name">House of Eyeglasses</span>
+        </a>
+
+        <nav class="main-nav" data-i18n-aria="mainNav" aria-label="Main">
+          <ul>
+            <li><a href="catalogo.html?cat=men" data-i18n="nav.men">Shop Men</a></li>
+            <li><a href="catalogo.html?cat=women" data-i18n="nav.women">Shop Women</a></li>
+            <li><a href="catalogo.html?cat=kids" data-i18n="nav.kids">Shop Kids</a></li>
+            <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
+            <li><a href="contacts.html" data-i18n="nav.contacts">Contacts</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch" role="group" data-i18n-aria="language" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <span aria-hidden="true">|</span>
+            <button type="button" data-lang="es" aria-pressed="false">ES</button>
+          </div>
+          <button class="icon-btn" type="button" data-open="search" aria-controls="search-panel" aria-expanded="false" data-i18n-aria="search" aria-label="Search">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
+          </button>
+          <a class="icon-btn" href="ayuda.html#orders" data-i18n-aria="account" aria-label="Account">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.5 25c.8-5.2 4.6-8.5 9.5-8.5s8.7 3.3 9.5 8.5"/></svg>
+          </a>
+          <button class="icon-btn cart-btn" type="button" data-open="cart" aria-controls="cart" aria-expanded="false" data-i18n-aria="cart" aria-label="Cart">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-1.4 16H6.4z"/><path d="M10 12V7.5a4 4 0 0 1 8 0V12"/></svg>
+            <span class="cart-count" aria-hidden="true">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SEARCH PANEL ============ -->
+  <div class="search-panel" id="search-panel" hidden>
+    <form class="search-form" role="search" action="#" id="search-form">
+      <label class="visually-hidden" for="q" data-i18n="search">Search</label>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
+      <input id="q" name="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false" data-i18n-ph="searchPh" placeholder="Search lenses, prescriptions, sizes…">
+      <button type="button" class="text-btn" data-close="search" data-i18n="close">Close</button>
+    </form>
+    <div class="search-suggest">
+      <p class="suggest-title" id="search-title" data-i18n="popular">Popular searches</p>
+      <ul id="search-results" class="search-results" role="listbox" aria-labelledby="search-title"></ul>
+      <p class="search-empty" id="search-empty" hidden></p>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+<main id="main" class="catp" data-cat="all">
+    <header class="catp-hero grain" id="cat-head">
+      <div class="catp-hero__media" data-photo="all" data-gs="parallax" data-speed=".06">
+        <noscript><img src="assets/img/ambiente-armazon.jpg" srcset="assets/img/ambiente-armazon.jpg 1x, assets/img/ambiente-armazon@2x.jpg 2x" width="2400" height="1600" alt=""></noscript>
+        <img id="cat-photo-img" width="2400" height="1600" alt="" decoding="async" fetchpriority="high">
+        <script>window.hoeCatPhoto && hoeCatPhoto.go();</script>
+      </div>
+      <div class="catp-hero__veil" aria-hidden="true"></div>
+      <div class="wrap catp-hero__copy">
+        <div class="catp-hero__text">
+          <p class="kicker" id="cat-kicker" data-i18n="catalogo.kicker">Collection</p>
+          <h1 id="cat-h1" data-i18n="catalogo.h1">Eyeglass frames</h1>
+          <p class="lead catp-sub" data-i18n="catalogo.sub">Frame prices shown · add your prescription lenses in four short steps</p>
+        </div>
+        <p class="catp-count" aria-live="polite">
+          <span class="num" id="cat-n"></span>
+          <span class="catp-count__lbl" id="cat-count" data-i18n="catalogo.countLbl">frames</span>
+        </p>
+      </div>
+    </header>
+
+    <!-- the bar: Filters (+ how many are on) · sort · the active chips · the five categories as hairline tabs -->
+    <div class="catp-bar" id="cat-bar">
+      <div class="wrap catp-bar__in">
+        <button class="catp-filters-btn" type="button" id="cat-filters-btn" aria-controls="cat-panel" aria-expanded="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+          <span data-i18n="catalogo.filters">Filters</span><span class="catp-filters-n" id="cat-filters-n" hidden></span>
+        </button>
+        <label class="catp-sort"><span data-i18n="catalogo.sort">Sort</span>
+          <select id="cat-sort" data-i18n-aria="catalogo.sort" aria-label="Sort">
+            <option value="rel" data-i18n="catalogo.sort.rel">Relevance</option>
+            <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Price, low to high</option>
+            <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Price, high to low</option>
+            <option value="brand" data-i18n="catalogo.sort.brand">Brand A–Z</option>
+          </select>
+        </label>
+        <ul class="catp-chips" id="cat-chips" data-i18n-aria="catalogo.active" aria-label="Active filters" hidden></ul>
+        <nav class="catp-cats" id="cat-cats" data-i18n-aria="catalogo.cats" aria-label="Categories">
+          <a href="catalogo.html" data-cat="all" data-i18n="catalogo.cats.all">All</a>
+          <a href="catalogo.html?cat=men" data-cat="men" data-i18n="tile.men">Men</a>
+          <a href="catalogo.html?cat=women" data-cat="women" data-i18n="tile.women">Women</a>
+          <a href="catalogo.html?cat=kids" data-cat="kids" data-i18n="tile.kids">Kids</a>
+          <a href="catalogo.html?cat=sun" data-cat="sun" data-i18n="tile.sun">Sunglasses</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wrap catp-body" id="cat-body">
+      <aside class="catp-panel" id="cat-panel" data-i18n-aria="catalogo.filters" aria-label="Filters">
+        <div class="catp-panel-head">
+          <span data-i18n="catalogo.filters">Filters</span>
+          <button type="button" class="text-btn" id="cat-clear" data-i18n="catalogo.clear">Clear</button>
+          <button type="button" class="icon-btn catp-panel-close" id="cat-panel-close" data-i18n-aria="catalogo.filtersClose" aria-label="Close filters">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+          </button>
+        </div>
+        <form id="cat-form" novalidate onsubmit="return false"></form>
+        <div class="catp-panel-foot">
+          <button type="button" class="btn" id="cat-apply"><span id="cat-apply-txt"></span></button>
+        </div>
+      </aside>
+      <div class="catp-scrim" id="cat-scrim" hidden></div>
+
+      <section class="catp-results" aria-labelledby="cat-h1">
+        <ul class="catp-grid" id="cat-grid" data-reveal="stagger" style="--rv-step:40ms">{{ssr:cards}}</ul>
+        <script>document.getElementById('cat-grid').textContent = '';</script><!-- js/pages/catalogo.js paints them (and the filters of the URL) -->
+        {{ssr:ld}}
+        <!-- pagination: 36 at a time; "36 of 128" and the ghost button paint the next 36 (the page stays, the URL carries ?page=) -->
+        <div class="catp-more" id="cat-more" hidden>
+          <p class="catp-shown" id="cat-shown"></p>
+          <button type="button" class="btn btn--ghost" id="cat-more-btn"><span data-i18n="catalogo.more">Show more</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+        </div>
+        <div class="catp-empty" id="cat-empty" hidden>
+          <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
+          <p id="cat-empty-p" data-i18n="catalogo.empty">No frames match these filters.</p>
+          <button type="button" class="link-u" id="cat-empty-cta" data-act="clear" data-i18n="catalogo.emptyCta">Clear the filters</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 11/30: the catalog's own text for Google (glasses frames / eyeglass frames), js/i18n/catalogo2.js -->
+    <section class="sec cp-about" aria-labelledby="cat2-h">
+      <div class="wrap">
+        <div class="tp-rows offset-1">
+        <div class="tp-row">
+          <h2 id="cat2-h" data-i18n="cat2.r1h">Glasses frames from 150+ designer brands</h2>
+          <div class="tp-txt" data-i18n-html="cat2.r1p"><p>Every frame here is new and in stock, from more than 150 designer brands. Shop eyeglass frames for <a href="men.html">men</a>, <a href="women.html">women</a> and <a href="kids.html">kids</a> and <a href="sunglasses.html">sunglasses</a>, or browse <a href="brands.html">by brand</a> and <a href="styles.html">by style</a>. Each frame lists its size in millimetres, and you can <a href="talla.html">find your size</a> from the glasses you already own. For a bigger fit, see our <a href="extra-wide-glasses.html">extra wide glasses</a>.</p></div>
+        </div>
+        <div class="tp-row">
+          <h2 data-i18n="cat2.r2h">Add prescription lenses to any frame</h2>
+          <div class="tp-txt" data-i18n-html="cat2.r2p"><p>Choose <a href="single-vision-glasses.html">single vision</a>, <a href="progressive-glasses.html">progressive</a> or <a href="computer-glasses.html">office</a> lenses, or make any frame into <a href="reading-glasses.html">reading glasses</a>, in <a href="polycarbonate-lenses.html">polycarbonate</a> or <a href="high-index-lenses.html">high-index 1.67 and 1.74</a>, with <a href="anti-glare-glasses.html">anti-glare</a>, <a href="blue-light-glasses.html">blue-light</a> or <a href="photochromic-glasses.html">light-responsive</a> options. You add your prescription in four short steps, and an optician checks every prescription. Standard U.S. shipping is free. <a href="prescription-glasses.html">How prescription glasses work here</a>.</p></div>
+        </div>
+        </div>
+      </div>
+    </section>
+    <!-- 12/09 questions about buying frames here (build.py turns these .faq-item blocks into the questions schema; js/i18n/seo1209.js) -->
+    <section class="sec tp-faq cp-faq" aria-labelledby="cat9-faq-title">
+      <div class="wrap">
+        <div class="page-head offset-1" data-reveal-self>
+          <p class="kicker" data-i18n="s9.faq.kicker">Questions</p>
+          <h2 id="cat9-faq-title" data-i18n="s9.faq.title">Buying eyeglass frames online</h2>
+        </div>
+        <div class="faq offset-1">
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.new.q">Are your designer eyeglass frames new?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.new.a">Yes. Every frame on this site is new, photographed as it is and physically in stock, from more than 150 designer brands. Each frame lists its size in millimetres, so you can compare it with a pair that fits you (<a href="talla.html">find your size</a>).</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.frame.q">Can I buy eyeglass frames without prescription lenses?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.frame.a">Yes. Choose Non-prescription: the frame comes with its own clear lenses and their coatings, just as it arrives. Frames bought without prescription lenses can be returned unworn, in their original packaging, within 30 days of delivery (<a href="legal.html#returns">returns policy</a>).</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q" data-i18n="s9.rx.q">How do I get prescription lenses in eyeglass frames online?</span><span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-a" data-i18n-html="s9.rx.a">Choose a frame, pick single vision, progressive or office lenses and give us your prescription (type it or upload a photo) in four short steps. An optician checks every prescription before the lab starts. Prescription orders need extra time for lab verification and lens fabrication, and then arrive within 5–10 business days; standard U.S. shipping is free (<a href="prescription-glasses.html">how prescription glasses work here</a>).</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="foot-band">
+      <div class="foot-band-in">
+        <div class="foot-band-row">
+          <a class="foot-brand" href="index.html"><img src="assets/brand/logo-light-640.webp" srcset="assets/brand/logo-light-360.webp 360w, assets/brand/logo-light-640.webp 640w" sizes="(max-width: 640px) 110px, 210px" width="900" height="702" alt="House of Eyeglasses" loading="lazy"></a>
+        </div>
+        <p class="foot-line" data-i18n="foot.line">An online optical shop. Lenses made to your prescription.</p>
+      </div>
+    </div>
+    <div class="foot-top">
+      <nav class="foot-mini" data-i18n-aria="footer" aria-label="Footer">
+        <a href="catalogo.html" data-i18n="foot.frames">Frames</a>
+        <a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a>
+        <a href="https://wa.me/17863166252" target="_blank" rel="noopener">WhatsApp <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span></a>
+        <a href="ayuda.html#contacto" data-i18n="drawer.contact">Contact</a>
+      </nav>
+      <nav class="foot-cols" data-i18n-aria="footer" aria-label="Footer">
+        <div>
+          <h3 data-i18n="foot.shop">Shop</h3>
+          <ul>
+            <li><a href="men.html" data-i18n="nav.men">Shop Men</a></li>
+            <li><a href="women.html" data-i18n="nav.women">Shop Women</a></li>
+            <li><a href="kids.html" data-i18n="nav.kids">Shop Kids</a></li>
+            <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
+            <li><a href="contacts.html" data-i18n="cat.contacts">Contact Lenses</a></li>
+            <li><a href="catalogo.html" data-i18n="best.all">Shop all frames</a></li>
+            <li><a href="brands.html" data-i18n="nav.brands">Shop by brand</a></li>
+            <li><a href="styles.html" data-i18n="nav.styles">Shop by style</a></li>
+            <li><a href="prescription-glasses.html" data-i18n="nav.rx">Prescription glasses</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="foot.help">Help</h3>
+          <ul>
+            <li><a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a></li>
+            <li><a href="legal.html#shipping" data-i18n="foot.ship">Shipping</a></li>
+            <li><a href="legal.html#returns" data-i18n="foot.returns">Returns</a></li>
+            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Track your order</a></li>
+            <li><a href="ayuda.html#contacto" data-i18n="drawer.contact">Contact</a></li>
+            <li><a href="about.html" data-i18n="foot.about">About us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="foot.learn">Learn</h3>
+          <ul>
+            <li><a href="lentes.html" data-i18n="nav.lensOptions">Lens options</a></li>
+            <li><a href="talla.html" data-i18n="fit.title">Find your fit</a></li>
+            <li><a href="receta.html" data-i18n="lens.rx">How to read your prescription</a></li>
+            <li><a href="pd.html" data-i18n="lens.pd">Measure your PD</a></li>
+            <li><a href="quiz.html" data-i18n="nav.quiz">Style quiz</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="foot.contact">Contact us</h3>
+          <ul class="foot-contact">
+            <li><a href="mailto:amm@houseofeyeglasses.com">amm@houseofeyeglasses.com</a></li>
+            <li><a href="tel:+17863166252">(786) 316-6252</a></li>
+            <!-- the store's own social accounts (📣 Redes, 11/06). The same four are the sameAs of the store in index.html -->
+            <li class="foot-follow"><span data-i18n="foot.follow">Follow us</span>: <a href="https://www.instagram.com/houseof.eyeglasses/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1435986029590321" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@houseofeyeglasses" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/channel/UCtgRhVhlfF3bFtDdITpBTww" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="year">2026</span> House of Eyeglasses</p>
+      <ul class="legal legal-full">
+        <li><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy Policy</a></li>
+        <li><a href="legal.html#terms" data-i18n="foot.terms">Terms of Use</a></li>
+        <li><a href="legal.html#cookies" data-i18n="foot.cookies">Cookie Policy</a></li>
+        <li><a href="legal.html#ccpa" data-i18n="foot.ccpa">CA Privacy Notice</a></li>
+        <li><a href="legal.html#accessibility" data-i18n="foot.a11y">Accessibility</a></li>
+        <li><a href="legal.html#do-not-sell" data-i18n="foot.dns">Do Not Sell or Share My Personal Information</a></li>
+      </ul>
+      <ul class="legal legal-mini">
+        <li><a href="legal.html#privacy" data-i18n="foot.privacyS">Privacy</a></li>
+        <li><a href="legal.html#terms" data-i18n="foot.termsS">Terms</a></li>
+        <li><a href="legal.html" data-i18n="foot.allPolicies">All policies</a></li>
+      </ul>
+      <div class="lang-switch lang-switch--foot" role="group" data-i18n-aria="language" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-lang="es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ DRAWER MENU (mockup 2) ============ -->
+  <div class="scrim" data-close="all" hidden></div>
+
+  <aside class="drawer" id="drawer" aria-label="Menu" data-i18n-aria="menu" tabindex="-1" inert>
+    <div class="drawer-head">
+      <a class="drawer-brand" href="index.html" aria-label="House of Eyeglasses — Home">
+        <img src="assets/brand/logo-light-360.webp" width="900" height="702" alt="House of Eyeglasses" decoding="async">
+      </a>
+      <button class="icon-btn close-btn" type="button" data-close="drawer" data-i18n-aria="closeMenu" aria-label="Close menu">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+      </button>
+    </div>
+
+    <div class="lang-switch lang-switch--drawer" role="group" data-i18n-aria="language" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="es" aria-pressed="false">Español</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Shop" data-i18n-aria="shop">
+      <ul class="drawer-cats">
+        <li><a href="catalogo.html?cat=men" data-i18n="nav.men">Shop Men</a></li>
+        <li><a href="catalogo.html?cat=women" data-i18n="nav.women">Shop Women</a></li>
+        <li><a href="catalogo.html?cat=kids" data-i18n="nav.kids">Shop Kids</a></li>
+        <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
+      </ul>
+      <ul class="drawer-secondary drawer-all">
+        <li><a href="catalogo.html" data-i18n="home.samplesAll">See all frames</a></li>
+        <li><a href="brands.html" data-i18n="nav.brands">Shop by brand</a></li>
+        <li><a href="styles.html" data-i18n="nav.styles">Shop by style</a></li>
+        <li><a href="prescription-glasses.html" data-i18n="nav.rx">Prescription glasses</a></li>
+      </ul>
+
+      <p class="drawer-h" id="drawer-guides" data-i18n="drawer.guides">Guides</p>
+      <ul class="drawer-secondary" aria-labelledby="drawer-guides">
+        <li><a href="receta.html" data-i18n="drawer.rx">Read your prescription</a></li>
+        <li><a href="pd.html" data-i18n="lens.pd">Measure your PD</a></li>
+        <li><a href="lentes.html" data-i18n="nav.lensOptions">Lens options</a></li>
+        <li><a href="talla.html" data-i18n="fit.title">Find your fit</a></li>
+        <li><a href="quiz.html" data-i18n="nav.quiz">Style quiz</a></li>
+      </ul>
+
+      <p class="drawer-h" id="drawer-help" data-i18n="foot.help">Help</p>
+      <ul class="drawer-secondary" aria-labelledby="drawer-help">
+        <li><a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a></li>
+        <li><a href="https://wa.me/17863166252" target="_blank" rel="noopener"><span data-i18n="drawer.wa">Help on WhatsApp</span> <span class="visually-hidden" data-i18n="newTab">(opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============ CART DRAWER ============ -->
+  <aside class="cart" id="cart" aria-label="Cart" data-i18n-aria="cart" tabindex="-1" inert>
+    <div class="cart-head">
+      <h2 data-i18n="cart.title">Your cart</h2>
+      <button class="icon-btn" type="button" data-close="cart" data-i18n-aria="close" aria-label="Close">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+      </button>
+    </div>
+    <div class="cart-empty">
+      <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
+      <p data-i18n="cart.empty">Your cart is empty.</p>
+      <a class="btn btn-gold" href="catalogo.html" data-close="cart"><span data-i18n="cart.cta">Find your frames</span></a>
+    </div>
+  </aside>
+
+
+  <script src="js/i18n.js?v=20261127a"></script>
+  <script src="js/i18n/catalogo.js?v=20261127a"></script>
+  <script src="js/i18n/catalogo2.js?v=20261127a"></script>
+  <script src="js/i18n/seo1209.js?v=20261127a"></script>
+  <script src="js/catalog.js?v=20261127a"></script>
+  <script src="js/data/search.js?v=20261127a"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/motion.js?v=20261127a"></script>
+  <script src="js/main.js?v=20261127a"></script>
+  <script src="js/data/lenses.js?v=20261127a"></script>
+  <script src="js/cart.js?v=20261127a"></script>
+  <script src="js/pages/catalogo.js?v=20261127a"></script>
+</body>
+</html>
