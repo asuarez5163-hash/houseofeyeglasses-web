@@ -1467,6 +1467,7 @@
 "prod.notFoundCta": "See all frames",
 "prod.photo": "Photo {k} of {n}",
 "prod.plateSide": "Inside the temple · your size",
+"prod.ship": "Free U.S. shipping · 30-day <a href=\"legal.html#returns\">returns</a> if unworn, in original packaging and without prescription lenses",
 "prod.soo": "Sold out",
 "prod.stock": "In stock",
 "prod.trust": "If we make an error filling your prescription, we remake it free",
@@ -3093,6 +3094,7 @@
 "prod.notFoundCta": "Ver todos los armazones",
 "prod.photo": "Foto {k} de {n}",
 "prod.plateSide": "Por dentro de la patilla · tu medida",
+"prod.ship": "Envío gratis en EE. UU. · <a href=\"legal.html#returns\">Devoluciones</a> en 30 días: sin usar, en empaque original y sin lentes graduados",
 "prod.soo": "Agotado",
 "prod.stock": "En existencia",
 "prod.trust": "Si cometemos un error al hacer tu receta, la rehacemos gratis",
@@ -4750,5 +4752,5 @@ null,
 }
 ]
 },
-"v": "20261217a"
+"v": "20261217b"
 }

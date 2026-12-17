@@ -18,6 +18,8 @@ Object.assign(window.HOE_I18N.en, {
   "prod.desc": "{name} {kind} in {color} ({cc}), {price} for the frame with free U.S. shipping. Add your prescription lenses in four short steps; a licensed optician checks every prescription.",
   "prod.views": "Views", "prod.view.size": "Size", "prod.tryon": "Try them on with your camera", "prod.tryonShort": "Try on",
   "prod.colorOf": "Color",
+  // prod.ship = legal.html §6–§7, the line under the price: if it changes there, it changes here
+  "prod.ship": "Free U.S. shipping · 30-day <a href=\"legal.html#returns\">returns</a> if unworn, in original packaging and without prescription lenses",
   "prod.trust": "If we make an error filling your prescription, we remake it free",
   "prod.details": "Details",
   "prod.d.brand": "Brand", "prod.d.model": "Model", "prod.d.colorCode": "Color code", "prod.d.color": "Color", "prod.d.lens": "Lens",
@@ -90,6 +92,7 @@ Object.assign(window.HOE_I18N.es, {
   "prod.desc": "{kind} {name} en {color} ({cc}), {price} el armazón con envío gratis en EE. UU. Agrega tus lentes graduados en cuatro pasos cortos; un óptico con licencia revisa cada receta.",
   "prod.views": "Vistas", "prod.view.size": "Medida", "prod.tryon": "Pruébatelos con tu cámara", "prod.tryonShort": "Pruébatelos",
   "prod.colorOf": "Color",
+  "prod.ship": "Envío gratis en EE. UU. · <a href=\"legal.html#returns\">Devoluciones</a> en 30 días: sin usar, en empaque original y sin lentes graduados",
   "prod.trust": "Si cometemos un error al hacer tu receta, la rehacemos gratis",
   "prod.details": "Detalles",
   "prod.d.brand": "Marca", "prod.d.model": "Modelo", "prod.d.colorCode": "Código de color", "prod.d.color": "Color", "prod.d.lens": "Lente",
