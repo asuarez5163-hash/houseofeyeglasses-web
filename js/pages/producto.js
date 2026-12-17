@@ -306,6 +306,7 @@
       ['prod.d.brand', frame.b], ['prod.d.model', model], ['prod.d.colorCode', cc], ['prod.d.color', CAT.colorName(frame)], ['prod.d.lens', CAT.lensName(frame)],
       ['prod.d.material', T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
       ['prod.d.size', `${sizeLine()} · ${frame.size.total} mm`], ['prod.d.incl', T('prod.d.inclText')],
+      ...(T('prod.d.ship') === 'prod.d.ship' ? [] : [['prod.d.ship', T('prod.d.shipText')]]),   // a dictionary from before 12/17 does not have it
     // the brand links to its page (<brand>-eyeglasses.html) and the shape, material, rim and colour to their style pages
     // (round-glasses.html…) when this static page says which ones exist (own.brand, own.styles: the Central decides)
     ].map(([k, v]) => { const to = detailLink(k); return `<dt>${esc(T(k))}</dt><dd>${to ? `<a class="link-u" href="${esc(to)}">${esc(v)}</a>` : esc(v)}</dd>`; }).join('');

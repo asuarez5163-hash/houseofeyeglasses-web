@@ -100,7 +100,7 @@ html.gs .pdp-view:not([hidden]) { animation: none; }                            
 .pdp-cta[aria-expanded="true"] svg { transform: rotate(90deg); }
 .pdp-trust { display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 0; font-size: var(--fs-small); line-height: 1.5; color: var(--ink-2); }
 .pdp-trust svg { flex: none; width: 20px; height: 20px; color: var(--gold); stroke-width: 1.4; margin-top: 1px; }
-.pdp-price + .pdp-trust { margin-top: 8px; }                     /* shipping and returns: next to the price */
+.pdp-trust + .pdp-trust { margin-top: 10px; }
 .pdp-trust a { text-decoration: underline var(--gold) 1px; text-underline-offset: 4px; }
 
 /* "Details": one accordion, 0fr → 1fr rows, a gold rule on top */

@@ -1446,6 +1446,8 @@
 "prod.d.model": "Model",
 "prod.d.rim": "Rim",
 "prod.d.shape": "Shape",
+"prod.d.ship": "Shipping",
+"prod.d.shipText": "Free U.S. shipping. Returns within 30 days of delivery: unworn, in original packaging and without prescription lenses.",
 "prod.d.size": "Size",
 "prod.desc": "{name} {kind} in {color} ({cc}), {price} for the frame with free U.S. shipping. Add your prescription lenses in four short steps; a licensed optician checks every prescription.",
 "prod.descTwin": "{name} {kind} in {color} ({cc}), size {size}, {price} for the frame with free U.S. shipping. Add your prescription lenses; a licensed optician checks every prescription.",
@@ -1467,7 +1469,7 @@
 "prod.notFoundCta": "See all frames",
 "prod.photo": "Photo {k} of {n}",
 "prod.plateSide": "Inside the temple · your size",
-"prod.ship": "Free U.S. shipping · 30-day <a href=\"legal.html#returns\">returns</a> if unworn, in original packaging and without prescription lenses",
+"prod.ship": "Free U.S. shipping · <a href=\"legal.html#returns\">Returns</a>",
 "prod.soo": "Sold out",
 "prod.stock": "In stock",
 "prod.trust": "If we make an error filling your prescription, we remake it free",
@@ -3073,6 +3075,8 @@
 "prod.d.model": "Modelo",
 "prod.d.rim": "Aro",
 "prod.d.shape": "Forma",
+"prod.d.ship": "Envío",
+"prod.d.shipText": "Envío gratis en EE. UU. Devoluciones dentro de los 30 días de la entrega: sin usar, en su empaque original y sin lentes graduados.",
 "prod.d.size": "Medida",
 "prod.desc": "{kind} {name} en {color} ({cc}), {price} el armazón con envío gratis en EE. UU. Agrega tus lentes graduados en cuatro pasos cortos; un óptico con licencia revisa cada receta.",
 "prod.descTwin": "{kind} {name} en {color} ({cc}), medida {size}, {price} el armazón con envío gratis en EE. UU. Agrega tus lentes graduados; un óptico con licencia revisa cada receta.",
@@ -3094,7 +3098,7 @@
 "prod.notFoundCta": "Ver todos los armazones",
 "prod.photo": "Foto {k} de {n}",
 "prod.plateSide": "Por dentro de la patilla · tu medida",
-"prod.ship": "Envío gratis en EE. UU. · <a href=\"legal.html#returns\">Devoluciones</a> en 30 días: sin usar, en empaque original y sin lentes graduados",
+"prod.ship": "Envío gratis en EE. UU. · <a href=\"legal.html#returns\">Devoluciones</a>",
 "prod.soo": "Agotado",
 "prod.stock": "En existencia",
 "prod.trust": "Si cometemos un error al hacer tu receta, la rehacemos gratis",
@@ -4752,5 +4756,5 @@ null,
 }
 ]
 },
-"v": "20261217b"
+"v": "20261217c"
 }
