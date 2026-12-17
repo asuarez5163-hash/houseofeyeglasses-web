@@ -287,9 +287,12 @@
     const metaDesc = fill(T(twin && T('prod.descTwin') !== 'prod.descTwin' ? 'prod.descTwin' : 'prod.desc'), head).replace(/\s{2,}/g, ' ');       // 12/16: the twin's size too, as the Central writes it
     setHead('meta[name="description"]', 'content', metaDesc);
     setHead('meta[property="og:description"]', 'content', metaDesc);
-    // kicker: who it is for and the material ("Women · Acetate", "Sunglasses · Metal")
+    // kicker: the brand (a link to its page when the Central says it exists: own.brand), who it is for and the material when it is
+    // known ("Gucci · Women · Acetate", "Gucci · Sunglasses"): the same line the Central writes (lib/optica/paginas.py → _kicker)
     const who = isSun ? T('prod.kickerSun') : T('gender.' + (['men', 'women', 'kids', 'unisex'].includes(frame.g) ? frame.g : 'unisex'));
-    $('#pdp-kicker').textContent = [who, T('mat.' + frame.mat)].join(' · ');
+    const brandPage = detailLink('prod.d.brand');
+    $('#pdp-kicker').innerHTML = [brandPage ? `<a href="${esc(brandPage)}">${esc(frame.b)}</a>` : esc(frame.b), esc(who),
+      frame.mat === 'other' ? '' : esc(T('mat.' + frame.mat))].filter(Boolean).join(' · ');
     $('#pdp-price-v').textContent = CAT.price(frame.p);
     $('#pdp-color-name').textContent = `${CAT.colorName(frame)} · ${cc}`;
     $('#pdp-swatches').innerHTML = sibs().map((s, i) =>
@@ -323,12 +326,13 @@
     // 11/27: the gtin (UPC) is written only by the Central into the static page (lib/optica/paginas.py, config feed_gtin);
     // the catalogue does not carry it, so it is kept from the block already there, and only while it is the same frame
     let gtin;
-    try { const old = JSON.parse(el.textContent || '{}'); if (old.sku === frame.id && /^\d{8,14}$/.test(old.gtin || '')) gtin = old.gtin; } catch (e) { /* no block yet */ }
-    el.textContent = JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'Product',
+    try { const was = JSON.parse(el.textContent || '{}'), old = was.hasVariant ? was.hasVariant[0] : was; if (old.sku === frame.id && /^\d{8,14}$/.test(old.gtin || '')) gtin = old.gtin; } catch (e) { /* no block yet */ }
+    const others = frame.m ? (frame.v || []) : [];
+    const product = {
+      '@type': 'Product',
       name: [name, color, cc, kind, twin].filter(Boolean).join(' '), sku: frame.id, mpn: [frame.n, frame.cc].filter(Boolean).join(' '), gtin,
       brand: { '@type': 'Brand', name: frame.b }, category: kind, color, material: ['acetate', 'metal', 'titanium', 'tr90'].includes(frame.mat) ? T('mat.' + frame.mat) : undefined,
-      size, inProductGroupWithID: frame.m || undefined,
+      size, inProductGroupWithID: others.length ? undefined : frame.m || undefined,
       description: fill(T('prod.ld'), { brand: frame.b, model, kind: kind.toLowerCase(), color, cc: cc ? fill(T('prod.ldCc'), { cc }) : '', size }),
       image: photos, url,
       offers: {
@@ -349,7 +353,15 @@
           merchantReturnLink: SITE + 'legal.html#returns',
         },
       },
-    });
+    };
+    // a model with more colours is a ProductGroup: this colour in full, the others by their address (Google, «Product variants»,
+    // multi-page website). The Central writes the same block (lib/optica/paginas.py → _ld_grupo)
+    const codes = [frame, ...others].map(s => s.cc || '');
+    el.textContent = JSON.stringify({ '@context': 'https://schema.org', ...(others.length ? {
+      '@type': 'ProductGroup', productGroupID: frame.m, name, brand: product.brand,
+      variesBy: ['color', ...(new Set(codes).size < codes.length ? ['size'] : [])].map(p => 'https://schema.org/' + p),
+      hasVariant: [product, ...others.map(s => ({ url: SITE + CAT.url({ id: s.id, b: frame.b, n: frame.n, cc: s.cc }) }))],
+    } : product) });
   }
   const swatches = $('#pdp-swatches');
   swatches.addEventListener('keydown', e => {

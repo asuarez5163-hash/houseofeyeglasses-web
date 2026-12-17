@@ -5,6 +5,7 @@
 //   nombre del JSON-LD); pop.kicker, pop.h1 y pop.lead ya van escritos en el molde (data-i18n).
 // · home.lx.* y home.pop.*: las dos filas nuevas de la portada (src/pages/index.html, bloque 4). tp.n.hi/ar/poly son copia
 //   de js/i18n/tipo2.js (la portada no lo carga), como en js/i18n/pd-ficha.js: si cambian allí, cambian aquí.
+// · 12/17: además, seis marcas que se venden y a cuyas páginas casi no llegaba ningún enlace (Gucci, Tom Ford, Dior, Celine, Longchamp, Burberry).
 // · Los cinco enlaces de «Popular right now» son las búsquedas del puesto 8–20 de Search Console del 11/17 (28 días):
 //   adensco eyeglasses · emporio armani eye frames · mont blanc eyeglasses · italia independent eyeglasses · browline
 //   frames for men. Ninguna marca de la prueba de títulos (hasta el 12/07).
@@ -23,6 +24,7 @@ Object.assign(window.HOE_I18N.en, {
   "home.pop.mb": "Montblanc eyeglasses",
   "home.pop.ii": "Italia Independent eyeglasses",
   "home.pop.browm": "Browline frames for men",
+  "home.pop.gucci": "Gucci eyeglasses", "home.pop.tom-ford": "Tom Ford eyeglasses", "home.pop.dior": "Dior eyeglasses", "home.pop.celine": "Celine eyeglasses", "home.pop.longchamp": "Longchamp eyeglasses", "home.pop.burberry": "Burberry eyeglasses",
   "home.gd.cost": "Prescription glasses cost",
   "home.gd.lenses": "Lens thickness & coatings",
 });
@@ -40,6 +42,7 @@ Object.assign(window.HOE_I18N.es, {
   "home.pop.mb": "Espejuelos Montblanc",
   "home.pop.ii": "Espejuelos Italia Independent",
   "home.pop.browm": "Armazones browline para hombre",
+  "home.pop.gucci": "Espejuelos Gucci", "home.pop.tom-ford": "Espejuelos Tom Ford", "home.pop.dior": "Espejuelos Dior", "home.pop.celine": "Espejuelos Celine", "home.pop.longchamp": "Espejuelos Longchamp", "home.pop.burberry": "Espejuelos Burberry",
   "home.gd.cost": "Cuánto cuestan los espejuelos",
   "home.gd.lenses": "Grosor y tratamientos",
 });
