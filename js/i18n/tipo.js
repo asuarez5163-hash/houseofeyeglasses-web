@@ -39,7 +39,7 @@ Object.assign(window.HOE_I18N.en, {
   "tp.rx.q2": "Can I use the prescription I already have?",
   "tp.rx.a2": "Yes, as long as it has not expired. Type the numbers or upload a photo when you choose your lenses.",
   "tp.rx.q3": "How long does delivery take?",
-  "tp.rx.a3": "Standard U.S. shipping is free and the estimated delivery time is 5–10 business days. Prescription lenses are made to order, so they need lab time before they ship. See the <a href=\"legal.html#shipping\">shipping policy</a>.",
+  "tp.rx.a3": "Standard U.S. shipping is free. Frames ship in 1–3 business days (orders placed by 1:00 PM Eastern count from that day) and arrive within 5–10 business days of shipping. Prescription lenses are made to order, so the lab needs 10–15 business days before they ship. See the <a href=\"legal.html#shipping\">shipping policy</a>.",
   "tp.rx.q4": "Can I return them?",
   "tp.rx.a4": "Frames bought without prescription lenses can be returned within 30 days, unworn. Prescription lenses are made for you, so they cannot be returned once the lab starts; if we made a mistake, we remake them free. Details in the <a href=\"legal.html#returns\">returns policy</a>.",
   "tp.prog.meta": "Progressive Glasses Online (From $89) | House of Eyeglasses",
@@ -157,7 +157,7 @@ Object.assign(window.HOE_I18N.en, {
   "about.r3h": "Online only",
   "about.r3p": "<p>We do not have a walk-in store: everything happens on this site. Real people answer on WhatsApp, by phone and by email, in English and in Spanish.</p><p><a href=\"ayuda.html\">Help &amp; FAQ</a> · <a href=\"legal.html#shipping\">Shipping</a> · <a href=\"legal.html#returns\">Returns</a></p>",
   "about.r4h": "Company details",
-  "about.r4p": "<p>House of Eyeglasses LLC<br>16064 Dawnview Dr, Tampa, FL 33624<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
+  "about.r4p": "<p>House of Eyeglasses LLC<br>Florida, USA · Online store, no walk-in location<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
 });
 Object.assign(window.HOE_I18N.es, {
   "tp.kicker": "Lentes con receta",
@@ -195,7 +195,7 @@ Object.assign(window.HOE_I18N.es, {
   "tp.rx.q2": "¿Puedo usar la receta que ya tengo?",
   "tp.rx.a2": "Sí, mientras no esté vencida. Escribe los números o sube una foto al elegir tus lentes.",
   "tp.rx.q3": "¿Cuánto tarda la entrega?",
-  "tp.rx.a3": "El envío estándar en EE. UU. es gratis y la entrega estimada es de 5 a 10 días hábiles. Los lentes con receta se hacen por encargo, así que necesitan tiempo de laboratorio antes de salir. Mira la <a href=\"legal.html#shipping\">política de envíos</a>.",
+  "tp.rx.a3": "El envío estándar en EE. UU. es gratis. Los armazones salen en 1–3 días hábiles (los pedidos hechos antes de la 1:00 PM hora del Este cuentan desde ese día) y llegan en 5 a 10 días hábiles desde el envío. Los lentes con receta se hacen por encargo, así que el laboratorio necesita 10–15 días hábiles antes de que salgan. Mira la <a href=\"legal.html#shipping\">política de envíos</a>.",
   "tp.rx.q4": "¿Los puedo devolver?",
   "tp.rx.a4": "Los armazones comprados sin lentes con receta se pueden devolver en 30 días, sin usar. Los lentes con receta se hacen para ti, así que no se pueden devolver una vez que el laboratorio empieza; si el error fue nuestro, los rehacemos gratis. Detalles en la <a href=\"legal.html#returns\">política de devoluciones</a>.",
   "tp.prog.meta": "Espejuelos Progresivos Online (Desde $89) | House of Eyeglasses",
@@ -313,5 +313,5 @@ Object.assign(window.HOE_I18N.es, {
   "about.r3h": "Solo por internet",
   "about.r3p": "<p>No tenemos tienda para visitar: todo pasa en este sitio. Te atienden personas reales por WhatsApp, por teléfono y por correo, en inglés y en español.</p><p><a href=\"ayuda.html\">Ayuda</a> · <a href=\"legal.html#shipping\">Envíos</a> · <a href=\"legal.html#returns\">Devoluciones</a></p>",
   "about.r4h": "Datos de la empresa",
-  "about.r4p": "<p>House of Eyeglasses LLC<br>16064 Dawnview Dr, Tampa, FL 33624<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
+  "about.r4p": "<p>House of Eyeglasses LLC<br>Florida, EE. UU. · Tienda online, sin local de atención al público<br><a href=\"mailto:amm@houseofeyeglasses.com\">amm@houseofeyeglasses.com</a> · <a href=\"tel:+17863166252\">(786) 316-6252</a> · <a href=\"https://wa.me/17863166252\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>",
 });
