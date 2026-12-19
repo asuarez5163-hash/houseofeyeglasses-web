@@ -1,0 +1,7 @@
+/* reading-glasses.html (11/30): the strength-by-age table inside a .tp-row: hairlines, no box, numbers in columns.
+   A new file (not tipo.css): the CDN keeps a published stylesheet for 30 days under the same ?v=. */
+.tp-table { width: 100%; max-width: 420px; margin: 4px 0 18px; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.tp-table th, .tp-table td { padding: 10px 2px; text-align: left; font-weight: 400; border-bottom: 1px solid rgba(20, 19, 18, .16); }
+.tp-table thead th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.tp-table td + td, .tp-table th + th { text-align: right; }
+.tp-table tbody tr:last-child > * { border-bottom-color: rgba(20, 19, 18, .4); }

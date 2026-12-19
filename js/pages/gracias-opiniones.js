@@ -24,11 +24,17 @@
     for (let n = (lab ? 15 : 3) + 10; n > 0; n--) next(d);
     return d.toISOString().slice(0, 10);
   }
+  // 12/19 PASO 22: a second ask for the order that failed once (a dropped connection, the Worker slow for a moment) left the buyer
+  // without the survey for good (tested: the page showed the order, no survey). Now it asks again, up to 4 times in ~12 s.
+  const ask = (n) => C.order(sid).catch(e => {
+    if (n >= 3) throw e;
+    return new Promise(res => setTimeout(res, 1500 * (n + 1))).then(() => ask(n + 1));
+  });
   function offer() {
     if (done || ok.hidden) return;
     done = true;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* private mode: offer it anyway */ }
-    C.order(sid).then(r => {
+    ask(0).then(r => {
       if (!r || r.estado !== 'pagado' || !r.mail) return;
       const eta = arrival(r.items);
       window.___gcfg = { lang: window.hoeLang && window.hoeLang() === 'es' ? 'es' : 'en_US' };

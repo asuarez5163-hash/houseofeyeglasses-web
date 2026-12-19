@@ -1,0 +1,5 @@
+/* Catalog, 11/30: while js/pages/catalogo.js has not painted the grid yet, the empty grid keeps a screen and a half of room,
+   so the text below it (the «About» rows) and the footer start off screen and are not pushed down when the 36 frames appear
+   (measured on a slow phone: a 0.88 layout shift at 4.7 s). Off while the «no frames match» line shows. New file: the CDN
+   keeps catalogo.css 30 days under the same ?v=. */
+.catp-results:has(#cat-empty[hidden]) .catp-grid:empty { min-height: 150svh; }

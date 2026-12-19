@@ -1,0 +1,41 @@
+/* 12/19 (paso 6): the showcase of the eleven service pages (the ten lens pages and sunglasses.html). The look of the sunglasses bar
+   (a gold hairline on top, quiet uppercase audience buttons with a gold underline) with the catalog's selects (.catp-sort), grid
+   (.catp-grid), «Show more» (.catp-more) and empty state (.catp-empty) from css/pages/catalogo.css. js/pages/vitrina.js only shows,
+   hides and orders the cards the Central wrote into the HTML. Prefix: vit- */
+.vit-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px;
+  margin: 0 0 clamp(32px, 4vw, 56px); padding: 10px 0; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--line);
+}
+.vit-g { display: flex; flex-wrap: wrap; align-items: center; gap: 4px clamp(18px, 2.4vw, 36px); }
+.vit-g button {
+  position: relative; min-height: 42px; padding: 0; border: 0; background: transparent; color: var(--ink-3);
+  font: 400 var(--fs-small)/1 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  transition: color .2s var(--ease-out);
+}
+.vit-g button::after {
+  content: ""; position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s var(--ease-out);
+}
+.vit-g button[aria-pressed="true"] { color: var(--ink); }
+.vit-g button[aria-pressed="true"]::after { transform: scaleX(1); }
+.vit-g button:disabled { opacity: .4; cursor: default; }
+.vit-g button:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) { .vit-g button:not(:disabled):hover { color: var(--ink); } }
+.vit-sel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.vit-count { flex: none; margin: 0 0 0 auto; color: var(--ink-3); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+
+/* 24 at a time: before the script runs the CSS already shows exactly those 24 (no jump when it takes over) */
+.vit-grid:not(.is-live) > .fcard:nth-child(n+25), .vit-grid > .fcard.is-out { display: none; }
+.vit .catp-more[hidden], .vit .catp-empty[hidden] { display: none; }
+.vit .catp-empty { padding-block: clamp(40px, 6vw, 80px); }
+
+@media (max-width: 860px) {
+  .vit-bar { flex-direction: column; align-items: stretch; gap: 4px; padding-block: 6px 12px; }
+  .vit-g { justify-content: space-between; gap: 2px 12px; }
+  .vit-g button { min-height: 44px; font-size: 11px; }
+  .vit-sel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; padding-top: 4px; }
+  .vit-sel .catp-sort { display: grid; gap: 2px; min-width: 0; }
+  .vit-sel .catp-sort select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  .vit-count { margin: 6px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vit-g button, .vit-g button::after { transition: none; } }

@@ -1,0 +1,30 @@
+/* Opiniones de compradores (12/19 PASO 22): el formulario opinion.html (js/pages/opinion.js). Las estrellas .rv-stars y el
+   bloque de la ficha viven en css/pages/producto.css. C-cine: plano, hairlines --line, dorado como hilo, radios 0, sin sombras.
+   Prefijo: op-. Tokens: css/styles.css :root. */
+
+/* ---- formulario (opinion.html) ---- */
+.op-page .op-wrap { max-width: var(--read); margin: 0 auto; padding: calc(var(--hdr-h) + 48px) var(--gutter) var(--sec-y-sm); }
+.op-page h1 { margin: 8px 0 0; font: 300 var(--fs-display)/1.05 var(--font-ui); color: var(--ink); }
+.op-page .lead { margin: 16px 0 0; font: 300 var(--fs-lead)/1.45 var(--font-ui); color: var(--ink); max-width: var(--measure); }
+.op-order { margin: 12px 0 0; font-size: var(--fs-small); color: rgba(244, 242, 238, .72); }
+.op-form { margin-top: 32px; display: grid; gap: 24px; }
+.op-field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.op-lbl { font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--gold); padding: 0; }
+.op-input, .op-text {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: transparent;
+  color: var(--ink); font: 300 16px/1.5 var(--font-ui);
+}
+.op-text { min-height: 140px; resize: vertical; }
+.op-input:focus-visible, .op-text:focus-visible { outline: none; border-color: var(--gold); }
+/* estrellas del formulario: 5 radios reales (teclado y lector de pantalla), dibujadas como estrellas de 44 px */
+.op-stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.op-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.op-stars label { display: grid; place-items: center; width: 44px; height: 44px; font-size: 30px; line-height: 1; color: var(--line); cursor: pointer; transition: color .15s; }
+.op-stars label:hover, .op-stars label:hover ~ label,
+.op-stars input:checked ~ label { color: var(--gold); }
+.op-stars input:focus-visible + label { outline: 1px solid var(--gold); outline-offset: 2px; }
+.op-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink); cursor: pointer; }
+.op-check input { margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+.op-hint { margin: 0; font-size: var(--fs-small); color: rgba(244, 242, 238, .72); max-width: var(--measure); }
+.op-msg { margin: 0; font-size: 15px; color: var(--ink); border-left: 1px solid var(--gold); padding-left: 12px; }
+.op-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 24px; }
