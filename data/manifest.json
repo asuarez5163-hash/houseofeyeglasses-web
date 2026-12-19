@@ -1,13 +1,13 @@
 {
- "v": "2026-12-18T07:51:01Z",
- "total": 12461,
+ "v": "2026-12-18T23:13:09Z",
+ "total": 12524,
  "chunks": {
-  "men": "data/c/men.dc791482.json",
-  "women": "data/c/women.6af42194.json",
-  "kids": "data/c/kids.4700b507.json",
-  "sun": "data/c/sun.c73cb8f5.json"
+  "men": "data/c/men.eabce0b9.json",
+  "women": "data/c/women.52ffa62a.json",
+  "kids": "data/c/kids.a1afb720.json",
+  "sun": "data/c/sun.5741d5d5.json"
  },
- "search": "data/s/index.4959c35f.json",
+ "search": "data/s/index.957a9117.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -19,8 +19,8 @@
   "HOE-M-924",
   "HOE-W-928",
   "HOE-M-3370",
-  "HOE-W-723",
-  "HOE-W-978"
+  "HOE-M-752",
+  "HOE-W-723"
  ],
  "facets": {
   "brand": [
@@ -194,7 +194,6 @@
    "Rudy Project",
    "SPY",
    "Saint Laurent",
-   "Salt",
    "Salvatore Ferragamo",
    "Sandro",
    "Scotch & Soda",
@@ -326,9 +325,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.68426fed.json",
-  "men": "data/t/men.ca692764.json",
+  "men": "data/t/men.c60dfd01.json",
   "sun": "data/t/sun.efcf7624.json",
-  "women": "data/t/women.c8f14af9.json"
+  "women": "data/t/women.7c9da3a4.json"
  },
  "pages": 1
 }
