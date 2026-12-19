@@ -39,12 +39,12 @@
     // Catalog page head: ONE photo per category (Armando 11/14: the man's photo came up for every category).
     // Why: js/pages/catalogo.js only changes `src` of #cat-photo-img, and a `srcset` that has a 1x candidate wins over
     // `src`, so the photo written in the HTML (the man) never left. This script owns the srcset: it follows
-    // <main data-cat> (that script keeps it on the category shown), so Men is the only place with the man and
-    // "All frames" shows a frame alone. It runs in the <head> BEFORE the stylesheets (head_first) so the photo of ?cat=
-    // starts downloading with the page; the <img> takes it the moment it is parsed (hoeCatPhoto.go(), called right
-    // after the <img> in src/pages/catalogo.html), so no other photo is ever painted or downloaded first.
+    // main[data-cat] (that script keeps it on the category shown), so Men is the only place with the man and
+    // "All frames" shows a frame alone. It runs in the head BEFORE the stylesheets (head_first) so the photo of ?cat=
+    // starts downloading with the page; the img element takes it the moment it is parsed (hoeCatPhoto.go(), called right
+    // after the img element in src/pages/catalogo.html), so no other photo is ever painted or downloaded first.
     (function () {
-      // assets/img/<file>.jpg + <file>@2x.jpg · its pixels · its crop (the 21:9 band · a tall phone); "all": the style above
+      // assets/img/{file}.jpg + {file}@2x.jpg · its pixels · its crop (the 21:9 band · a tall phone); "all": the style above
       var PHOTO = {
         all:   ['ambiente-armazon',   2400, 1600],
         men:   ['foto-hombre-grande', 1800, 1200, '50% 28%', '50% 22%'],
@@ -55,12 +55,12 @@
       var ALIAS = { sunglasses: 'sun', sun: 'sun', men: 'men', women: 'women', kids: 'kids' };
       var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
       // 11/30: width descriptors, so a phone takes the size it needs (it took the @2x, 1.2 MB, and painted it at 12 s on a slow
-      // 4G). Extra widths made from the @2x (assets/img/<file>-<w>w.jpg). sizes: a landscape photo covers a band up to ~960px
+      // 4G). Extra widths made from the @2x (assets/img/{file}-{w}w.jpg). sizes: a landscape photo covers a band up to ~960px
       // wide on a phone (object-fit: cover on a tall band), a portrait one the screen width.
       var WIDTHS = { all: [960, 1440, 1920, 2880], men: [960, 1440, 2880], women: [960, 1440, 2880], kids: [640, 960, 1920], sun: [640, 960, 1920] };
       // 12/16: AVIF first, WebP for the browsers without it, and for a phone held upright the centre of a landscape photo alone
-      // (<file>-phone.avif, the part it shows): the photo of "All frames" went from 292 KB to 40-odd (3.9 s on a slow phone).
-      var PHONE = { all: 1, men: 1, women: 1 }, TEL = '(max-width: 500px) and (max-aspect-ratio: 3/5)';   // = the media of the first <source>
+      // ({file}-phone.avif, the part it shows): the photo of "All frames" went from 292 KB to 40-odd (3.9 s on a slow phone).
+      var PHONE = { all: 1, men: 1, women: 1 }, TEL = '(max-width: 500px) and (max-aspect-ratio: 3/5)';   // = the media of the first source element
       var srcset = function (c, ext) {
         var p = PHOTO[c], f = 'assets/img/' + p[0], l = WIDTHS[c].map(function (w) { return [w, f + '-' + w + 'w.' + ext]; });
         l.push([p[1], f + '.' + ext], [p[1] * 2, f + '@2x.' + ext]);
@@ -85,7 +85,7 @@
       var tel = function (c) { return 'assets/img/' + PHOTO[c][0] + '-phone.avif'; };
       if (PHONE[first]) early(tel(first), '', TEL);
       early(srcset(first, 'avif'), sizes(first), PHONE[first] ? 'not all and ' + TEL : '');
-      // the two <source> (phone crop, AVIF) and the <img> (WebP) of a <picture>, for one category
+      // the two source elements (phone crop, AVIF) and the img (WebP) of a picture element, for one category
       var fill = function (pic, c) {
         var s = pic.querySelectorAll('source'), i = pic.querySelector('img');
         if (PHONE[c]) s[0].setAttribute('srcset', tel(c)); else s[0].removeAttribute('srcset');
