@@ -2,4 +2,23 @@ User-agent: *
 Allow: /
 Disallow: /pruebatelos.html?
 Disallow: /tpl/
+# Catalog filters and sort orders with no search demand of their own (their pages: brand, style, rimless, color, material).
+# Open on purpose: cat, brand, gender, shape.
+Disallow: /catalogo*?sort=
+Disallow: /catalogo*&sort=
+Disallow: /catalogo*?page=
+Disallow: /catalogo*&page=
+Disallow: /catalogo*?color=
+Disallow: /catalogo*&color=
+Disallow: /catalogo*?material=
+Disallow: /catalogo*&material=
+Disallow: /catalogo*?lens=
+Disallow: /catalogo*&lens=
+Disallow: /catalogo*?price=
+Disallow: /catalogo*&price=
+Disallow: /catalogo*?size=
+Disallow: /catalogo*&size=
+Disallow: /catalogo*?rim=
+Disallow: /catalogo*&rim=
 Sitemap: https://houseofeyeglasses.com/sitemap.xml
+Sitemap: https://houseofeyeglasses.com/sitemap-videos.xml
