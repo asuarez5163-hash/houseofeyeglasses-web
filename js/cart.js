@@ -59,6 +59,11 @@
   const count = () => get().items.length;
   const total = () => get().items.reduce((a, i) => a + (Number(i.price) || 0), 0);
   const price = n => (window.hoeCatalog ? window.hoeCatalog.price(n) : '$' + n);
+  // 12/19 (PASO 7): the regular price of a line, struck through = the line with its frame at the regular price (it.listPrice, the
+  // B2B Frames MSRP the product page saves only when it is above the frame price) and the same lenses. 0 = one price. Only shown:
+  // what is charged is still it.price (pay() sends nothing else).
+  const wasOf = it => { const lp = Number(it && it.listPrice) || 0, fp = Number(it && it.framePrice) || 0; return fp > 0 && lp > fp ? (Number(it.price) || 0) + lp - fp : 0; };
+  const wasHtml = (it, cls) => { const w = wasOf(it); return w ? `<s class="${cls}"><span class="visually-hidden">${esc(T('prod.was'))}</span>${price(w)}</s> ` : ''; };
   const colorOf = it => { const c = it.colorName; return (c && typeof c === 'object' ? (c[L()] || c.en) : c) || T('color.' + it.colorKey); };
   // the name a line SHOWS (cart page, this drawer, pago.html) = the frame's title in the Google/Meta feed, in English whatever the
   // language (hoeCatalog.feedTitle): Meta checks the cart against its catalog. Made from the line itself: its name (hoeCatalog.name
@@ -114,7 +119,7 @@
         <span class="cart-mini-meta">
           <b style="font-size:calc(var(--fs-title, 21px) - 2px)">${esc(title(it))}</b>
           <span>${esc(colorOf(it))} · ${esc(T('band.' + it.band))} · ${esc(useLine(it))}</span>
-          <span class="cart-mini-price">${price(it.price)} · ${esc(T('prod.included'))}</span>
+          <span class="cart-mini-price">${wasHtml(it, 'cart-mini-was')}${price(it.price)} · ${esc(T('prod.included'))}</span>
         </span>
         <button type="button" class="cart-mini-x" data-remove="${esc(it.id)}" aria-label="${esc(T('cart.remove'))}: ${esc(title(it))}">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
@@ -155,5 +160,5 @@
   };
   const order = sid => fetchJson(API + '/pedido?s=' + encodeURIComponent(sid), { method: 'GET' }, 20000);
 
-  window.hoeCart = { get, add, remove, update, clear, count, total, price, colorOf, title, lensName, rxLine, fill, useLine, ship, setShip, pdText, rxIssues, pdMissing, proofMissing, fileMissing, dropFiles, dropped: () => dropped, KEY, API, config, pay, order };
+  window.hoeCart = { get, add, remove, update, clear, count, total, price, wasOf, wasHtml, colorOf, title, lensName, rxLine, fill, useLine, ship, setShip, pdText, rxIssues, pdMissing, proofMissing, fileMissing, dropFiles, dropped: () => dropped, KEY, API, config, pay, order };
 })();

@@ -75,7 +75,7 @@
     return `<li class="cart-line" data-id="${esc(it.id)}">
       <div class="cart-line-art"><span class="cart-line-img" role="img" aria-label="${esc(C.title(it))}" style="background-image:url('${esc(it.img)}')"></span></div>
       <div class="cart-line-main">
-        <div class="cart-line-top"><span class="cart-line-name">${esc(C.title(it))}</span><span class="cart-line-price">${C.price(it.price)}</span></div>
+        <div class="cart-line-top"><span class="cart-line-name">${esc(C.title(it))}</span><span class="cart-line-amt">${C.wasHtml ? C.wasHtml(it, 'cart-line-was') : ''}<span class="cart-line-price">${C.price(it.price)}</span></span></div>
         <p class="cart-line-meta">${esc(C.colorOf(it))}${it.cc ? ` · ${esc(it.cc)}` : ''} · ${esc(T('band.' + it.band))} · ${esc(sizeOf(it))}</p>
         <p class="cart-line-meta"><span class="k">${T('cart.lenses')}:</span> ${esc(lenses)} · ${esc(T('prod.included'))}</p>
         <p class="cart-line-meta cart-line-rx"><span class="k">${T('cart.rx')}:</span> <b>${esc(rxText(it))}</b> <a class="cart-line-edit" href="${esc(editHref(it, 3))}">${T('cart.edit')}</a></p>
@@ -192,7 +192,7 @@
       busy(false);
       const data = (err && err.data) || {};
       if (err && err.status === 409 && Array.isArray(data.items)) {
-        data.items.forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price })));
+        data.items.forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price, listPrice: 0 })));   // 12/19: a changed price drops the strikethrough
         say(T('cart.priceChanged')); render(); return;
       }
       if (err && err.status === 400 && data.error === 'receta_archivo' && Array.isArray(data.items)) {
@@ -201,7 +201,7 @@
       if (err && err.status === 400 && data.error === 'no_disponible' && Array.isArray(data.items)) {
         const gone = new Set(data.items.filter(p => p.motivo !== 'precio').map(p => p.sku));
         C.get().items.filter(it => gone.has(it.sku)).forEach(it => C.remove(it.id));
-        data.items.filter(p => p.motivo === 'precio').forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price })));
+        data.items.filter(p => p.motivo === 'precio').forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price, listPrice: 0 })));
         say(T('cart.unavailable')); render(); return;
       }
       if (err && err.status === 503 && data.error === 'apagado') { cfg = Object.assign({}, cfg, { pagos: false }); render(); showProto(false); return; }

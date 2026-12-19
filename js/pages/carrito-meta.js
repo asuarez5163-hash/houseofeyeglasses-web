@@ -88,7 +88,7 @@
     return {
       sku: f.id, ...(CAT.hasPages() ? { u: CAT.slug(f.b, f.n, f.cc, f.id) } : {}), name: CAT.name(f),
       colorName: { en: (f.colRaw && f.colRaw.en) || f.col, es: (f.colRaw && f.colRaw.es) || (f.colRaw && f.colRaw.en) || f.col },
-      colorKey: f.col, cc: f.cc, img: CAT.img(f), price: p, framePrice: p, band: f.size.band,
+      colorKey: f.col, cc: f.cc, img: CAT.img(f), price: p, framePrice: p, ...(Number(f.lp) > p ? { listPrice: Number(f.lp) } : {}), band: f.size.band,
       size: { lens: f.size.lens, bridge: f.size.bridge, temple: f.size.temple, total: f.size.total },
       use: 'non-rx', material: '', coatings: [], rx: { path: 'none' },
     };

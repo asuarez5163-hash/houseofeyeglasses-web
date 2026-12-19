@@ -1477,6 +1477,7 @@
 "prod.tryonShort": "Try on",
 "prod.view.size": "Size",
 "prod.views": "Views",
+"prod.was": "Regular price",
 "prod.who.kids": "Sized for kids.",
 "prod.who.men": "Made for men.",
 "prod.who.unisex": "A unisex frame, for men and women.",
@@ -3106,6 +3107,7 @@
 "prod.tryonShort": "Pruébatelos",
 "prod.view.size": "Medida",
 "prod.views": "Vistas",
+"prod.was": "Precio normal",
 "prod.who.kids": "A la medida de los niños.",
 "prod.who.men": "Hecho para hombre.",
 "prod.who.unisex": "Unisex: para hombre y para mujer.",
@@ -4116,7 +4118,8 @@
 "price",
 "size",
 "stock",
-"swatches"
+"swatches",
+"was"
 ],
 "sol": [
 "about",
@@ -4756,5 +4759,5 @@ null,
 }
 ]
 },
-"v": "20261217c"
+"v": "20261219a"
 }

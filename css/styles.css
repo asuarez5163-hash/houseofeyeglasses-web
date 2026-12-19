@@ -494,6 +494,7 @@ main [id] { scroll-margin-top: calc(var(--hdr-glass) + 16px); }
 .cart-mini-meta { display: grid; gap: 2px; min-width: 0; font-size: 13px; color: var(--ink-2); }
 .cart-mini-meta b { font: 400 17px/1.25 var(--font-ui); color: var(--ink); }
 .cart-mini-price { color: var(--ink-3); }
+.cart-mini-was { margin-right: .1em; text-decoration-thickness: 1px; }   /* 12/19: regular price (MSRP), struck through */
 .cart-mini-x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); transition: color .2s, background-color .2s; }
 .cart-mini-x svg { width: 14px; height: 14px; stroke-width: 1.6; }
 .cart-mini-x:hover { color: var(--ink); background: rgba(244, 242, 238, .08); }

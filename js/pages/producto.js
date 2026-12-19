@@ -278,6 +278,17 @@
   const sibName = s => (s.self ? CAT.colorName(frame) : T('color.' + s.col)) + (s.cc ? ` · ${CAT.ccShort(s.cc)}` : '');
   const twin = (own && typeof own.twin === 'string' && own.twin) || '';
   const detailLink = k => (!own ? '' : k === 'prod.d.brand' ? own.brand : (own.styles && own.styles[k.slice(7)])) || '';   // 'prod.d.shape' → own.styles.shape
+  // 12/19 (Armando, PASO 7): the regular price struck through = frame.lp, the B2B Frames MSRP, only when it is above the price
+  // charged (the Central decides: lib/optica/export._precio_lista; the Google feed says the same, price = lp and sale_price = p).
+  // The same element the Central writes in {{ssr:was}}. No lp: one price, nothing struck through.
+  const listPrice = () => { const lp = Number(frame.lp) || 0; return lp > (Number(frame.p) || 0) ? lp : 0; };
+  function paintWas() {
+    const v = $('#pdp-price-v'), lp = listPrice();
+    let was = $('#pdp-price-was');
+    if (!lp) { if (was) was.remove(); return; }
+    if (!was) { was = document.createElement('s'); was.className = 'pdp-price__was'; was.id = 'pdp-price-was'; v.parentNode.insertBefore(was, v); }
+    was.innerHTML = `<span class="visually-hidden" data-i18n="prod.was">${esc(T('prod.was'))}</span>${CAT.price(lp)}`;
+  }
   function renderBuy() {
     $('#pdp-name').textContent = name;
     const head = { name, color: CAT.colorName(frame), cc, kind: T(isSun ? 'prod.kindSun' : 'prod.kind'), price: CAT.price(frame.p), size: twin };
@@ -294,6 +305,7 @@
     $('#pdp-kicker').innerHTML = [brandPage ? `<a href="${esc(brandPage)}">${esc(frame.b)}</a>` : esc(frame.b), esc(who),
       frame.mat === 'other' ? '' : esc(T('mat.' + frame.mat))].filter(Boolean).join(' · ');
     $('#pdp-price-v').textContent = CAT.price(frame.p);
+    paintWas();
     $('#pdp-color-name').textContent = `${CAT.colorName(frame)} · ${cc}`;
     $('#pdp-swatches').innerHTML = sibs().map((s, i) =>
       `<a role="radio" aria-checked="${s.self}" tabindex="${i === 0 ? 0 : -1}" href="${esc(CAT.url({ id: s.id, b: frame.b, n: frame.n, cc: s.cc }))}" style="--c:${CAT.colorHex(s.col)}" aria-label="${esc(sibName(s))}" data-sku="${esc(s.id)}"${s.self ? ' aria-current="page"' : ''}></a>`).join('');
@@ -1020,7 +1032,7 @@
     state.done[1] = state.done[3] = state.done[4] = true;
     const pkg = {
       sku: frame.id, ...(CAT.hasPages() ? { u: CAT.slug(frame.b, frame.n, frame.cc, frame.id) } : {}), name, colorName: { en: (frame.colRaw && frame.colRaw.en) || frame.col, es: (frame.colRaw && frame.colRaw.es) || (frame.colRaw && frame.colRaw.en) || frame.col },
-      colorKey: frame.col, cc: frame.cc, img: CAT.img(frame), price: totalPrice(), framePrice: Number(frame.p) || 0, band: frame.size.band,
+      colorKey: frame.col, cc: frame.cc, img: CAT.img(frame), price: totalPrice(), framePrice: Number(frame.p) || 0, ...(listPrice() ? { listPrice: listPrice() } : {}), band: frame.size.band,
       size: { lens: frame.size.lens, bridge: frame.size.bridge, temple: frame.size.temple, total: frame.size.total },
       use: state.use, material: noRx() ? '' : state.material, coatings: noRx() ? [] : [...LOCKED, ...state.extras], rx: rxForCart(),
       ...(state.use === 'progressive' ? { tier: state.tier } : {}),

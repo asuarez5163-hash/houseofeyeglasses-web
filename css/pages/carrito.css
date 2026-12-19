@@ -18,6 +18,8 @@ main.cart-page { padding-bottom: 0; }
 .cart-line-main { min-width: 0; display: grid; gap: 6px; align-content: start; }
 .cart-line-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
 .cart-line-name { font: 300 var(--fs-title)/1.2 var(--font-ui); color: var(--ink); }
+.cart-line-amt { flex: none; display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }   /* 12/19: struck regular price + price */
+.cart-line-was { font: 400 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: .08em; color: var(--ink-3); text-decoration-thickness: 1px; }
 .cart-line-price { flex: none; font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 .cart-line-meta { margin: 0; font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
 .cart-line-meta .k { color: var(--ink-3); }
