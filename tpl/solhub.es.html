@@ -33,6 +33,8 @@
   <link rel="stylesheet" href="css/pages/marca.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/sunglasses.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/catalogo.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/vitrina.css?v=20261219b">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -125,27 +127,65 @@
       </div>
     </section>
 
-    <!-- the real HOE-S-* inventory, read from Central's single solar chunk -->
-    <section class="sec sun-shop cp-frames" aria-labelledby="sun-shop-title">
+    <!-- the real HOE-S-* inventory: 240 written into the HTML by the Central (12/19, paso 6), filtered in place by js/pages/vitrina.js -->
+    <section class="sec sun-shop cp-frames vit" aria-labelledby="sun-shop-title" data-vit="sun">
       <div class="sec-head" data-reveal-self>
         <div class="page-head">
           <p class="kicker" data-i18n="sun.shop.kicker">Colección solar</p>
           <h2 id="sun-shop-title" data-i18n="sun.shop.title">Encuentra tu par.</h2>
           <p class="lead" data-i18n="sun.shop.lead">Cada modelo de abajo es un lente de sol real de nuestro inventario. Los modelos unisex aparecen en Mujer y Hombre.</p>
         </div>
-        <a class="link-arrow" id="sun-all-link" href="catalogo.es.html?cat=sun"><span data-i18n="sun.shop.allLink">Ver la colección completa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
+        <a class="link-arrow" id="sun-all-link" href="catalogo.es.html?cat=sun" data-vit-all><span data-i18n="sun.shop.allLink">Ver la colección completa</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
-      <div class="sun-shop__bar">
-        <div class="sun-filters" role="group" aria-label="Filtrar lentes de sol por público" data-i18n-aria="sun.shop.filtersAria">
-          <button class="sun-filter" type="button" data-sun-filter="all" aria-controls="sun-grid" aria-pressed="true" data-i18n="sun.shop.all">Todos</button>
-          <button class="sun-filter" type="button" data-sun-filter="women" aria-controls="sun-grid" aria-pressed="false" data-i18n="sun.shop.women">Mujer</button>
-          <button class="sun-filter" type="button" data-sun-filter="men" aria-controls="sun-grid" aria-pressed="false" data-i18n="sun.shop.men">Hombre</button>
-          <button class="sun-filter" type="button" data-sun-filter="kids" aria-controls="sun-grid" aria-pressed="false" data-i18n="sun.shop.kids">Niños</button>
+      <div class="vit-bar">
+        <div class="vit-g" role="group" aria-label="Filtrar lentes de sol por público" data-i18n-aria="sun.shop.filtersAria">
+          <button type="button" data-vit-g="all" aria-pressed="true" data-i18n="sun.shop.all">Todos</button>
+          <button type="button" data-vit-g="women" aria-pressed="false" data-i18n="sun.shop.women">Mujer</button>
+          <button type="button" data-vit-g="men" aria-pressed="false" data-i18n="sun.shop.men">Hombre</button>
+          <button type="button" data-vit-g="kids" aria-pressed="false" data-i18n="sun.shop.kids">Niños</button>
         </div>
-        <p class="sun-count" id="sun-count" aria-live="polite">{{ssr:count}}</p>
+        <div class="vit-sel">
+          <label class="catp-sort"><span data-i18n="catalogo.f.shape">Forma</span>
+            <select data-vit-f="sh" data-i18n-aria="catalogo.f.shape" aria-label="Forma">
+            <option value="" data-i18n="vit.anyShape">Todas</option>
+            <option value="round" data-i18n="shape.round">Redondos</option>
+            <option value="square" data-i18n="shape.square">Cuadrados</option>
+            <option value="rect" data-i18n="shape.rect">Rectangulares</option>
+            <option value="cateye" data-i18n="shape.cateye">Ojo de gato</option>
+            <option value="aviator" data-i18n="shape.aviator">Aviador</option>
+            <option value="browline" data-i18n="shape.browline">Browline</option>
+            <option value="oval" data-i18n="shape.oval">Ovalados</option>
+            <option value="geo" data-i18n="shape.geo">Geométricos</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.f.material">Material</span>
+            <select data-vit-f="mat" data-i18n-aria="catalogo.f.material" aria-label="Material">
+            <option value="" data-i18n="vit.anyMat">Todos</option>
+            <option value="acetate" data-i18n="mat.acetate">Acetato</option>
+            <option value="metal" data-i18n="mat.metal">Metal</option>
+            <option value="titanium" data-i18n="mat.titanium">Titanio</option>
+            <option value="tr90" data-i18n="mat.tr90">TR-90 (flexible)</option>
+            <option value="mixed" data-i18n="mat.mixed">Materiales mixtos</option>
+            <option value="other" data-i18n="mat.other">Otro material</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Ordenar</span>
+            <select data-vit-sort data-i18n-aria="catalogo.sort" aria-label="Ordenar">
+            <option value="rel" data-i18n="catalogo.sort.rel">Relevancia</option>
+            <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Precio, de menor a mayor</option>
+            <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Precio, de mayor a menor</option>
+            <option value="brand" data-i18n="catalogo.sort.brand">Marca A–Z</option>
+            </select></label>
+        </div>
+        <p class="vit-count" id="sun-count" data-vit-count aria-live="polite">{{ssr:count}}</p>
       </div>
-      <ul class="look-grid sun-grid" id="sun-grid">{{ssr:cards}}</ul>
-      <script>document.getElementById('sun-grid').textContent = '';</script><!-- js/pages/sunglasses.js paints them, with its filters -->
+      <ul class="catp-grid vit-grid" id="sun-grid" data-vit-grid data-n="240">{{ssr:cards}}</ul>
+      <div class="catp-empty" data-vit-empty hidden>
+        <p data-i18n="catalogo.empty">Ningún armazón coincide con estos filtros.</p>
+        <button type="button" class="link-u" data-vit-clear data-i18n="catalogo.emptyCta">Limpiar los filtros</button>
+      </div>
+      <div class="catp-more" data-vit-more>
+        <p class="catp-shown" data-vit-shown></p>
+        <button type="button" class="btn btn--ghost" data-vit-more-btn><span data-i18n="catalogo.more">Ver más</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+      </div>
       {{ssr:ld}}
     </section>
 
@@ -454,6 +494,8 @@
   <script src="js/i18n/servicios.js?v=20261219b"></script>
   <script src="js/i18n/servicios2.js?v=20261219b"></script>
   <script src="js/i18n/seo1217.js?v=20261219b"></script>
+  <script src="js/i18n/catalogo.js?v=20261219b"></script>
+  <script src="js/i18n/vitrina.js?v=20261219b"></script>
   <script src="js/catalog.js?v=20261219b"></script>
   <script src="js/data/search.js?v=20261219b"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -463,6 +505,6 @@
   <script src="js/data/lenses.js?v=20261219b"></script>
   <script src="js/cart.js?v=20261219b"></script>
   <script src="js/pages/servicios.js?v=20261219b"></script>
-  <script src="js/pages/sunglasses.js?v=20261219b"></script>
+  <script src="js/pages/vitrina.js?v=20261219b"></script>
 </body>
 </html>

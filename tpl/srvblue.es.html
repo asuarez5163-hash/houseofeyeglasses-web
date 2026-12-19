@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="css/pages/ayuda.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/marca.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/catalogo.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/vitrina.css?v=20261219b">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -118,6 +120,69 @@
       </div>
     </header>
 
+    <!-- 12/19 (paso 6, points 30, 132, 152, 345 and 349 of the Google list): the frames FIRST, the page's own text below. Up to 240
+         (data-n) written into the HTML by the Central (lib/optica/servicios.py: frames Google has not read first, then the rest in
+         stock, none repeated between pages, each card with data-g/-sh/-mat/-p), with the catalog's filters (js/pages/vitrina.js) -->
+    <section class="sec cp-frames vit" id="frames" aria-labelledby="tp-frames-title" data-vit>
+      <div class="sec-head" data-reveal-self>
+        <div class="page-head">
+          <p class="kicker" data-i18n="tp.frames.kicker">Armazones</p>
+          <h2 id="tp-frames-title" data-i18n="tp.frames.title">Empieza por un armazón.</h2>
+          <p class="lead" data-i18n="tp.frames.lead">Todos los armazones son nuevos y están en existencia. Elige uno y escoge tus lentes en cuatro pasos cortos.</p>
+        </div>
+        <a class="link-arrow" href="catalogo.es.html" data-vit-all><span data-i18n="tp.frames.all">Ver todos los armazones</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
+      </div>
+      <div class="vit-bar">
+        <div class="vit-g" role="group" aria-label="Filtrar estos armazones" data-i18n-aria="vit.aria">
+          <button type="button" data-vit-g="all" aria-pressed="true" data-i18n="catalogo.cats.all">Todos</button>
+          <button type="button" data-vit-g="women" aria-pressed="false" data-i18n="gender.women">Mujer</button>
+          <button type="button" data-vit-g="men" aria-pressed="false" data-i18n="gender.men">Hombre</button>
+        </div>
+        <div class="vit-sel">
+          <label class="catp-sort"><span data-i18n="catalogo.f.shape">Forma</span>
+            <select data-vit-f="sh" data-i18n-aria="catalogo.f.shape" aria-label="Forma">
+            <option value="" data-i18n="vit.anyShape">Todas</option>
+            <option value="round" data-i18n="shape.round">Redondos</option>
+            <option value="square" data-i18n="shape.square">Cuadrados</option>
+            <option value="rect" data-i18n="shape.rect">Rectangulares</option>
+            <option value="cateye" data-i18n="shape.cateye">Ojo de gato</option>
+            <option value="aviator" data-i18n="shape.aviator">Aviador</option>
+            <option value="browline" data-i18n="shape.browline">Browline</option>
+            <option value="oval" data-i18n="shape.oval">Ovalados</option>
+            <option value="geo" data-i18n="shape.geo">Geométricos</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.f.material">Material</span>
+            <select data-vit-f="mat" data-i18n-aria="catalogo.f.material" aria-label="Material">
+            <option value="" data-i18n="vit.anyMat">Todos</option>
+            <option value="acetate" data-i18n="mat.acetate">Acetato</option>
+            <option value="metal" data-i18n="mat.metal">Metal</option>
+            <option value="titanium" data-i18n="mat.titanium">Titanio</option>
+            <option value="tr90" data-i18n="mat.tr90">TR-90 (flexible)</option>
+            <option value="mixed" data-i18n="mat.mixed">Materiales mixtos</option>
+            <option value="other" data-i18n="mat.other">Otro material</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Ordenar</span>
+            <select data-vit-sort data-i18n-aria="catalogo.sort" aria-label="Ordenar">
+            <option value="rel" data-i18n="catalogo.sort.rel">Relevancia</option>
+            <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Precio, de menor a mayor</option>
+            <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Precio, de mayor a menor</option>
+            <option value="brand" data-i18n="catalogo.sort.brand">Marca A–Z</option>
+            </select></label>
+        </div>
+        <p class="vit-count" data-vit-count aria-live="polite"></p>
+      </div>
+      <ul class="catp-grid vit-grid" id="tp-grid" data-vit-grid data-n="240">{{ssr:cards}}</ul>
+      <div class="catp-empty" data-vit-empty hidden>
+        <p data-i18n="catalogo.empty">Ningún armazón coincide con estos filtros.</p>
+        <button type="button" class="link-u" data-vit-clear data-i18n="catalogo.emptyCta">Limpiar los filtros</button>
+      </div>
+      <div class="catp-more" data-vit-more>
+        <p class="catp-shown" data-vit-shown></p>
+        <button type="button" class="btn btn--ghost" data-vit-more-btn><span data-i18n="catalogo.more">Ver más</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+      </div>
+      {{ssr:ld}}
+    </section>
+
     <!-- the page's own text: what it is, who it is for, what it costs, what to know (one hairline row each) -->
     <section class="sec sec--tight tp-body">
       <div class="tp-rows offset-1">
@@ -138,20 +203,6 @@
           <div class="tp-txt" data-i18n-html="tp.blue.r4p"><p>El filtro funciona con lentes monofocales, progresivos y de oficina. Si trabajas todo el día en un escritorio, mira los <a href="computer-glasses.es.html">lentes de oficina</a>: están hechos para las distancias de la computadora y la lectura.</p></div>
         </div>
       </div>
-    </section>
-
-    <!-- twelve best sellers on paper tiles (js/pages/tipo.js → hoeCatalog.featured → hoeFrameCard) -->
-    <section class="sec cp-frames" aria-labelledby="tp-frames-title">
-      <div class="sec-head" data-reveal-self>
-        <div class="page-head">
-          <p class="kicker" data-i18n="tp.frames.kicker">Armazones</p>
-          <h2 id="tp-frames-title" data-i18n="tp.frames.title">Empieza por un armazón.</h2>
-          <p class="lead" data-i18n="tp.frames.lead">Todos los armazones son nuevos y están en existencia. Elige uno y escoge tus lentes en cuatro pasos cortos.</p>
-        </div>
-        <a class="link-arrow" href="catalogo.es.html"><span data-i18n="tp.frames.all">Ver todos los armazones</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
-      </div>
-      <ul class="look-grid cp-grid" id="tp-grid" data-reveal="stagger" style="--rv-step:60ms">{{ssr:cards}}</ul>
-      {{ssr:ld}}
     </section>
 
     <!-- questions people ask about this lens -->
@@ -417,6 +468,8 @@
   <script src="js/i18n/seo1215.js?v=20261219b"></script>
   <script src="js/i18n/servicios.js?v=20261219b"></script>
   <script src="js/i18n/metas1216.js?v=20261219b"></script>
+  <script src="js/i18n/catalogo.js?v=20261219b"></script>
+  <script src="js/i18n/vitrina.js?v=20261219b"></script>
   <script src="js/catalog.js?v=20261219b"></script>
   <script src="js/data/search.js?v=20261219b"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -426,5 +479,6 @@
   <script src="js/data/lenses.js?v=20261219b"></script>
   <script src="js/cart.js?v=20261219b"></script>
   <script src="js/pages/servicios.js?v=20261219b"></script>
+  <script src="js/pages/vitrina.js?v=20261219b"></script>
 </body>
 </html>

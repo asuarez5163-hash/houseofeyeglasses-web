@@ -2431,7 +2431,10 @@
 "trio.title": "For him, for the kids, for your eyes",
 "trust.label": "Our promise",
 "trust.rx1": "An optician checks your prescription",
-"trust.wa1": "Real people on WhatsApp"
+"trust.wa1": "Real people on WhatsApp",
+"vit.anyMat": "All",
+"vit.anyShape": "All",
+"vit.aria": "Filter these frames"
 },
 "es": {
 "about.h1": "Sobre House of Eyeglasses",
@@ -4064,7 +4067,10 @@
 "trio.title": "Para él, para los niños, para tus ojos",
 "trust.label": "Nuestra promesa",
 "trust.rx1": "Un óptico revisa tu receta",
-"trust.wa1": "Te atendemos por WhatsApp"
+"trust.wa1": "Te atendemos por WhatsApp",
+"vit.anyMat": "Todos",
+"vit.anyShape": "Todas",
+"vit.aria": "Filtrar estos armazones"
 }
 },
 "marks": {

@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="css/pages/tipo.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/lectura.css?v=20261219b">
   <link rel="stylesheet" href="css/pages/lectura2.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/catalogo.css?v=20261219b">
+  <link rel="stylesheet" href="css/pages/vitrina.css?v=20261219b">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -120,6 +122,69 @@
       </div>
     </header>
 
+    <!-- 12/19 (paso 6, points 30, 132, 152, 345 and 349 of the Google list): the frames FIRST, the page's own text below. Up to 240
+         (data-n) written into the HTML by the Central (lib/optica/servicios.py: frames Google has not read first, then the rest in
+         stock, none repeated between pages, each card with data-g/-sh/-mat/-p), with the catalog's filters (js/pages/vitrina.js) -->
+    <section class="sec cp-frames vit" id="frames" aria-labelledby="tp-frames-title" data-vit>
+      <div class="sec-head" data-reveal-self>
+        <div class="page-head">
+          <p class="kicker" data-i18n="tp.frames.kicker">Frames</p>
+          <h2 id="tp-frames-title" data-i18n="tp.frames.title">Start with a frame.</h2>
+          <p class="lead" data-i18n="tp.frames.lead">Every frame is new and in stock. Pick one and choose your lenses in four short steps.</p>
+        </div>
+        <a class="link-arrow" href="catalogo.html" data-vit-all><span data-i18n="tp.frames.all">See all frames</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
+      </div>
+      <div class="vit-bar">
+        <div class="vit-g" role="group" aria-label="Filter these frames" data-i18n-aria="vit.aria">
+          <button type="button" data-vit-g="all" aria-pressed="true" data-i18n="catalogo.cats.all">All</button>
+          <button type="button" data-vit-g="women" aria-pressed="false" data-i18n="gender.women">Women</button>
+          <button type="button" data-vit-g="men" aria-pressed="false" data-i18n="gender.men">Men</button>
+        </div>
+        <div class="vit-sel">
+          <label class="catp-sort"><span data-i18n="catalogo.f.shape">Shape</span>
+            <select data-vit-f="sh" data-i18n-aria="catalogo.f.shape" aria-label="Shape">
+            <option value="" data-i18n="vit.anyShape">All</option>
+            <option value="round" data-i18n="shape.round">Round</option>
+            <option value="square" data-i18n="shape.square">Square</option>
+            <option value="rect" data-i18n="shape.rect">Rectangle</option>
+            <option value="cateye" data-i18n="shape.cateye">Cat-eye</option>
+            <option value="aviator" data-i18n="shape.aviator">Aviator</option>
+            <option value="browline" data-i18n="shape.browline">Browline</option>
+            <option value="oval" data-i18n="shape.oval">Oval</option>
+            <option value="geo" data-i18n="shape.geo">Geometric</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.f.material">Material</span>
+            <select data-vit-f="mat" data-i18n-aria="catalogo.f.material" aria-label="Material">
+            <option value="" data-i18n="vit.anyMat">All</option>
+            <option value="acetate" data-i18n="mat.acetate">Acetate</option>
+            <option value="metal" data-i18n="mat.metal">Metal</option>
+            <option value="titanium" data-i18n="mat.titanium">Titanium</option>
+            <option value="tr90" data-i18n="mat.tr90">TR-90 (flexible)</option>
+            <option value="mixed" data-i18n="mat.mixed">Mixed materials</option>
+            <option value="other" data-i18n="mat.other">Other material</option>
+            </select></label>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Sort</span>
+            <select data-vit-sort data-i18n-aria="catalogo.sort" aria-label="Sort">
+            <option value="rel" data-i18n="catalogo.sort.rel">Relevance</option>
+            <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Price, low to high</option>
+            <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Price, high to low</option>
+            <option value="brand" data-i18n="catalogo.sort.brand">Brand A–Z</option>
+            </select></label>
+        </div>
+        <p class="vit-count" data-vit-count aria-live="polite"></p>
+      </div>
+      <ul class="catp-grid vit-grid" id="tp-grid" data-vit-grid data-n="240">{{ssr:cards}}</ul>
+      <div class="catp-empty" data-vit-empty hidden>
+        <p data-i18n="catalogo.empty">No frames match these filters.</p>
+        <button type="button" class="link-u" data-vit-clear data-i18n="catalogo.emptyCta">Clear the filters</button>
+      </div>
+      <div class="catp-more" data-vit-more>
+        <p class="catp-shown" data-vit-shown></p>
+        <button type="button" class="btn btn--ghost" data-vit-more-btn><span data-i18n="catalogo.more">Show more</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+      </div>
+      {{ssr:ld}}
+    </section>
+
     <!-- the page's own text: what it is, who it is for, what it costs, what to know (one hairline row each) -->
     <section class="sec sec--tight tp-body">
       <div class="tp-rows offset-1">
@@ -152,20 +217,6 @@
           <div class="tp-txt" data-i18n-html="tp.reading.src"><p><a href="https://www.aao.org/eye-health/diseases/what-is-presbyopia" rel="noopener">American Academy of Ophthalmology (AAO): What is presbyopia?</a></p><p><a href="https://www.aao.org/young-ophthalmologists/yo-info/article/optics-101" rel="noopener">American Academy of Ophthalmology (AAO): Optics 101</a></p><p><a href="https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/presbyopia" rel="noopener">National Eye Institute (NEI): Presbyopia</a></p></div>
         </div>
       </div>
-    </section>
-
-    <!-- twelve best sellers on paper tiles (js/pages/tipo.js → hoeCatalog.featured → hoeFrameCard) -->
-    <section class="sec cp-frames" aria-labelledby="tp-frames-title">
-      <div class="sec-head" data-reveal-self>
-        <div class="page-head">
-          <p class="kicker" data-i18n="tp.frames.kicker">Frames</p>
-          <h2 id="tp-frames-title" data-i18n="tp.frames.title">Start with a frame.</h2>
-          <p class="lead" data-i18n="tp.frames.lead">Every frame is new and in stock. Pick one and choose your lenses in four short steps.</p>
-        </div>
-        <a class="link-arrow" href="catalogo.html"><span data-i18n="tp.frames.all">See all frames</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
-      </div>
-      <ul class="look-grid cp-grid" id="tp-grid" data-reveal="stagger" style="--rv-step:60ms">{{ssr:cards}}</ul>
-      {{ssr:ld}}
     </section>
 
     <!-- questions people ask about this lens -->
@@ -436,6 +487,8 @@
   <script src="js/i18n/servicios.js?v=20261219b"></script>
   <script src="js/i18n/metas1216.js?v=20261219b"></script>
   <script src="js/i18n/seo1217.js?v=20261219b"></script>
+  <script src="js/i18n/catalogo.js?v=20261219b"></script>
+  <script src="js/i18n/vitrina.js?v=20261219b"></script>
   <script src="js/catalog.js?v=20261219b"></script>
   <script src="js/data/search.js?v=20261219b"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -445,5 +498,6 @@
   <script src="js/data/lenses.js?v=20261219b"></script>
   <script src="js/cart.js?v=20261219b"></script>
   <script src="js/pages/servicios.js?v=20261219b"></script>
+  <script src="js/pages/vitrina.js?v=20261219b"></script>
 </body>
 </html>
