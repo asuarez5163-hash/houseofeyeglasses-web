@@ -292,8 +292,12 @@
     if (!was) { was = document.createElement('s'); was.className = 'pdp-price__was'; was.id = 'pdp-price-was'; v.parentNode.insertBefore(was, v); }
     was.innerHTML = `<span class="visually-hidden" data-i18n="prod.was">${esc(T('prod.was'))}</span>${CAT.price(lp)}`;
   }
+  const h1Color = !!document.querySelector('#pdp-name .pdp-name__color');   // PASO 17: read once, before the first render
   function renderBuy() {
-    $('#pdp-name').textContent = name;
+    // 12/19 PASO 17: the frame's colour inside the H1, on its own line, when the Central wrote it there ({{ssr:namecolor}}):
+    // a page written before keeps its H1 as it was (no half-styled colour while the pages are rewritten)
+    const nameColor = h1Color ? CAT.colorName(frame) : '';
+    $('#pdp-name').innerHTML = esc(name) + (nameColor ? ` <span class="pdp-name__color">${esc(nameColor)}</span>` : '');
     const head = { name, color: CAT.colorName(frame), cc, kind: T(isSun ? 'prod.kindSun' : 'prod.kind'), price: CAT.price(frame.p), size: twin };
     // a frame with a twin (same model and colour, another size) says its size in the title: the Central decides (pdp-data.twin)
     document.title = fill(T(twin ? 'prod.metaTwin' : 'prod.meta'), head).replace(/\s{2,}/g, ' ');
@@ -343,21 +347,50 @@
     const size = `${frame.size.lens}-${frame.size.bridge}-${frame.size.temple}`;
     // 11/27: the gtin (UPC) is written only by the Central into the static page (lib/optica/paginas.py, config feed_gtin);
     // the catalogue does not carry it, so it is kept from the block already there, and only while it is the same frame
-    let gtin;
-    try { const was = JSON.parse(el.textContent || '{}'), old = was.hasVariant ? was.hasVariant[0] : was; if (old.sku === frame.id && /^\d{8,14}$/.test(old.gtin || '')) gtin = old.gtin; } catch (e) { /* no block yet */ }
+    // 12/19 PASO 17: the Central writes it in its exact property (gtin12 / gtin13…) and the supplier's material for the frames
+    // whose key is mixed/other («Metal/Acetate»): neither is in the catalogue, so both are kept from the block already there
+    const GTINS = ['gtin', 'gtin8', 'gtin12', 'gtin13', 'gtin14'];
+    // 12/19 PASO 16: when the home page declares the store's shipping (#shipping) and returns (#returns) policies, the Central writes
+    // only their @id in the offer (lib/optica/paginas.py, Molde.politicas): kept exactly as written; otherwise the full blocks below
+    let gtinKey, gtin, oldMaterial, storeShip, storeReturns, rating, reviews;
+    // 12/19 PASO 22: the opinions of real buyers (aggregateRating + review) are written only by the Central from real paid orders
+    // (lib/optica/opiniones → paginas.py); the catalogue does not carry them, so they are kept from the block like the gtin
+    try {
+      const was = JSON.parse(el.textContent || '{}'), old = was.hasVariant ? was.hasVariant[0] : was;
+      if (old.sku === frame.id) {
+        gtinKey = GTINS.find(k => /^\d{8,14}$/.test(old[k] || ''));
+        if (gtinKey) gtin = old[gtinKey];
+        if (typeof old.material === 'string' && old.material) oldMaterial = old.material;
+        const o = old.offers || {}, s = o.shippingDetails || {}, r = o.hasMerchantReturnPolicy || {};
+        if (s.hasShippingService && s.hasShippingService['@id'] === SITE + '#shipping' && !s.deliveryTime) storeShip = s;
+        if (r['@id'] === SITE + '#returns' && !r['@type']) storeReturns = r;
+        if (old.aggregateRating && Array.isArray(old.review) && old.review.length) { rating = old.aggregateRating; reviews = old.review; }
+      }
+    } catch (e) { /* no block yet */ }
+    const MATS = ['acetate', 'metal', 'titanium', 'tr90'];
+    // PASO 17: who it is for, from the supplier's Gender (frame.g) like the Google feed: Male / Female / Unisex; «kids» says no
+    // boy or girl, so only the age (Google's fixed 5–13); adults from 13 (lib/optica/paginas.py → _audiencia, the same)
+    const GENDER_LD = { men: 'https://schema.org/Male', women: 'https://schema.org/Female', unisex: 'Unisex' };
+    const audience = Object.assign({ '@type': 'PeopleAudience' }, GENDER_LD[frame.g] ? { suggestedGender: GENDER_LD[frame.g] } : {},
+      frame.g === 'kids' ? { suggestedMinAge: 5, suggestedMaxAge: 13 } : { suggestedMinAge: 13 });
+    // PASO 17: the Google product category by its taxonomy number (the feed's: 524 eyeglasses, 178 sunglasses) + the type as text
+    const category = [{ '@type': 'CategoryCode', inCodeSet: 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt', codeValue: isSun ? '178' : '524' }, kind];
     const others = frame.m ? (frame.v || []) : [];
     const product = {
       '@type': 'Product',
-      name: [name, color, cc, kind, twin].filter(Boolean).join(' '), sku: frame.id, mpn: [frame.n, frame.cc].filter(Boolean).join(' '), gtin,
-      brand: { '@type': 'Brand', name: frame.b }, category: kind, color, material: ['acetate', 'metal', 'titanium', 'tr90'].includes(frame.mat) ? T('mat.' + frame.mat) : undefined,
-      size, inProductGroupWithID: others.length ? undefined : frame.m || undefined,
+      name: [name, color, cc, kind, twin].filter(Boolean).join(' '), sku: frame.id, mpn: [frame.n, frame.cc].filter(Boolean).join(' '), ...(gtin ? { [gtinKey]: gtin } : {}),
+      brand: { '@type': 'Brand', name: frame.b }, category, color, material: MATS.includes(frame.mat) ? T('mat.' + frame.mat) : oldMaterial,
+      size, inProductGroupWithID: others.length ? undefined : frame.m || undefined, audience,
       description: fill(T('prod.ld'), { brand: frame.b, model, kind: kind.toLowerCase(), color, cc: cc ? fill(T('prod.ldCc'), { cc }) : '', size }),
-      image: photos, url,
+      image: photos, url, ...(rating ? { aggregateRating: rating, review: reviews } : {}),
       offers: {
         '@type': 'Offer', url, priceCurrency: 'USD', price: Number(frame.p) || 0,
+        // PASO 17: the regular price struck through (listPrice(): frame.lp only when above the price charged) = the same numbers
+        // the page paints, the Google feed declares (price = lp, sale_price = p) and the cart shows
+        ...(listPrice() ? { priceSpecification: { '@type': 'UnitPriceSpecification', priceType: 'https://schema.org/StrikethroughPrice', price: listPrice(), priceCurrency: 'USD' } } : {}),
         availability: 'https://schema.org/' + (inStock ? 'InStock' : 'OutOfStock'), itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: 'House of Eyeglasses' },
-        shippingDetails: {
+        shippingDetails: storeShip || {
           '@type': 'OfferShippingDetails',
           shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
           shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
@@ -366,7 +399,7 @@
           deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: prepDays(frame).min, maxValue: prepDays(frame).max, unitCode: 'DAY' },
             transitTime: { '@type': 'QuantitativeValue', minValue: 5, maxValue: 10, unitCode: 'DAY' } },
         },
-        hasMerchantReturnPolicy: {
+        hasMerchantReturnPolicy: storeReturns || {
           '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
           merchantReturnDays: 30, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
           merchantReturnLink: SITE + 'legal.html#returns',
