@@ -85,7 +85,7 @@ window.HOE_I18N = {
     "rim.full": "Full rim", "rim.half": "Half rim", "rim.rimless": "Rimless",
     "gender.men": "Men", "gender.women": "Women", "gender.kids": "Kids", "gender.unisex": "Unisex",
     "prod.included": "with your lenses", "prod.lensesIncluded": "frame · add your lenses below", "prod.was": "Regular price",
-    "prod.stock": "In stock", "prod.soo": "Sold out", "prod.photo": "Photo {k} of {n}",
+    "prod.stock": "In stock", "prod.stockShip": "In stock · Ships in {min}–{max} business days", "prod.soo": "Sold out", "prod.photo": "Photo {k} of {n}",
     "cat.updating": "The catalog is being updated. Come back in a moment.",
     "cart.cleaned": "Some older items in your cart were removed. Add them again from the catalog.",
     "legal.langnote": "These policies are published in English."
@@ -175,7 +175,7 @@ window.HOE_I18N = {
     "rim.full": "Aro completo", "rim.half": "Medio aro", "rim.rimless": "Sin aro",
     "gender.men": "Hombre", "gender.women": "Mujer", "gender.kids": "Niños", "gender.unisex": "Unisex",
     "prod.included": "con tus lentes", "prod.lensesIncluded": "armazón · agrega tus lentes abajo", "prod.was": "Precio normal",
-    "prod.stock": "En existencia", "prod.soo": "Agotado", "prod.photo": "Foto {k} de {n}",
+    "prod.stock": "En existencia", "prod.stockShip": "En existencia · Sale en {min}–{max} días hábiles", "prod.soo": "Agotado", "prod.photo": "Foto {k} de {n}",
     "cat.updating": "Estamos actualizando el catálogo. Vuelve en un momento.",
     "cart.cleaned": "Quitamos del carrito algunos artículos antiguos. Vuelve a agregarlos desde el catálogo.",
     "legal.langnote": "Estas políticas se publican en inglés, que es la versión legal vigente."

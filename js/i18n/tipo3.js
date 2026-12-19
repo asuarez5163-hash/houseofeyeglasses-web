@@ -34,7 +34,7 @@ Object.assign(window.HOE_I18N.en, {
   "tp.single.q4": "Can I get prescription sunglasses with single vision lenses?",
   "tp.single.a4": "Yes. Choose a sun tint in the last step, or pick one of our sunglasses and replace its lenses with single vision lenses with a sun tint. See <a href=\"sunglasses.html\">prescription sunglasses</a>.",
   "tp.single.q5": "How long does it take to get them?",
-  "tp.single.a5": "Prescription orders need extra time for lab verification and lens fabrication. Standard U.S. shipping is free, and orders arrive within 5 to 10 business days. See our <a href=\"legal.html#shipping\">shipping policy</a>.",
+  "tp.single.a5": "Prescription orders need extra time for lab verification and lens fabrication: 10–15 business days in the lab. Standard U.S. shipping is free, and orders arrive within 5 to 10 business days of shipping. See our <a href=\"legal.html#shipping\">shipping policy</a>.",
 });
 Object.assign(window.HOE_I18N.es, {
   "tp.prog.r5h": "Lo que necesitas para pedirlos",
@@ -66,5 +66,5 @@ Object.assign(window.HOE_I18N.es, {
   "tp.single.q4": "¿Puedo tener lentes de sol con receta monofocales?",
   "tp.single.a4": "Sí. Elige un tinte solar en el último paso, o escoge uno de nuestros lentes de sol y cambia sus lentes por monofocales con tinte solar. Mira los <a href=\"sunglasses.html\">lentes de sol con receta</a>.",
   "tp.single.q5": "¿Cuánto tardan en llegar?",
-  "tp.single.a5": "Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes. El envío estándar en EE. UU. es gratis y los pedidos llegan en 5 a 10 días hábiles. Mira nuestra <a href=\"legal.html#shipping\">política de envíos</a>.",
+  "tp.single.a5": "Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes: 10–15 días hábiles en el laboratorio. El envío estándar en EE. UU. es gratis y los pedidos llegan en 5 a 10 días hábiles desde el envío. Mira nuestra <a href=\"legal.html#shipping\">política de envíos</a>.",
 });

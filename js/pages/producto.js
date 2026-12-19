@@ -25,6 +25,9 @@
   const esc = s => (window.hoeEsc ? window.hoeEsc(s) : String(s));
   const loc = o => (o && (o[L()] || o.en)) || { name: '', text: '' };
   const fill = (s, map) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
+  // 12/19 PASO 12: business days from the order until THIS frame ships (`hd` of the catalogue = the B2B Frames notice: «In Stock» 1–2,
+  // «2-3 Days» 2–3; lib/optica/export.preparacion). A record without it gets the longest, as the Central does: never declare less
+  const prepDays = () => { const h = frame && Array.isArray(frame.hd) && frame.hd.length === 2 ? frame.hd : [2, 3]; return { min: h[0], max: h[1] }; };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const MINUS = '−';
@@ -311,13 +314,15 @@
       `<a role="radio" aria-checked="${s.self}" tabindex="${i === 0 ? 0 : -1}" href="${esc(CAT.url({ id: s.id, b: frame.b, n: frame.n, cc: s.cc }))}" style="--c:${CAT.colorHex(s.col)}" aria-label="${esc(sibName(s))}" data-sku="${esc(s.id)}"${s.self ? ' aria-current="page"' : ''}></a>`).join('');
     $('#pdp-size').innerHTML = `<span class="pdp-size-band">${esc(T('band.' + frame.size.band))}</span><span aria-hidden="true">·</span><b class="pdp-size-mm">${mm()}</b>`;
     const stock = $('#pdp-stock');
-    stock.textContent = T(inStock ? 'prod.stock' : 'prod.soo');
+    // 12/19 PASO 12: «In stock · Ships in 1–2 business days» with this frame's days (`hd`), the same line the Central writes
+    stock.textContent = inStock && T('prod.stockShip') !== 'prod.stockShip' ? fill(T('prod.stockShip'), prepDays()) : T(inStock ? 'prod.stock' : 'prod.soo');
     stock.classList.toggle('is-out', !inStock);
     cta.disabled = !inStock; $('#cfg-add').disabled = !inStock;
     $('#pdp-details').innerHTML = [
       ['prod.d.brand', frame.b], ['prod.d.model', model], ['prod.d.colorCode', cc], ['prod.d.color', CAT.colorName(frame)], ['prod.d.lens', CAT.lensName(frame)],
       ['prod.d.material', T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
       ['prod.d.size', `${sizeLine()} · ${frame.size.total} mm`], ['prod.d.incl', T('prod.d.inclText')],
+      ...(T('prod.d.prepText') === 'prod.d.prepText' ? [] : [['prod.d.prep', fill(T('prod.d.prepText'), prepDays())]]),   // 12/19 PASO 12: when THIS frame ships
       ...(T('prod.d.ship') === 'prod.d.ship' ? [] : [['prod.d.ship', T('prod.d.shipText')]]),   // a dictionary from before 12/17 does not have it
     // the brand links to its page (<brand>-eyeglasses.html) and the shape, material, rim and colour to their style pages
     // (round-glasses.html…) when this static page says which ones exist (own.brand, own.styles: the Central decides)
@@ -356,8 +361,9 @@
           '@type': 'OfferShippingDetails',
           shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
           shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
-          // handling + transit = the shipping policy declared in Merchant Center (handling 0–0, transit 5–10 business days): if it changes there, it changes here and in the Central (lib/optica/paginas.py)
-          deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+          // handling = THIS frame's (`hd`, the same days the Google feed declares in min/max_handling_time); transit = the shipping
+          // policy declared in Merchant Center (5–10 business days): if it changes there, it changes here and in the Central (lib/optica/paginas.py)
+          deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: prepDays().min, maxValue: prepDays().max, unitCode: 'DAY' },
             transitTime: { '@type': 'QuantitativeValue', minValue: 5, maxValue: 10, unitCode: 'DAY' } },
         },
         hasMerchantReturnPolicy: {

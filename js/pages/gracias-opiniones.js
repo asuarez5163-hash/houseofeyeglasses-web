@@ -1,7 +1,7 @@
 // Thank-you page (gracias.html): Google Customer Reviews opt-in (Merchant Center 5901112580). When the payment is
 // confirmed (js/pages/gracias.js shows #thanks-ok) this asks the Worker for the order once more — the buyer's email
 // travels only in that answer (`mail`) — and lets Google offer the buyer its survey: order reference, email, country and
-// the date the order should have arrived (today + 14 days = the 10 business days of legal.html §6). Google asks the
+// the date the order should have arrived (12/19 PASO 12: the latest of legal.html §6, see arrival()). Google asks the
 // buyer for consent in its own dialog and nothing is sent to anyone if the buyer says no. Once per payment session.
 // A new file, not js/pages/gracias.js. A failure here never touches the page.
 (() => {
@@ -12,13 +12,25 @@
   if (!ok || !C || typeof C.order !== 'function' || !/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(sid)) return;
   const KEY = 'hoe-gcr-' + sid;
   let done = false;
+  // 12/19 PASO 12: legal.html §6 — up to 3 business days to ship a frame (up to 15 when the lab makes lenses), then up to 10 in
+  // transit; an order after 1:00 PM Eastern or on a weekend starts the next business day. Any lens but «Non-prescription» counts as lab.
+  function arrival(items) {
+    const lab = (items || []).some(it => it && it.lentes && !/^(Non-prescription|Sin graduación)/.test(it.lentes));
+    const et = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const d = new Date(Date.UTC(et.getFullYear(), et.getMonth(), et.getDate()));
+    const workday = x => x.getUTCDay() !== 0 && x.getUTCDay() !== 6;
+    const next = x => { do { x.setUTCDate(x.getUTCDate() + 1); } while (!workday(x)); };
+    if (!workday(d) || et.getHours() >= 13) next(d);
+    for (let n = (lab ? 15 : 3) + 10; n > 0; n--) next(d);
+    return d.toISOString().slice(0, 10);
+  }
   function offer() {
     if (done || ok.hidden) return;
     done = true;
     try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* private mode: offer it anyway */ }
     C.order(sid).then(r => {
       if (!r || r.estado !== 'pagado' || !r.mail) return;
-      const eta = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+      const eta = arrival(r.items);
       window.___gcfg = { lang: window.hoeLang && window.hoeLang() === 'es' ? 'es' : 'en_US' };
       window.renderOptIn = function () {
         window.gapi.load('surveyoptin', function () {
