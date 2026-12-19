@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /pago.html
 Disallow: /pruebatelos.html?
 Disallow: /tpl/
 Sitemap: https://houseofeyeglasses.com/sitemap.xml
