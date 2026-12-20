@@ -181,6 +181,7 @@
 /rectangle-glasses-16.html /rectangle-glasses.html 301
 /rectangle-glasses-17.html /rectangle-glasses.html 301
 /rectangle-glasses-18.html /rectangle-glasses.html 301
+/rectangle-sunglasses-8.html /rectangle-sunglasses.html 301
 /red-glasses-3.html /red-glasses.html 301
 /rimless-glasses-2.html /rimless-glasses.html 301
 /round-acetate-glasses-2.html /round-acetate-glasses.html 301

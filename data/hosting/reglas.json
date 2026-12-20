@@ -184,6 +184,7 @@
   "/rectangle-glasses-16.html": "/rectangle-glasses.html",
   "/rectangle-glasses-17.html": "/rectangle-glasses.html",
   "/rectangle-glasses-18.html": "/rectangle-glasses.html",
+  "/rectangle-sunglasses-8.html": "/rectangle-sunglasses.html",
   "/red-glasses-3.html": "/red-glasses.html",
   "/rimless-glasses-2.html": "/rimless-glasses.html",
   "/round-acetate-glasses-2.html": "/round-acetate-glasses.html",
@@ -280,6 +281,11 @@
   {
    "ruta": "^/(css|js|assets)/",
    "v": true,
+   "navegador": "public, max-age=31536000, immutable",
+   "borde": 2592000
+  },
+  {
+   "ruta": "^/(css|js)/.+\\.[0-9a-f]{10}\\.(css|js)$",
    "navegador": "public, max-age=31536000, immutable",
    "borde": 2592000
   },
