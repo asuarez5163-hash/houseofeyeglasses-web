@@ -4207,6 +4207,104 @@
 "vit.aria": "Filtrar estos armazones"
 }
 },
+"marcos": [
+[
+{
+"b": "Abercrombie & Fitch",
+"cc": "052",
+"col": "havana",
+"colRaw": {
+"en": "Dark Havana",
+"es": "Habana oscuro"
+},
+"id": "HOE-M-605",
+"n": "AF50051"
+},
+"abercrombie-fitch-af50051-dark-havana-hoe-m-605"
+],
+[
+{
+"b": "Chloé",
+"cc": "006",
+"col": "black",
+"id": "HOE-W-1",
+"n": "CH0228O"
+},
+"chlo-ch0228o-black-hoe-w-1"
+],
+[
+{
+"b": "Gucci",
+"cc": "002",
+"colRaw": "Black",
+"id": "HOE-M-512",
+"n": "GG1737O"
+},
+"gucci-gg1737o-black-hoe-m-512"
+],
+[
+{
+"b": "Tom Ford",
+"cc": "055",
+"id": "HOE-W-3773",
+"n": "FT5991-F-B"
+},
+"tom-ford-ft5991-f-b-055-hoe-w-3773"
+],
+[
+{
+"b": "Ray-Ban",
+"cc": "901",
+"col": "black",
+"colRaw": {
+"en": "",
+"es": "Negro"
+},
+"id": "HOE-S-10",
+"n": "RB 2140"
+},
+"ray-ban-rb-2140-black-hoe-s-10"
+],
+[
+{
+"b": "Dolce & Gabbana",
+"colRaw": {
+"en": "Matte Black/Crystal — Gold"
+},
+"id": "HOE-K-7",
+"n": "DG 3345"
+},
+"dolce-gabbana-dg-3345-matte-black-crystal-gold-hoe-k-7"
+],
+[
+{
+"b": "Kenneth Cole New York",
+"colRaw": {
+"en": "Shiny Light Gunmetal w/ Crystal Lenses"
+},
+"id": "HOE-M-1",
+"n": "KC50003 — matte/black"
+},
+"kenneth-cole-new-york-kc50003-matte-black-shiny-light-gunmetal-w-cryst-hoe-m-1"
+],
+[
+{
+"b": "Brand xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+"colRaw": {
+"en": "Red"
+},
+"id": "HOE-M-99999",
+"n": "Model"
+},
+"brand-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-hoe-m-99999"
+],
+[
+{
+"id": "HOE-S-3"
+},
+"hoe-s-3"
+]
+],
 "marks": {
 "brands": [
 "list",

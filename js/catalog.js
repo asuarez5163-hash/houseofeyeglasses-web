@@ -12,7 +12,9 @@
 //   retira los chunks del anterior a las 48 h; quien tenga el manifest viejo debe poder seguir).
 //   featured()        → Promise<registro[]>     (manifest.featuredItems inline → ningún chunk; si falta, manifest.featured por chunks; sólo con stock)
 //   search()          → Promise<[{s,t}]>        (índice del buscador, una sola vez)
-//   img(f)            → 'assets/frames/<SKU>.webp'   · sprite(f, k) → estilo inline del sprite en la vista k (0..ph-1)
+//   img(f)            → 'assets/frames/<marca>-<modelo>-<color>-<sku>.webp' (frameName) si el manifest dice fr (el Central ya
+//                       publicó los sprites con nombre); si no, o sin marca y modelo, 'assets/frames/<SKU>.webp' (siempre existe)
+//                       · sprite(f, k) → estilo inline del sprite en la vista k (0..ph-1)
 //   photo(f, k)       → 'assets/p/<SKU>.webp' (k = 0) · 'assets/p/<SKU>-2.webp' (k = 1): las fotos limpias 800 × 800 (vistas 1 y 2)
 //   size(l, b, t)     → { lens, bridge, temple, total, band }   (UNA fórmula: total = 2·lente + puente + HINGE; talla.js la usa)
 //   price(n)          → "$129" en el idioma activo · colorHex(key) → hex de manifest.colors · name(f) → "Marca Modelo"
@@ -119,7 +121,23 @@ window.hoeCatalog = (() => {
   }));
   const search = () => S.search || (S.search = manifest().then(m => (m && m.search ? json(m.search) : null)).then(l => (Array.isArray(l) ? l : [])));
 
-  const img = f => `assets/frames/${encodeURIComponent(typeof f === 'string' ? f : f.id)}.webp`;
+  // 12/20 (PASO 30): the sprite also lives under the frame's NAME (<brand>-<model>-<colour>-<sku>.webp: Google reads the file
+  // name), copied by the Central (lib/optica/google_feed.py → nombre_foto, the SAME rule: build.py → FRAME_CASES checks both
+  // sides and tpl/ssr.json → "marcos" carries the answers to the Central). manifest.fr = every frame of the catalogue has its
+  // copy: only then is the name asked for; before that, or for a record without brand and model, the <SKU>.webp of always.
+  const frameName = f => {
+    const cr = f.colRaw;
+    const colour = (cr && typeof cr === 'object' ? cr.en : cr) || f.col || f.cc || '';
+    const t = [f.b, f.n, colour].filter(Boolean).map(String).join(' ').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      .toLowerCase().slice(0, 70).replace(/-+$/, '');
+    return (t ? t + '-' : '') + String(f.id || '').toLowerCase();
+  };
+  const hasFrames = () => !!(S.m && S.m.fr);
+  const img = f => {
+    const rec = typeof f === 'string' ? S.byId.get(f) : f;
+    if (rec && rec.id && rec.b && rec.n && hasFrames()) return `assets/frames/${encodeURIComponent(frameName(rec))}.webp`;
+    return `assets/frames/${encodeURIComponent(typeof f === 'string' ? f : f.id)}.webp`;
+  };
   // the frame's clean square photos (800 × 800, the sprite's own squares, published by the Central for Google): the first
   // view (k = 0) and the second (k = 1, when ph > 1). The product page shows them as real <img>
   const photo = (f, k) => `assets/p/${encodeURIComponent(typeof f === 'string' ? f : f.id)}${k ? '-2' : ''}.webp`;
@@ -180,7 +198,7 @@ window.hoeCatalog = (() => {
   const colorName = f => { const r = f && f.colRaw; const L = lang(); return (r && (r[L] || r.en)) || (window.hoeT ? window.hoeT('color.' + (f && f.col)) : (f && f.col)) || ''; };
   const lensName = f => { const r = f && f.lcRaw; const L = lang(); return (r && (r[L] || r.en)) || (window.hoeT ? window.hoeT('lc.' + (f && f.lc)) : (f && f.lc)) || ''; };
 
-  return { manifest, chunk, all, byId, unknown, reset, featured, search, img, photo, sprite, size, price, colorHex, name, model, ccShort, feedTitle, colorName, lensName, catOf, slug, url, adopt, hasPages, HINGE, BANDS, get m() { return S.m; }, _s: S };
+  return { manifest, chunk, all, byId, unknown, reset, featured, search, img, frameName, hasFrames, photo, sprite, size, price, colorHex, name, model, ccShort, feedTitle, colorName, lensName, catOf, slug, url, adopt, hasPages, HINGE, BANDS, get m() { return S.m; }, _s: S };
 })();
 window.hoeFrameById = id => window.hoeCatalog.byId(id);
 window.hoeFrameSize = f => `${f.size.lens} □ ${f.size.bridge} — ${f.size.temple}`;
