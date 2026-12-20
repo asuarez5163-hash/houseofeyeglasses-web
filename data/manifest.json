@@ -1,9 +1,9 @@
 {
- "v": "2026-12-20T18:13:29Z",
+ "v": "2026-12-20T20:40:04Z",
  "total": 12498,
  "chunks": {
   "men": "data/c/men.b1882997.json",
-  "women": "data/c/women.c9439114.json",
+  "women": "data/c/women.4984bc47.json",
   "kids": "data/c/kids.102e9167.json",
   "sun": "data/c/sun.ea7caa3a.json"
  },
@@ -327,7 +327,7 @@
   "kids": "data/t/kids.790a0321.json",
   "men": "data/t/men.953d3433.json",
   "sun": "data/t/sun.55fc2bc6.json",
-  "women": "data/t/women.326ae331.json"
+  "women": "data/t/women.699c30b1.json"
  },
  "pages": 1
 }
