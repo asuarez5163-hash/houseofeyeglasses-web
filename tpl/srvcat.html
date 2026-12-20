@@ -132,6 +132,7 @@
   <link rel="stylesheet" href="css/pages/tipo.bb77d69ae6.css">
   <link rel="stylesheet" href="css/pages/catalogo2.1465cc018a.css">
   <link rel="stylesheet" href="css/pages/ayuda.01d179f3dd.css">
+  <link rel="stylesheet" href="css/pages/marca.9e59006443.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -278,6 +279,9 @@
           <p class="catp-shown" id="cat-shown"></p>
           <button type="button" class="btn btn--ghost" id="cat-more-btn"><span data-i18n="catalogo.more">Show more</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
         </div>
+        <!-- 12/19: every frame in HTML pages of their own (catalogo-2.html, -3…: Pages 1 2 3…, written by the Central). It is the whole catalog as it comes: hidden while a category, a filter or a sort is on -->
+        <style>.catp:not([data-cat="all"]) #style-pages, .catp:has(#cat-chips:not([hidden])) #style-pages, .catp:has(#cat-sort option:checked:not([value="rel"])) #style-pages { display: none; }</style>
+        {{ssr:pages}}
         <div class="catp-empty" id="cat-empty" hidden>
           <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
           <p id="cat-empty-p" data-i18n="catalogo.empty">No frames match these filters.</p>
@@ -484,6 +488,7 @@
   <script src="js/i18n/catalogo.abe9473754.js"></script>
   <script src="js/i18n/catalogo2.7e337bde73.js"></script>
   <script src="js/i18n/seo1209.8f46288be5.js"></script>
+  <script src="js/i18n/cadena.c8fcd065b9.js"></script>
   <script src="js/catalog.3b20c2b864.js"></script>
   <script src="js/data/search.760ecc0c82.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
