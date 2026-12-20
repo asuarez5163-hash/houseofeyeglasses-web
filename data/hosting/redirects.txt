@@ -190,6 +190,7 @@
 /round-metal-glasses-2.html /round-metal-glasses.html 301
 /round-sunglasses-3.html /round-sunglasses.html 301
 /silver-glasses-2.html /silver-glasses.html 301
+/small-glasses-5.html /small-glasses.html 301
 /small-glasses-6.html /small-glasses.html 301
 /square-glasses-11.html /square-glasses.html 301
 /square-glasses-12.html /square-glasses.html 301
