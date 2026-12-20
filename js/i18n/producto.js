@@ -20,13 +20,14 @@ Object.assign(window.HOE_I18N.en, {
   "prod.colorOf": "Color",
   // prod.ship (under the button) and prod.d.shipText (the row in Details, with the conditions) = legal.html §6–§7: if it changes there, it changes here
   // 12/19 PASO 12: prod.d.prepText = legal.html §6 «Processing Time» with THIS frame's days ({min}–{max} = `hd` of the catalogue, the
-  // B2B Frames notice the Central reads twice a day), the 1:00 PM Eastern cutoff, 5–10 days in transit and 10–15 in the lab with prescription
+  // B2B Frames notice the Central reads twice a day), the 1:00 PM Eastern cutoff and 2–7 days in transit with UPS; prod.d.rxText = 10–15 in the lab + the same 2–7 in transit (12/19 Paso 12b)
   "prod.ship": "Free U.S. shipping · <a href=\"legal.html#returns\">Returns</a>",
   "prod.trust": "If we make an error filling your prescription, we remake it free",
   "prod.details": "Details",
   "prod.d.brand": "Brand", "prod.d.model": "Model", "prod.d.colorCode": "Color code", "prod.d.color": "Color", "prod.d.lens": "Lens",
   "prod.d.material": "Material", "prod.d.shape": "Shape", "prod.d.rim": "Rim", "prod.d.size": "Size",
-  "prod.d.prep": "Ships in", "prod.d.prepText": "{min}–{max} business days, then 5–10 business days in transit. Orders placed by 1:00 PM Eastern (Monday to Friday) start that day. With prescription lenses, the lab needs 10–15 business days before it ships.",
+  "prod.d.prep": "Frame only", "prod.d.prepText": "Ships in {min}–{max} business days + 2–7 business days in transit with UPS. Orders placed by 1:00 PM Eastern (Monday to Friday) start that day.",
+  "prod.d.rx": "With prescription", "prod.d.rxText": "The lab makes your lenses in 10–15 business days + 2–7 business days in transit with UPS.",
   "prod.d.ship": "Shipping", "prod.d.shipText": "Free U.S. shipping. Returns within 30 days of delivery: unworn, in original packaging and without prescription lenses.",
   "prod.d.incl": "Included", "prod.d.inclText": "The frame, a hard case and a cloth. Its sample lenses have no prescription: your prescription lenses are made new, and coatings such as anti-reflective and scratch-resistant are chosen in the last step. A licensed optician checks every prescription.",
   "prod.notFound": "We couldn’t find that frame.", "prod.notFoundCta": "See all frames",
@@ -101,7 +102,8 @@ Object.assign(window.HOE_I18N.es, {
   "prod.details": "Detalles",
   "prod.d.brand": "Marca", "prod.d.model": "Modelo", "prod.d.colorCode": "Código de color", "prod.d.color": "Color", "prod.d.lens": "Lente",
   "prod.d.material": "Material", "prod.d.shape": "Forma", "prod.d.rim": "Aro", "prod.d.size": "Medida",
-  "prod.d.prep": "Sale en", "prod.d.prepText": "{min}–{max} días hábiles, y luego 5–10 días hábiles de camino. Los pedidos hechos antes de la 1:00 PM hora del Este (de lunes a viernes) empiezan ese día. Con lentes graduados, el laboratorio necesita 10–15 días hábiles antes de que salga.",
+  "prod.d.prep": "Solo armazón", "prod.d.prepText": "Sale en {min}–{max} días hábiles + 2–7 días hábiles de camino con UPS. Los pedidos hechos antes de la 1:00 PM hora del Este (de lunes a viernes) empiezan ese día.",
+  "prod.d.rx": "Con receta", "prod.d.rxText": "El laboratorio fabrica tus lentes en 10–15 días hábiles + 2–7 días hábiles de camino con UPS.",
   "prod.d.ship": "Envío", "prod.d.shipText": "Envío gratis en EE. UU. Devoluciones dentro de los 30 días de la entrega: sin usar, en su empaque original y sin lentes graduados.",
   "prod.d.incl": "Incluye", "prod.d.inclText": "El armazón, un estuche rígido y un paño. Sus lentes de muestra no tienen graduación: tus lentes con receta se hacen nuevos y tratamientos como el antirreflejo y el antirrayas se eligen en el último paso. Un óptico con licencia revisa cada receta.",
   "prod.notFound": "No encontramos ese armazón.", "prod.notFoundCta": "Ver todos los armazones",

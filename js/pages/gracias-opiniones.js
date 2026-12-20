@@ -12,8 +12,8 @@
   if (!ok || !C || typeof C.order !== 'function' || !/^cs_(test|live)_[A-Za-z0-9]{10,}$/.test(sid)) return;
   const KEY = 'hoe-gcr-' + sid;
   let done = false;
-  // 12/19 PASO 12: legal.html §6 — up to 3 business days to ship a frame (up to 15 when the lab makes lenses), then up to 10 in
-  // transit; an order after 1:00 PM Eastern or on a weekend starts the next business day. Any lens but «Non-prescription» counts as lab.
+  // 12/19 PASO 12: legal.html §6 — up to 3 business days to ship a frame (up to 15 when the lab makes lenses), then up to 7 in
+  // transit with UPS (12/19 Paso 12b); an order after 1:00 PM Eastern or on a weekend starts the next business day. Any lens but «Non-prescription» counts as lab.
   function arrival(items) {
     const lab = (items || []).some(it => it && it.lentes && !/^(Non-prescription|Sin graduación)/.test(it.lentes));
     const et = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
@@ -21,7 +21,7 @@
     const workday = x => x.getUTCDay() !== 0 && x.getUTCDay() !== 6;
     const next = x => { do { x.setUTCDate(x.getUTCDate() + 1); } while (!workday(x)); };
     if (!workday(d) || et.getHours() >= 13) next(d);
-    for (let n = (lab ? 15 : 3) + 10; n > 0; n--) next(d);
+    for (let n = (lab ? 15 : 3) + 7; n > 0; n--) next(d);
     return d.toISOString().slice(0, 10);
   }
   // 12/19 PASO 22: a second ask for the order that failed once (a dropped connection, the Worker slow for a moment) left the buyer

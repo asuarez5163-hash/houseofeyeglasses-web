@@ -4,7 +4,7 @@
 // (tipo.js), so the English title lives HERE too (same text as each page's front matter, ≤ 60). The home title still starts
 // with the name (rule 11/12). New questions repeat facts the site already states: about.lead / about.r1p (who we are),
 // tp.rx.lead and lectura.js (the lenses we make; reading = single vision set for near; no ready-made readers), legal.html
-// §6–§7 (U.S. only, free standard shipping, 5–10 business days, custom lenses not returnable, free remake for our error).
+// §6–§7 (U.S. only, free standard shipping, 2–7 business days, custom lenses not returnable, free remake for our error).
 // Shipping and return answers reuse s7.ship.a / s7.prog.ret.a of seo1207.js (one source). No price written by hand.
 // A new file: the CDN keeps a published dictionary for 30 days. Loaded LAST, so it wins over the older dictionaries.
 window.HOE_I18N = window.HOE_I18N || { en: {}, es: {} };
@@ -20,7 +20,7 @@ Object.assign(window.HOE_I18N.en, {
   "s8.rx.make.q": "Does House of Eyeglasses make prescription glasses?",
   "s8.rx.make.a": "Yes. Choose any frame we carry, give us your prescription (type it or upload a photo) and we make single vision, progressive or office lenses for it. An optician checks every prescription before the lab starts. Compare them in <a href=\"lentes.html\">types of lenses</a>.",
   "s8.ship.where.q": "Where does House of Eyeglasses ship?",
-  "s8.ship.where.a": "Within the United States, and standard shipping is free. Frames ship in 1–3 business days (each frame’s page shows its own; orders placed by 1:00 PM Eastern count from that day) and arrive within 5–10 business days of shipping; with prescription lenses, the lab first needs 10–15 business days. See the <a href=\"legal.html#shipping\">shipping policy</a>.",
+  "s8.ship.where.a": "Within the United States, and standard shipping is free. Frames ship in 1–3 business days (each frame’s page shows its own; orders placed by 1:00 PM Eastern count from that day) and arrive within 2–7 business days of shipping; with prescription lenses, the lab first needs 10–15 business days. See the <a href=\"legal.html#shipping\">shipping policy</a>.",
 
   "s8.reading.q": "Does House of Eyeglasses sell reading glasses?",
   "s8.reading.a": "Yes, made to your prescription: single vision lenses set for near, each eye with its own power, in any designer frame we carry. We don’t sell ready-made readers. If you also need help for far or computer distance, see <a href=\"progressive-glasses.html\">progressive glasses</a>.",
@@ -36,7 +36,7 @@ Object.assign(window.HOE_I18N.es, {
   "s8.rx.make.q": "¿House of Eyeglasses hace espejuelos con receta?",
   "s8.rx.make.a": "Sí. Elige cualquiera de nuestros armazones, danos tu receta (escríbela o sube una foto) y hacemos para él lentes monofocales, progresivos o de oficina. Un óptico revisa cada receta antes de que empiece el laboratorio. Compáralos en <a href=\"lentes.html\">tipos de lentes</a>.",
   "s8.ship.where.q": "¿A dónde envía House of Eyeglasses?",
-  "s8.ship.where.a": "Dentro de Estados Unidos, y el envío estándar es gratis. Los armazones salen en 1–3 días hábiles (la página de cada armazón dice el suyo; los pedidos hechos antes de la 1:00 PM hora del Este cuentan desde ese día) y llegan en 5–10 días hábiles desde el envío; con lentes graduados, antes el laboratorio necesita 10–15 días hábiles. Mira la <a href=\"legal.html#shipping\">política de envíos</a>.",
+  "s8.ship.where.a": "Dentro de Estados Unidos, y el envío estándar es gratis. Los armazones salen en 1–3 días hábiles (la página de cada armazón dice el suyo; los pedidos hechos antes de la 1:00 PM hora del Este cuentan desde ese día) y llegan en 2–7 días hábiles desde el envío; con lentes graduados, antes el laboratorio necesita 10–15 días hábiles. Mira la <a href=\"legal.html#shipping\">política de envíos</a>.",
 
   "s8.reading.q": "¿House of Eyeglasses vende espejuelos de lectura?",
   "s8.reading.a": "Sí, hechos con tu receta: lentes monofocales ajustados para cerca, cada ojo con su graduación, en cualquiera de nuestros armazones de marca. No vendemos lectores ya hechos. Si también necesitas ver de lejos o en la computadora, mira los <a href=\"progressive-glasses.html\">espejuelos progresivos</a>.",

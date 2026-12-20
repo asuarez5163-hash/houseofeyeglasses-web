@@ -327,6 +327,7 @@
       ['prod.d.material', T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
       ['prod.d.size', `${sizeLine()} · ${frame.size.total} mm`], ['prod.d.incl', T('prod.d.inclText')],
       ...(T('prod.d.prepText') === 'prod.d.prepText' ? [] : [['prod.d.prep', fill(T('prod.d.prepText'), prepDays(frame))]]),   // 12/19 PASO 12: when THIS frame ships
+      ...(T('prod.d.rxText') === 'prod.d.rxText' ? [] : [['prod.d.rx', T('prod.d.rxText')]]),   // 12/19 PASO 12b: with prescription, 10–15 in the lab + 2–7 transit
       ...(T('prod.d.ship') === 'prod.d.ship' ? [] : [['prod.d.ship', T('prod.d.shipText')]]),   // a dictionary from before 12/17 does not have it
     // the brand links to its page (<brand>-eyeglasses.html) and the shape, material, rim and colour to their style pages
     // (round-glasses.html…) when this static page says which ones exist (own.brand, own.styles: the Central decides)
@@ -339,7 +340,7 @@
   function renderJsonLd() {
     let el = document.getElementById('pdp-jsonld');
     if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'pdp-jsonld'; document.head.appendChild(el); }
-    // one source per fact: shipping = what the site says (free in the USA, 5–10 business days: footer, cart, legal.html §6);
+    // one source per fact: shipping = what the site says (free in the USA, 2–7 business days with UPS: footer, cart, legal.html §6);
     // returns = legal.html §7 (unworn non-prescription frames, 30 days, by mail, the customer pays the return label)
     // in the language of the page: the texts come from the dictionary (prod.kind, prod.ld, prod.ldCc, mat.*)
     const color = CAT.colorName(frame);
@@ -395,9 +396,9 @@
           shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
           shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
           // handling = THIS frame's (`hd`, the same days the Google feed declares in min/max_handling_time); transit = the shipping
-          // policy declared in Merchant Center (5–10 business days): if it changes there, it changes here and in the Central (lib/optica/paginas.py)
+          // policy declared in Merchant Center (2–7 business days, UPS; 12/19 Paso 12b): if it changes there, it changes here and in the Central (lib/optica/paginas.py)
           deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: prepDays(frame).min, maxValue: prepDays(frame).max, unitCode: 'DAY' },
-            transitTime: { '@type': 'QuantitativeValue', minValue: 5, maxValue: 10, unitCode: 'DAY' } },
+            transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 7, unitCode: 'DAY' } },
         },
         hasMerchantReturnPolicy: storeReturns || {
           '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',

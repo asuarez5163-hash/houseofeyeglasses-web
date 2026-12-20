@@ -19,7 +19,7 @@ Object.assign(window.HOE_I18N.en, {
   "s13.photo.norx.q": "Can I get photochromic lenses without a prescription?",
   "s13.photo.norx.a": "Not from us: we add them only to prescription lenses. A frame ordered as Non-prescription comes with its own clear lenses, just as it arrives. If you want lenses that are already dark, see our <a href=\"sunglasses.html\">sunglasses</a>.",
   "s13.photo.ship.q": "How long do photochromic glasses take, and can I return them?",
-  "s13.photo.ship.a": "Prescription orders need extra time for lab verification and lens fabrication (10–15 business days in the lab), and then arrive within 5–10 business days of shipping; standard U.S. shipping is free (<a href=\"legal.html#shipping\">shipping policy</a>). The lenses are made for you, so they can’t be returned once fabrication has started. If we made an error filling your prescription, we remake them at no cost (<a href=\"legal.html#returns\">returns policy</a>).",
+  "s13.photo.ship.a": "Prescription orders need extra time for lab verification and lens fabrication (10–15 business days in the lab), and then arrive within 2–7 business days of shipping; standard U.S. shipping is free (<a href=\"legal.html#shipping\">shipping policy</a>). The lenses are made for you, so they can’t be returned once fabrication has started. If we made an error filling your prescription, we remake them at no cost (<a href=\"legal.html#returns\">returns policy</a>).",
 
   "s13.links.photo": "Photochromic lenses",
   "s13.links.wwhite": "White glasses frames for women",
@@ -37,7 +37,7 @@ Object.assign(window.HOE_I18N.es, {
   "s13.photo.norx.q": "¿Puedo pedir lentes fotocromáticos sin receta?",
   "s13.photo.norx.a": "Con nosotros no: los agregamos solo a lentes con receta. Un armazón pedido Sin graduación viene con sus propios lentes transparentes, tal como llega. Si quieres lentes que ya sean oscuros, mira nuestros <a href=\"sunglasses.html\">lentes de sol</a>.",
   "s13.photo.ship.q": "¿Cuánto tardan los espejuelos fotocromáticos y se pueden devolver?",
-  "s13.photo.ship.a": "Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes (10–15 días hábiles en el laboratorio), y luego llegan en 5–10 días hábiles desde el envío; el envío estándar en EE. UU. es gratis (<a href=\"legal.html#shipping\">política de envíos</a>). Los lentes se hacen para ti, así que no se pueden devolver una vez que empieza la fabricación. Si nos equivocamos al preparar tu receta, los rehacemos sin costo (<a href=\"legal.html#returns\">política de devoluciones</a>).",
+  "s13.photo.ship.a": "Los pedidos con receta necesitan tiempo extra para la verificación en el laboratorio y la fabricación de los lentes (10–15 días hábiles en el laboratorio), y luego llegan en 2–7 días hábiles desde el envío; el envío estándar en EE. UU. es gratis (<a href=\"legal.html#shipping\">política de envíos</a>). Los lentes se hacen para ti, así que no se pueden devolver una vez que empieza la fabricación. Si nos equivocamos al preparar tu receta, los rehacemos sin costo (<a href=\"legal.html#returns\">política de devoluciones</a>).",
 
   "s13.links.photo": "Lentes que se oscurecen con el sol",
   "s13.links.wwhite": "Espejuelos blancos para mujer",
