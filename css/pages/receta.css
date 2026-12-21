@@ -153,7 +153,7 @@
 .rx-errors a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .rx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 28px; }
-.rx-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 1px solid var(--line); font: 500 14px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); transition: border-color .3s var(--ease-out), color .3s var(--ease-out), transform .3s var(--ease-out); }
+.rx-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--gold); font: 500 14px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); transition: border-color .3s var(--ease-out), color .3s var(--ease-out), transform .3s var(--ease-out); }
 .rx-btn-line:hover { border-color: var(--gold); }
 .rx-btn-line:active, .rx-btn-line.is-pressed { transform: scale(.97); transition-duration: .3s, .3s, 100ms; }
 @media (max-width: 560px) { .rx-btn-line { width: 100%; } }

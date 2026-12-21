@@ -8,11 +8,11 @@
 .help-head { padding: var(--sec-y-sm) 0 0; }
 .help-find { max-width: var(--read); margin-top: var(--block); }
 .help-search {
-  display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 0 20px;
-  background: var(--bg-3); border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 0;
+  border: 0; border-bottom: 1px solid var(--line);   /* 12/21: a line underneath, no box */
   transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
 }
-.help-search:focus-within { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.help-search:focus-within { border-color: var(--gold); }
 .help-search svg { width: 24px; height: 24px; flex: none; color: var(--ink-3); stroke-width: 1.4; transition: color .2s; }
 .help-search:focus-within svg { color: var(--gold); }
 .help-search input {
@@ -125,7 +125,7 @@ details.faq-item.is-closing .faq-a { transition-duration: 180ms; }
   .cr-go { grid-column: 3; grid-row: 1 / span 2; }
 }
 @media (max-width: 560px) {
-  .help-search { padding: 0 14px; gap: 12px; }
+  .help-search { gap: 12px; }
   .faq-item summary { gap: 16px; padding: 18px 2px 18px 0; }
 }
 @media (hover: hover) and (pointer: fine) {

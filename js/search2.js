@@ -5,15 +5,19 @@
 // matches. js/main.js asks for this file the first time the search opens, by its plain name on purpose: the CDN keeps js five
 // minutes, so the search can change without touching the page template (every product page carries main.js). If this file does
 // not arrive, main.js keeps its old search. Its own texts live here (EN/ES), its styles too (one <style>, injected once).
+// 12/21 (Armando: «sale como dentro de un rectángulo el nombre»): no boxes; brands and guides are underlined words, frames are photo + text.
 (() => {
   'use strict';
   const CSS = `
 .search-results.s2 { display: block; }
 .s2-sec + .s2-sec { margin-top: 18px; }
 .s2-h { margin: 0 0 10px; font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-3); }
-.s2-brands, .s2-guides { display: flex; flex-wrap: wrap; gap: 8px; }
-.search-suggest ul.s2-frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
-.search-suggest .s2-frames a { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px 12px 6px 6px; }
+.s2-brands, .s2-guides { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.search-suggest .s2-brands a, .search-suggest .s2-guides a { padding: 8px 0 6px; border: 0; border-bottom: 1px solid var(--gold); color: var(--ink); font-size: 15px; }
+.search-suggest .s2-brands a:hover, .search-suggest .s2-guides a:hover { color: var(--gold); }
+.search-suggest ul.s2-frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px 28px; }
+.search-suggest .s2-frames a { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 14px; padding: 0; border: 0; }
+.search-suggest .s2-frames a:hover .s2-n { color: var(--gold); }
 .s2-frames img { width: 64px; height: 64px; object-fit: contain; background: var(--paper, #efe8de); mix-blend-mode: normal; }
 .s2-frames .s2-t { display: grid; gap: 4px; min-width: 0; }
 .s2-frames .s2-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-size: 14px; }

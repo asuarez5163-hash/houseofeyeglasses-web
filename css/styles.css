@@ -141,7 +141,7 @@ html { scrollbar-color: #3a3a40 var(--bg); }
 /* the one light surface */
 .paper { background: var(--paper); color: var(--ink-paper); --ink: var(--ink-paper); }
 
-/* buttons: primary = warm white block, radius 0; ghost = hairline */
+/* buttons: primary = warm white block, radius 0; ghost = the word with a gold hairline underneath (12/21, Armando: nothing inside a rectangle) */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 14px;
   padding: 18px 28px; border: 1px solid transparent;
@@ -150,12 +150,12 @@ html { scrollbar-color: #3a3a40 var(--bg); }
   transition: transform var(--t-hover) var(--ease-out), background-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out), border-color var(--t-hover) var(--ease-out);
 }
 .btn svg { width: 16px; height: 16px; stroke-width: 1.6; transition: transform var(--t-hover) var(--ease-out); }
-.btn--ghost, .btn-line { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn--ghost, .btn-line { padding-inline: 0; background: transparent; color: var(--ink); border-width: 0 0 1px; border-color: var(--gold); }
 .btn-gold { background: var(--ink); color: var(--bg); }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); background: #fff; color: var(--bg); }
   .btn:hover svg { transform: translateX(3px); }
-  .btn--ghost:hover, .btn-line:hover { background: transparent; color: var(--ink); border-color: var(--gold); }
+  .btn--ghost:hover, .btn-line:hover { background: transparent; color: var(--gold); border-color: var(--gold); }
 }
 .btn:active, .btn.is-pressed { transform: scale(.985); transition-duration: var(--t-press); }
 
@@ -253,12 +253,13 @@ main [id] { scroll-margin-top: calc(var(--hdr-glass) + 16px); }
 .search-form input::placeholder { color: var(--ink-3); }
 .search-suggest { max-width: 880px; margin: 18px auto 0; }
 .suggest-title { margin: 0 0 10px; font-size: 14px; color: var(--ink-3); }
-.search-suggest ul { display: flex; flex-wrap: wrap; gap: 8px; }
-.search-suggest a { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); transition: border-color .2s, color .2s; }
-.search-suggest a:hover { border-color: var(--gold); color: var(--ink); }
-.search-suggest a.is-pressed { background: var(--bg-2); transition-duration: 0ms; }
+/* 12/21 (Armando: «no quiero nada encerrado en rectángulos»): the search's links are text with a gold hairline underneath, never a box */
+.search-suggest ul { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.search-suggest a { display: inline-block; padding: 8px 0 6px; border: 0; border-bottom: 1px solid var(--gold); font-size: 15px; color: var(--ink); transition: border-color .2s, color .2s; }
+.search-suggest a:hover { border-color: var(--line); color: var(--gold); }
+.search-suggest a.is-pressed { color: var(--gold); transition-duration: 0ms; }
 .search-results { display: grid; gap: 2px; }
-.search-suggest .search-results { display: flex; flex-wrap: wrap; gap: 8px; }
+.search-suggest .search-results { display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .search-empty { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
 
 /* =========================================================

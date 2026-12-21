@@ -295,7 +295,9 @@
     return counts;
   }
   const form = $('#cat-form');
-  const openGroups = new Set(['brand', 'shape']);
+  // 12/21 (Armando: «tiene que dejar que la persona escoja qué filtro quiere abrir»): every group starts closed; only the ones the
+  // person opens stay open. A group with something ticked says how many in its title, it does not open by itself.
+  const openGroups = new Set();
   let open = false;
   function renderPanel() {
     if (!open) { form.innerHTML = ''; return; }
@@ -318,7 +320,7 @@
           <span class="lbl">${lbl}</span>
         </label>`;
       }).join('');
-      return `<details class="catp-group" data-facet="${fa.id}"${openGroups.has(fa.id) || on ? ' open' : ''}>
+      return `<details class="catp-group" data-facet="${fa.id}"${openGroups.has(fa.id) ? ' open' : ''}>
         <summary><span>${esc(T(fa.key))}${on ? `<span class="on">${on}</span>` : ''}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></summary>
         <div class="catp-opts">${opts}</div>
       </details>`;
@@ -338,7 +340,7 @@
 
   const body = $('.catp-body'), panel = $('#cat-panel'), btn = $('#cat-filters-btn'), scrim = $('#cat-scrim');
   let lastFocus = null;
-  function setOpen(on) {
+  function setOpen(on, focus = true) {   // focus only when the person opened it: on arrival nothing is marked
     open = on;
     if (on) renderPanel();
     btn.setAttribute('aria-expanded', String(on));
@@ -347,7 +349,7 @@
     if (phone.matches) {
       if (on) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-on')); document.body.classList.add('is-locked'); lastFocus = document.activeElement; setTimeout(() => $('#cat-panel-close').focus({ preventScroll: true }), 80); }
       else { scrim.classList.remove('is-on'); setTimeout(() => { if (!open) scrim.hidden = true; }, 260); document.body.classList.remove('is-locked'); lastFocus?.focus({ preventScroll: true }); }
-    } else if (on) { setTimeout(() => form.querySelector('input:not(:disabled)')?.focus({ preventScroll: true }), 120); }
+    } else if (on && focus) { setTimeout(() => form.querySelector('summary')?.focus({ preventScroll: true }), 120); }
     if (!on) setTimeout(() => { if (!open) renderPanel(); }, phone.matches ? 380 : 300);   // after the slide: the closed panel holds nothing
     try { localStorage.setItem(PANEL_KEY, on ? '1' : '0'); } catch (e) { /* per-visit */ }
   }
@@ -384,7 +386,7 @@
     readURL();
     let wantOpen = !!FIXED; try { const ls = localStorage.getItem(PANEL_KEY); if (ls) wantOpen = ls === '1'; } catch (e) { /* default */ }
     renderHead(); load();
-    if (wantOpen && !phone.matches) { body.style.transition = 'none'; setOpen(true); requestAnimationFrame(() => { body.style.transition = ''; }); }
+    if (wantOpen && !phone.matches) { body.style.transition = 'none'; setOpen(true, false); requestAnimationFrame(() => { body.style.transition = ''; }); }
     window.addEventListener('popstate', () => { readURL(); renderHead(); load(); });
   });
   // load choreography (after the title is set): the headline rises line by line out of its mask (GSAP; without it the text is simply there)
