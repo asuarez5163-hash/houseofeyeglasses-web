@@ -80,6 +80,8 @@ html.gs .pdp-view:not([hidden]) { animation: none; }                            
 .pdp-price__v { color: var(--gold); }
 .pdp-price__was { margin-right: .45em; color: var(--ink-3); text-decoration-thickness: 1px; }   /* 12/19: regular price (MSRP), struck through */
 .pdp-price__sep { color: var(--ink-3); }
+.pdp-lx { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-3); }   /* 12/20 (fix 4): the price with lenses, before choosing */
+.pdp-lx b { font-weight: inherit; color: var(--ink-2); }
 .pdp-lbl { margin: 0 0 14px; font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-3); }
 .pdp-lbl .pdp-lbl-sep { color: var(--ink-3); }
 .pdp-lbl #pdp-color-name { color: var(--ink); }
@@ -394,3 +396,6 @@ details.cfg-step[open]:not(.is-closing) .cfg-body { opacity: 1; transition-delay
 .rv-by { margin: 10px 0 0; font-size: var(--fs-small); color: rgba(244, 242, 238, .72); }
 .rv-more { margin-top: 20px; background-color: transparent; border: 0; cursor: pointer; font-family: var(--font-ui); }
 
+
+/* 12/20 (Armando, fix 5): the ZIP now opens the prescription step (only with a prescription), above the way to give it */
+.rxf-zipbox { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }

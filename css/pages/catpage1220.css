@@ -1,0 +1,10 @@
+/* men / women / kids (12/20, Armando, fix 1) — new file so no other page that loads categoria.css changes. */
+/* ---------- 12/20 (Armando, fix 1): men/women/kids — every frame right under the photo: a short head, then the bar and the grid ---------- */
+.cp-shop { padding-top: clamp(28px, 4vw, 56px); }
+.cp-shop .page-head { margin-bottom: clamp(18px, 2vw, 28px); }
+.cp-shop .page-head h2 { font-size: clamp(26px, 1rem + 1.3vw, 38px); line-height: 1.1; }
+.cp-shop .page-head .lead { margin-top: 10px; max-width: 72ch; font-size: var(--fs-body); }
+.cp-shop .catp-body { padding-top: clamp(24px, 3vw, 40px); }
+/* the photo gets shorter on these three pages so the first row of frames shows on the first screen (the band and its veil stay) */
+.cp:has(> .cp-shop) .cp-hero { aspect-ratio: auto; min-height: clamp(340px, 46svh, 560px); }
+.cp:has(> .cp-shop) .cp-hero__copy { padding-bottom: clamp(28px, 3.5vw, 56px); }

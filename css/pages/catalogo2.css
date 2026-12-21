@@ -3,3 +3,7 @@
    (measured on a slow phone: a 0.88 layout shift at 4.7 s). Off while the «no frames match» line shows. New file: the CDN
    keeps catalogo.css 30 days under the same ?v=. */
 .catp-results:has(#cat-empty[hidden]) .catp-grid:empty { min-height: 150svh; }
+
+/* 12/20 (Armando, fix 6): how many frames each filter option shows (js/pages/catalogo.js → renderPanel) */
+.catp-opt .n { margin-left: .5em; color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.catp-opt input:checked ~ .lbl .n { color: var(--ink-2); }

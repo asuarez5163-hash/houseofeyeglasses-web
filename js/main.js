@@ -300,8 +300,26 @@
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 7).map(r => r.it);
     return frames.concat(guides.slice(0, Math.max(2, 7 - frames.length)));
   }
+  // 12/20 (Armando, fix 3): frames with their photo and price, the brands that match, «See all N» and Enter → the catalogue filtered
+  // by what was typed. That lives in js/search2.js, asked once when the search first opens, by its plain name on purpose (the CDN
+  // keeps js 5 minutes: the search can improve without rewriting every product page). Until it arrives, or if it fails, the
+  // search below works as before.
+  let s2 = null, s2asked = false;
+  function askSearch2() {
+    if (s2asked) return;
+    s2asked = true;
+    const sc = document.createElement('script');
+    sc.src = 'js/search2.js'; sc.async = true;
+    sc.onload = () => {
+      if (typeof window.hoeSearch2 !== 'function' || !resultsEl) return;
+      try { s2 = window.hoeSearch2({ input: qInput, results: resultsEl, empty: emptyEl, esc, norm, frames: () => frameIdx, guides: () => window.HOE_SEARCH || [], frameUrl, askPages }); renderSearch(); }
+      catch (e) { s2 = null; }
+    };
+    document.head.appendChild(sc);
+  }
   function renderSearch() {
     if (!resultsEl) return;
+    if (s2) { try { s2.render(); return; } catch (e) { s2 = null; } }
     const q = qInput.value.trim();
     const items = searchItems(q);
     resultsEl.innerHTML = items.map((it, i) => `<li role="option" id="sr-${i}"${it.frame ? ' class="is-frame"' : ''}><a href="${it.url}"${it.sku ? ` data-sku="${esc(it.sku)}"` : ''}>${esc(it[lang] || it.en)}</a></li>`).join('');
@@ -310,7 +328,7 @@
     qInput.setAttribute('aria-expanded', String(items.length > 0));
   }
   function openSearch() {
-    searchPanel.hidden = false; searchBtn.setAttribute('aria-expanded', 'true'); renderSearch(); qInput.focus();
+    searchPanel.hidden = false; searchBtn.setAttribute('aria-expanded', 'true'); renderSearch(); qInput.focus(); askSearch2();
     if (!frameIdx && window.hoeCatalog) window.hoeCatalog.search().then(list => { frameIdx = list; renderSearch(); });
   }
   function closeSearch() { if (!searchPanel || searchPanel.hidden) return; searchPanel.hidden = true; searchBtn.setAttribute('aria-expanded', 'false'); searchBtn.focus(); }
@@ -319,6 +337,7 @@
   qInput?.addEventListener('input', renderSearch);
   document.getElementById('search-form')?.addEventListener('submit', e => {
     e.preventDefault();
+    if (s2) { const to = s2.submitUrl(); if (to) window.location.href = to; return; }
     const first = resultsEl.querySelector('a');
     if (first && qInput.value.trim()) window.location.href = first.getAttribute('href');
   });
@@ -327,13 +346,15 @@
   // ---------- the frame card (home grid, catalog, categories, cart): paper tile with the first photo of the sprite
   // (assets/frames/<SKU>.webp, hoeCatalog.sprite), "Brand Model" · the real price, one dot per colour sibling (f.v) ----------
   const CAT = window.hoeCatalog;
+  // 12/20 (Armando, fix 4): an optical frame's price says «Frame» in front (it is the frame alone: the lenses are chosen on its page);
+  // sunglasses come with their sun lenses, so their price goes bare. lib/optica/paginas.py → _tarjeta writes the same.
   window.hoeFrameCard = function (f) {
     const sib = [{ id: f.id, col: f.col }, ...(f.v || [])];
     const label = `${CAT.name(f)} · ${CAT.colorName(f)}`;
     return `<li class="fcard" data-id="${esc(f.id)}">
       <a href="${esc(CAT.url(f))}" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="${esc(label)}" data-ph="${f.ph}" data-bg="${esc(CAT.img(f))}" style="--ph:${f.ph}"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">${esc(CAT.name(f))}</span><span class="fcard-price">${CAT.price(f.p)}</span></div>
+        <div class="fcard-meta"><span class="fcard-name">${esc(CAT.name(f))}</span><span class="fcard-price">${f.p > 0 && !(f.cats || []).includes('sun') ? `<span data-i18n="card.frame">${esc(tr('card.frame'))}</span>&nbsp;` : ''}${CAT.price(f.p)}</span></div>
         <ul class="fcard-swatches" aria-hidden="true">${sib.map((s, i) => `<li data-sku="${esc(s.id)}"${i ? '' : ' class="is-on"'} style="--c:${CAT.colorHex(s.col)}"></li>`).join('')}</ul>
       </a>
     </li>`;
@@ -404,7 +425,35 @@
     samples.innerHTML = homeList.slice(0, 12).map(f => window.hoeFrameCard(f)).join('');
     if (window.hoeMotion) window.hoeMotion.reveal(samples, { stagger: 60 });
   }
+  // 12/20 (Armando, fix 4): a line with real prices outside the lens pages (the home hero): [data-precio="<key>"] = the dictionary text
+  // with {single}, {estandar}, {frame_min}… holes. The Central wrote it into the HTML with the numbers of data/manifest.json; when the
+  // visitor switches language, the same numbers from the manifest (what the payment Worker charges). js/pages/servicios.js does this
+  // on its own pages (main[data-tp]); without the manifest, or with a number missing, the line stays as it was written.
+  function paintPrices() {
+    if (lang === pageLang || document.querySelector('main[data-tp]') || !window.hoeCatalog) return;
+    const els = document.querySelectorAll('[data-precio]');
+    if (!els.length) return;
+    window.hoeCatalog.manifest().then(m => {
+      const L = (m && m.lentes) || {}, nums = Object.assign({}, L.progressive || {});
+      Object.entries(L.piezas || {}).forEach(([k, v]) => { nums[k.replace(/-/g, '_')] = v; });
+      const pr = m && m.facets && m.facets.price;
+      if (pr && pr[0] > 0) nums.frame_min = pr[0];
+      const ALIAS = { blue: 'blue_light', photo: 'light_responsive' };
+      els.forEach(el => {
+        const pat = tr(el.dataset.precio);
+        if (!pat || pat === el.dataset.precio) return;
+        let missing = false;
+        const out = String(pat).replace(/\{([a-z0-9_]+(?:\+[a-z0-9_]+)*)\}/g, (x, hole) => {
+          const parts = hole.split('+').map(p => nums[ALIAS[p] || p]);
+          if (parts.some(v => !(v > 0))) { missing = true; return x; }
+          return '<b>' + window.hoeCatalog.price(parts.reduce((s, v) => s + v, 0)) + '</b>';
+        });
+        if (!missing) el.innerHTML = out;
+      });
+    }).catch(() => { /* no manifest: the line keeps the language it was written in */ });
+  }
   function renderDynamic() {
+    paintPrices();
     if (document.body.dataset.page === 'index') document.title = tr('index.docTitle');
     const samples = document.getElementById('home-samples');
     if (!samples || !CAT) return;

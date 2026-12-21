@@ -1,0 +1,26 @@
+/* 12/20 (Armando, fix 2): the long rows of keyword links (home: 65 to lenses, brands and guides; men/women/kids: «About these
+   frames»; sunglasses: every category and brand) live inside ONE closed dropdown each. Still in the HTML: Google reads them. */
+.kw-more { margin-top: var(--block); }
+.kw-more__sum { display: block; cursor: pointer; list-style: none; }
+.kw-more__sum > .wrap { display: block; }
+.kw-more__sum::-webkit-details-marker { display: none; }
+.kw-more__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-top: 1px solid var(--line);
+  font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-2); transition: color .2s; }
+.kw-more__row svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease-out); }
+.kw-more__sum:hover .kw-more__row, .kw-more[open] > .kw-more__sum .kw-more__row { color: var(--gold); }
+.kw-more[open] > .kw-more__sum .kw-more__row svg { transform: rotate(90deg); }
+.kw-more__sum:focus-visible { outline: none; }
+.kw-more__sum:focus-visible .kw-more__row { outline: 2px solid var(--gold); outline-offset: 4px; }
+/* home: the rows inside keep their look; the first one without its own hairline */
+.home-more .home-lens { margin-top: 18px; }
+.home-more > summary + .home-lens { margin-top: 6px; padding-top: 0; border-top: 0; }
+/* men/women/kids: the about rows open right under the summary */
+.cp-more { margin-top: 0; }
+.cp-more > .sec { padding-top: clamp(20px, 3vw, 40px); }
+/* sunglasses: the groups open under the summary */
+.sun-more { margin-top: clamp(20px, 3vw, 32px); }
+.sun-more .sun-hub__groups { padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .kw-more__row, .kw-more__row svg { transition: none; } }
+/* 12/20 (Armando, fix 4): the home hero's prices are written by the Central inside <b> (lib/optica/servicios.py → con_precios):
+   same weight as the rest of the sentence, the look does not change */
+.hero-lead b { font-weight: inherit; }

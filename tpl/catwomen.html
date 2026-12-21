@@ -31,6 +31,10 @@
   <link rel="stylesheet" href="css/pages/categoria.d7f39f3d23.css">
   <link rel="stylesheet" href="css/pages/ayuda.01d179f3dd.css">
   <link rel="stylesheet" href="css/pages/tipo.bb77d69ae6.css">
+  <link rel="stylesheet" href="css/pages/catalogo.8e49315ca5.css">
+  <link rel="stylesheet" href="css/pages/catalogo2.93297f26e6.css">
+  <link rel="stylesheet" href="css/pages/catpage1220.97e6085f1d.css">
+  <link rel="stylesheet" href="css/pages/kw1220.4305758954.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -64,7 +68,6 @@
             <li><a href="catalogo.html?cat=women" data-i18n="nav.women">Shop Women</a></li>
             <li><a href="catalogo.html?cat=kids" data-i18n="nav.kids">Shop Kids</a></li>
             <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
-            <li><a href="contacts.html" data-i18n="nav.contacts">Contacts</a></li>
           </ul>
         </nav>
 
@@ -77,9 +80,6 @@
           <button class="icon-btn" type="button" data-open="search" aria-controls="search-panel" aria-expanded="false" data-i18n-aria="search" aria-label="Search">
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
           </button>
-          <a class="icon-btn" href="ayuda.html#orders" data-i18n-aria="account" aria-label="Account">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.5 25c.8-5.2 4.6-8.5 9.5-8.5s8.7 3.3 9.5 8.5"/></svg>
-          </a>
           <button class="icon-btn cart-btn" type="button" data-open="cart" aria-controls="cart" aria-expanded="false" data-i18n-aria="cart" aria-label="Cart">
             <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-1.4 16H6.4z"/><path d="M10 12V7.5a4 4 0 0 1 8 0V12"/></svg>
             <span class="cart-count" aria-hidden="true">0</span>
@@ -124,21 +124,70 @@
       </div>
     </section>
 
-    <!-- twelve frames of the category, on paper tiles; the count is the whole category -->
-    <section class="sec cp-frames" aria-labelledby="cp-frames-title">
-      <div class="sec-head" data-reveal-self>
-        <div class="page-head">
+    <!-- 12/20 (Armando, fix 1): EVERY frame of the category right under the photo, the filters beside them (desktop: a column that
+         starts open; phone: the Filters sheet) and the most popular first. js/pages/catalogo.js runs here on a fixed category
+         (data-fixed); the Central writes the first 36 into the HTML (ssr:cards) and the whole count (ssr:count). -->
+    <section class="sec sec--bleed cp-frames cp-shop catp" data-fixed="women" aria-labelledby="cp-frames-title">
+      <div class="wrap">
+        <div class="page-head" data-reveal-self>
           <p class="kicker"><span data-i18n="catpage.samples">Frames</span><span class="cp-count" id="cp-count">{{ssr:count}}</span></p>
           <h2 id="cp-frames-title" data-i18n="catpage.samplesTitle">In stock, ready for your lenses.</h2>
           <p class="lead" data-i18n="catpage.samplesLead">Real frames photographed as they are, with their brand, color code and measurements. Pick one and your lenses are made to your prescription.</p>
         </div>
-        <a class="link-arrow" href="catalogo.html?cat=women"><span data-i18n="catpage.filter">Filter by brand, shape, color and size</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
-      <ul class="look-grid cp-grid" id="cp-grid" data-reveal="stagger" style="--rv-step:60ms">{{ssr:cards}}</ul>
+      <div class="catp-bar" id="cat-bar">
+        <div class="wrap catp-bar__in">
+          <button class="catp-filters-btn" type="button" id="cat-filters-btn" aria-controls="cat-panel" aria-expanded="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+            <span data-i18n="catalogo.filters">Filters</span><span class="catp-filters-n" id="cat-filters-n" hidden></span>
+          </button>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Sort</span>
+            <select id="cat-sort" data-i18n-aria="catalogo.sort" aria-label="Sort">
+              <option value="rel" data-i18n="catalogo.sort.pop">Most popular</option>
+              <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Price, low to high</option>
+              <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Price, high to low</option>
+              <option value="brand" data-i18n="catalogo.sort.brand">Brand A–Z</option>
+            </select>
+          </label>
+          <ul class="catp-chips" id="cat-chips" data-i18n-aria="catalogo.active" aria-label="Active filters" hidden></ul>
+        </div>
+      </div>
+      <div class="wrap catp-body" id="cat-body">
+        <aside class="catp-panel" id="cat-panel" data-i18n-aria="catalogo.filters" aria-label="Filters">
+          <div class="catp-panel-head">
+            <span data-i18n="catalogo.filters">Filters</span>
+            <button type="button" class="text-btn" id="cat-clear" data-i18n="catalogo.clear">Clear</button>
+            <button type="button" class="icon-btn catp-panel-close" id="cat-panel-close" data-i18n-aria="catalogo.filtersClose" aria-label="Close filters">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+            </button>
+          </div>
+          <form id="cat-form" novalidate onsubmit="return false"></form>
+          <div class="catp-panel-foot">
+            <button type="button" class="btn" id="cat-apply"><span id="cat-apply-txt"></span></button>
+          </div>
+        </aside>
+        <div class="catp-scrim" id="cat-scrim" hidden></div>
+        <div class="catp-results">
+          <ul class="catp-grid" id="cat-grid" data-reveal="stagger" style="--rv-step:40ms">{{ssr:cards}}</ul>
+          <script>document.getElementById('cat-grid').textContent = '';</script><!-- js/pages/catalogo.js paints them (and the filters of the URL) -->
+          <div class="catp-more" id="cat-more" hidden>
+            <p class="catp-shown" id="cat-shown"></p>
+            <button type="button" class="btn btn--ghost" id="cat-more-btn"><span data-i18n="catalogo.more">Show more</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+          </div>
+          <div class="catp-empty" id="cat-empty" hidden>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
+            <p id="cat-empty-p" data-i18n="catalogo.empty">No frames match these filters.</p>
+            <button type="button" class="link-u" id="cat-empty-cta" data-act="clear" data-i18n="catalogo.emptyCta">Clear the filters</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- what this category has, in numbers (the Central writes it from the inventory: lib/optica/categorias.py) -->
+    <details class="kw-more cp-more">
+      <summary class="kw-more__sum"><span class="wrap"><span class="kw-more__row"><span data-i18n="kw.about">More about these frames</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></span></summary>
     {{ssr:about}}
+    </details>
 
     <!-- the three guides, before choosing (global .tool-list rows) -->
     <section class="sec sec--alt cp-guides" aria-labelledby="cp-guides-title">
@@ -254,7 +303,7 @@
             <li><a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a></li>
             <li><a href="legal.html#shipping" data-i18n="foot.ship">Shipping</a></li>
             <li><a href="legal.html#returns" data-i18n="foot.returns">Returns</a></li>
-            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Track your order</a></li>
+            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Where is my order?</a></li>
             <li><a href="ayuda.html#contacto" data-i18n="drawer.contact">Contact</a></li>
             <li><a href="about.html" data-i18n="foot.about">About us</a></li>
           </ul>
@@ -369,22 +418,26 @@
   </aside>
 
 
-  <script src="js/i18n.d4e8a1d0ca.js"></script>
+  <script src="js/i18n.7ff8997dc9.js"></script>
   <script src="js/i18n/categoria.3825202d82.js"></script>
   <script src="js/i18n/categoria2.d3f5176910.js"></script>
   <script src="js/i18n/tipo.c0cf183d9d.js"></script>
   <script src="js/i18n/categoria3.871c8deb5d.js"></script>
   <script src="js/i18n/titulos1207.1345f98dc9.js"></script>
   <script src="js/i18n/seo1211.4ae2a4ed78.js"></script>
+  <script src="js/i18n/catalogo.095f041fb1.js"></script>
+  <script src="js/i18n/catpage1220.ce40fe4f91.js"></script>
+  <script src="js/i18n/kw1220.e8a627d873.js"></script>
   <script src="js/catalog.e23b4a194b.js"></script>
   <script src="js/data/search.760ecc0c82.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/motion.6840366b9e.js"></script>
-  <script src="js/main.126465ff4f.js"></script>
+  <script src="js/main.1cee6dc74c.js"></script>
   <script src="js/data/lenses.a0591bfe91.js"></script>
-  <script src="js/cart.57f96ccd4f.js"></script>
-  <script src="js/pages/categoria.259120b0b5.js"></script>
+  <script src="js/cart.dd14919f61.js"></script>
+  <script src="js/pages/categoria.7dba2d8730.js"></script>
   <script src="js/pages/categoria2.a0037542ba.js"></script>
+  <script src="js/pages/catalogo.2b4b720209.js"></script>
 </body>
 </html>

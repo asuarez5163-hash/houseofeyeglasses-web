@@ -46,11 +46,22 @@
   // PD as the cart shows it: "31.5/32" (one per eye), "63" (one number) or '' (not given: the store measures it)
   const pdText = pd => (pd && pd.mode === 'own' ? (pd.kind === 'one' || !(pd.od && pd.os) ? (pd.total || '') : `${pd.od}/${pd.os}`) : '');
   // items that still lack the eye doctor where the ZIP's state asks for it (table: js/data/rx-states.js; loaded by the pages that call this)
-  const needsDoc = it => { const sh = ship(), R = window.hoeRxStates; return !!(sh && R && R.strict(sh.state) && (it.use === 'single' || it.use === 'progressive')); };
+  // 12/20 (Armando, fix 5): the uses that need a prescription (the configurator's needsDoctor: single, progressive, office); only they need
+  // the ZIP, and only where one of them is in the cart is the ZIP asked before paying. Non-prescription glasses never ask for it.
+  const RX_USES = ['single', 'progressive', 'office'];
+  const needsRx = it => RX_USES.includes(it.use);
+  const needsShip = () => get().items.some(needsRx);
+  const needsDoc = it => { const sh = ship(), R = window.hoeRxStates; return !!(sh && R && R.strict(sh.state) && needsRx(it)); };
   const hasDoc = it => { const d = it.rx && it.rx.doc; return !!(d && String(d.name || '').trim().length >= 2 && String(d.phone || '').replace(/\D/g, '').length >= 10); };
-  const hasFile = it => !!(it.rx && it.rx.path === 'upload' && it.rx.file && it.rx.file.id);
+  // 12/20 (fix 5: «mensajes falsos de prescription uploaded»): the Worker keeps an uploaded file 30 days, so a file older than 29 days is
+  // treated as gone (upload again) and never shown as «uploaded». Its time: file.at (since 12/20) or, for an older line, when the line
+  // was added (its id starts with Date.now() in base 36).
+  const FILE_MS = 29 * 864e5;
+  const lineTime = id => { const m = /^p([0-9a-z]{8})/.exec(String(id || '')); const t = m ? parseInt(m[1], 36) : 0; return t > 1.6e12 && t < Date.now() + 864e5 ? t : 0; };
+  const fileFresh = (f, id) => { const at = Number(f && f.at) || lineTime(id); return !at || Date.now() - at < FILE_MS; };
+  const rxHasFile = (rx, id) => !!(rx && rx.path === 'upload' && rx.file && rx.file.id && fileFresh(rx.file, id));
+  const hasFile = it => rxHasFile(it.rx, it.id);
   const fileMissing = it => !!(it.rx && it.rx.path === 'upload') && !hasFile(it);      // uploaded and then gone (30 days) → upload again
-  const needsRx = it => it.use === 'single' || it.use === 'progressive';
   const pdMissing = it => needsRx(it) && !pdText(it.rx && it.rx.pd);                  // the PD is always the visitor's own (nobody measures it for them)
   const proofMissing = it => needsDoc(it) && !hasDoc(it) && !hasFile(it);           // an uploaded copy, or typed numbers with the doctor
   const rxIssues = () => get().items.filter(it => fileMissing(it) || pdMissing(it) || proofMissing(it));
@@ -85,10 +96,10 @@
   // "Progressive · Premium" (the tier only for progressive; an older item without one is Standard)
   const useLine = it => lensName('uses', it.use) + (it.use === 'progressive' ? ` · ${lensName('tiers', it.tier || 'estandar')}` : '');
   // one line for a saved prescription: "OD −2.00 / OS −1.50 · PD 31/31" (or "PD missing")
-  const rxLine = (rx, use) => {
+  const rxLine = (rx, use, id) => {
     if (!rx || rx.path === 'none' || use === 'non-rx') return T('cart.rxNone');
     if (use === 'readers') return `+${rx.readers || ''}`;
-    if (rx.path === 'upload') { const p = pdText(rx.pd); return `${T('cart.rxUp')}${p ? ` · PD ${p}` : ''}`; }
+    if (rx.path === 'upload') { if (!rxHasFile(rx, id)) return T('cart.rxUpAgain'); const p = pdText(rx.pd); return `${T('cart.rxUp')}${p ? ` · PD ${p}` : ''}`; }
     const s = v => (!v || Number(v) === 0 ? '0.00' : (Number(v) > 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2));
     const pdt = pdText(rx.pd);
     const pd = pdt ? `PD ${pdt}` : T('cart.pdStore');
@@ -151,7 +162,7 @@
   const config = () => cfgP || (cfgP = fetchJson(API + '/config', { method: 'GET' }, 6000).catch(() => null));   // null = the Central did not answer
   // opts.ui = 'elements' → the Worker answers { clientSecret } for the on-site payment page (pago.html); without it, { url } (hosted Stripe Checkout)
   const pay = opts => {
-    if (!ship() || rxIssues().length) { const e = new Error('rx'); e.data = { error: 'rx_pendiente' }; return Promise.reject(e); }   // ZIP and (where asked) eye doctor are required before paying
+    if ((needsShip() && !ship()) || rxIssues().length) { const e = new Error('rx'); e.data = { error: 'rx_pendiente' }; return Promise.reject(e); }   // ZIP and (where asked) eye doctor are required before paying
     const items = get().items.map(it => ({ id: it.id, sku: it.sku, price: it.price, use: it.use, ...(it.use === 'progressive' ? { tier: it.tier || 'estandar' } : {}), material: it.material, coatings: it.coatings || [], rx: it.rx || { path: 'none' } }));
     const body = { items, lang: L(), ship: ship() };
     if (opts && opts.ui) body.ui = opts.ui;
@@ -160,5 +171,5 @@
   };
   const order = sid => fetchJson(API + '/pedido?s=' + encodeURIComponent(sid), { method: 'GET' }, 20000);
 
-  window.hoeCart = { get, add, remove, update, clear, count, total, price, wasOf, wasHtml, colorOf, title, lensName, rxLine, fill, useLine, ship, setShip, pdText, rxIssues, pdMissing, proofMissing, fileMissing, dropFiles, dropped: () => dropped, KEY, API, config, pay, order };
+  window.hoeCart = { get, add, remove, update, clear, count, total, price, wasOf, wasHtml, colorOf, title, lensName, rxLine, fill, useLine, ship, setShip, pdText, rxIssues, pdMissing, proofMissing, fileMissing, dropFiles, needsShip, needsRx, hasFile, dropped: () => dropped, KEY, API, config, pay, order };
 })();

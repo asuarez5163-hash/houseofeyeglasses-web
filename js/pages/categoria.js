@@ -2,6 +2,7 @@
 // Paints twelve frames of the category's chunk (js/catalog.js hoeCatalog.chunk → window.hoeFrameCard, js/main.js), keeps the
 // total count and the tab title in the visitor's language, links the filtered catalog, and draws the 404's round frame with
 // window.hoeFrameSVG. Without a manifest (catalog being updated) the grid says so, without errors.
+// 12/20: men/women/kids no longer have the twelve (#cp-grid): js/pages/catalogo.js paints every frame there; this keeps the count.
 (() => {
   const t = key => (window.hoeT ? window.hoeT(key) : key);
   const esc = s => (window.hoeEsc ? window.hoeEsc(s) : String(s));
@@ -28,15 +29,16 @@
   let list = null;                                               // the category's chunk, once
 
   const paint = () => {
-    if (!grid || !window.hoeFrameCard || !list) return;
-    if (!list.length) { grid.innerHTML = `<li class="look-empty">${esc(t('cat.updating'))}</li>`; if (count) count.textContent = ''; return; }
+    if (!list) return;
+    if (count) count.textContent = !list.length ? '' : list.length === 1 ? t('catpage.count1') : t('catpage.count').replace('{n}', list.length);
+    if (!grid || !window.hoeFrameCard) return;
+    if (!list.length) { grid.innerHTML = `<li class="look-empty">${esc(t('cat.updating'))}</li>`; return; }
     grid.innerHTML = list.slice(0, 12).map(f => window.hoeFrameCard(f)).join('');
-    if (count) count.textContent = list.length === 1 ? t('catpage.count1') : t('catpage.count').replace('{n}', list.length);
     // the cards are new nodes: hand them to the shared reveal-on-scroll (no-op when motion.js is not loaded)
     if (window.hoeMotion && typeof window.hoeMotion.reveal === 'function') window.hoeMotion.reveal(grid, { stagger: 60 });
   };
   const render = () => { paint(); document.title = t('catpage.meta.' + cat); };
   render();
-  if (grid && CAT && ['men', 'women', 'kids', 'sun'].includes(key)) CAT.chunk(key).then(l => { list = l; paint(); });
+  if ((grid || count) && CAT && ['men', 'women', 'kids', 'sun'].includes(key)) CAT.chunk(key).then(l => { list = l; paint(); });
   document.addEventListener('hoe:lang', render);
 })();

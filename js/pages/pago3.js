@@ -217,7 +217,7 @@
   window.hoePayContact = () => ({ sid, sent: sent ? JSON.parse(sent) : null });     // read-only, for the checkout test (tools)
   document.addEventListener('hoe:cart', paintSummary);
 
-  if (!C.get().items.length || !C.ship() || C.rxIssues().length) { location.replace('carrito.html'); return; }   // ZIP (and the eye doctor where the state asks) are set in the lens configurator / the cart
+  if (!C.get().items.length || (C.needsShip() && !C.ship()) || C.rxIssues().length) { location.replace('carrito.html'); return; }   // 12/20 (fix 5): the ZIP only with a prescription   // ZIP (and the eye doctor where the state asks) are set in the lens configurator / the cart
   paintSummary();
   start();
 })();

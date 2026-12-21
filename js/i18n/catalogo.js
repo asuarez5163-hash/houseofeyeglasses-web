@@ -16,7 +16,7 @@ Object.assign(window.HOE_I18N.en, {
   "catalogo.f.lensColor": "Lens", "catalogo.f.price": "Price", "catalogo.f.size": "Size", "catalogo.f.rim": "Rim", "catalogo.emptySun": "There are no ready-made sunglasses in the catalog right now. Any frame can become prescription sunglasses with a sun tint.", "catalogo.emptySunCta": "See how prescription sunglasses work",
   "catalogo.price.p1": "Under $100", "catalogo.price.p2": "$100 – $199", "catalogo.price.p3": "$200 – $299", "catalogo.price.p4": "$300 and up",
   "catalogo.sort": "Sort", "catalogo.sort.rel": "Relevance", "catalogo.sort.priceAsc": "Price, low to high", "catalogo.sort.priceDesc": "Price, high to low", "catalogo.sort.brand": "Brand A–Z",
-  "catalogo.more": "Show more", "catalogo.shown": "{a} of {n}",
+  "catalogo.more": "Show more", "catalogo.shown": "{a} of {n}", "catalogo.shownStyles": "{a} of {n} styles",
   "catalogo.empty": "No frames match these filters.", "catalogo.emptyCta": "Clear the filters",
   // C-cine: the 21:9 page head (kicker · headline · live figure) and the category row in the sticky bar
   "catalogo.kicker": "Collection", "catalogo.kicker.men": "Collection · Men", "catalogo.kicker.women": "Collection · Women",
@@ -41,7 +41,7 @@ Object.assign(window.HOE_I18N.es, {
   "catalogo.f.lensColor": "Lente", "catalogo.f.price": "Precio", "catalogo.f.size": "Medida", "catalogo.f.rim": "Aro", "catalogo.emptySun": "Ahora mismo no hay lentes de sol ya hechos en el catálogo. Cualquier armazón se puede convertir en lentes de sol con receta con el tinte solar.", "catalogo.emptySunCta": "Mira cómo funcionan los lentes de sol con receta",
   "catalogo.price.p1": "Menos de $100", "catalogo.price.p2": "$100 – $199", "catalogo.price.p3": "$200 – $299", "catalogo.price.p4": "$300 o más",
   "catalogo.sort": "Ordenar", "catalogo.sort.rel": "Relevancia", "catalogo.sort.priceAsc": "Precio, de menor a mayor", "catalogo.sort.priceDesc": "Precio, de mayor a menor", "catalogo.sort.brand": "Marca A–Z",
-  "catalogo.more": "Ver más", "catalogo.shown": "{a} de {n}",
+  "catalogo.more": "Ver más", "catalogo.shown": "{a} de {n}", "catalogo.shownStyles": "{a} de {n} modelos",
   "catalogo.empty": "Ningún armazón coincide con estos filtros.", "catalogo.emptyCta": "Limpiar los filtros",
   "catalogo.kicker": "Colección", "catalogo.kicker.men": "Colección · Hombre", "catalogo.kicker.women": "Colección · Mujer",
   "catalogo.kicker.kids": "Colección · Niños", "catalogo.kicker.sun": "Colección · Sol",

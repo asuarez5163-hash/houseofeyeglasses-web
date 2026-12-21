@@ -21,7 +21,7 @@ Object.assign(window.HOE_I18N.en, {
   "ayuda.cat.rx": "Prescriptions & PD",
   "ayuda.cat.lenses": "Lenses & coatings",
   "ayuda.cat.frames": "Frames & fit",
-  "ayuda.cat.orders": "Orders & your account",
+  "ayuda.cat.orders": "Orders",
   "ayuda.cat.ins": "Insurance & FSA/HSA",
 
   // Prescriptions & PD
@@ -101,7 +101,7 @@ Object.assign(window.HOE_I18N.es, {
   "ayuda.cat.rx": "Recetas y distancia pupilar",
   "ayuda.cat.lenses": "Lentes y tratamientos",
   "ayuda.cat.frames": "Armazones y medida",
-  "ayuda.cat.orders": "Pedidos y tu cuenta",
+  "ayuda.cat.orders": "Pedidos",
   "ayuda.cat.ins": "Seguros y FSA/HSA",
 
   "ayuda.q.rxRead": "¿Cómo leo mi receta de lentes?",

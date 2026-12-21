@@ -34,7 +34,7 @@
   function blocker() {
     const items = C.get().items, sh = C.ship();
     if (!items.length) return null;
-    if (!sh) return { text: T('cart.needZip'), href: editHref(items[0], 1) };
+    if (!sh && C.needsShip()) return { text: T('cart.needZip'), href: editHref(items.find(C.needsRx), 3) };   // 12/20: only with a prescription; the ZIP is in step 3
     const noFile = items.find(C.fileMissing);
     if (noFile) return { text: T('cart.needFile'), href: editHref(noFile, 3) };
     const noPd = items.find(C.pdMissing);
@@ -46,7 +46,7 @@
   function paintShip() {
     const sh = C.ship(), el = $('#cart-shipto'), msg = $('#cart-rx-msg'), first = C.get().items[0];
     el.hidden = !sh || !first;
-    if (sh && first) el.innerHTML = `${esc(fill(T('cart.shipTo'), { zip: sh.zip, state: stateName(sh.state) }))} · <a class="link-u" href="${esc(editHref(first, 1))}">${esc(T('cart.shipChange'))}</a>`;
+    if (sh && first) el.innerHTML = `${esc(fill(T('cart.shipTo'), { zip: sh.zip, state: stateName(sh.state) }))} · <a class="link-u" href="${esc(editHref(C.get().items.find(C.needsRx) || first, 3))}">${esc(T('cart.shipChange'))}</a>`;   // 12/20: the ZIP is in the prescription step
     const b = blocker();
     msg.hidden = !b;
     msg.innerHTML = b ? `${esc(b.text)} <a class="link-u" href="${esc(b.href)}">${esc(T('cart.fixIt'))}</a>` : '';
@@ -58,7 +58,7 @@
     const rx = it.rx || {};
     if (rx.path === 'none' || it.use === 'non-rx') return T('cart.rxNone');
     if (it.use === 'readers') return fill(T('cart.readers'), { p: rx.readers || '' });
-    if (rx.path === 'upload') { const p = C.pdText(rx.pd); return `${T('cart.rxUp')} (${(rx.file && rx.file.name) || '—'})${p ? ` · ${T('cart.pd')} ${p}` : ''}`; }
+    if (rx.path === 'upload') { if (!C.hasFile(it)) return T('cart.rxUpAgain'); const p = C.pdText(rx.pd); return `${T('cart.rxUp')} (${rx.file.name || '—'})${p ? ` · ${T('cart.pd')} ${p}` : ''}`; }   // 12/20: «uploaded» only with a file
     const pdt = C.pdText(rx.pd);
     const pd = pdt ? `${T('cart.pd')} ${pdt}` : T('cart.pdStore');
     const doc = rx.doc && rx.doc.name ? ` · ${fill(T('cart.docIs'), { name: rx.doc.name })}` : '';
