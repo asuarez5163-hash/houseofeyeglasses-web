@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.e83059aacb.css">
   <link rel="stylesheet" href="css/pages/receta.3143efcacc.css">
-  <link rel="stylesheet" href="css/pages/producto.9fa41e62c3.css">
+  <link rel="stylesheet" href="css/pages/producto.279d7e8bba.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -61,7 +61,6 @@
             <li><a href="catalogo.html?cat=women" data-i18n="nav.women">Shop Women</a></li>
             <li><a href="catalogo.html?cat=kids" data-i18n="nav.kids">Shop Kids</a></li>
             <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
-            <li><a href="contacts.html" data-i18n="nav.contacts">Contacts</a></li>
           </ul>
         </nav>
 
@@ -74,9 +73,6 @@
           <button class="icon-btn" type="button" data-open="search" aria-controls="search-panel" aria-expanded="false" data-i18n-aria="search" aria-label="Search">
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
           </button>
-          <a class="icon-btn" href="ayuda.html#orders" data-i18n-aria="account" aria-label="Account">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.5 25c.8-5.2 4.6-8.5 9.5-8.5s8.7 3.3 9.5 8.5"/></svg>
-          </a>
           <button class="icon-btn cart-btn" type="button" data-open="cart" aria-controls="cart" aria-expanded="false" data-i18n-aria="cart" aria-label="Cart">
             <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-1.4 16H6.4z"/><path d="M10 12V7.5a4 4 0 0 1 8 0V12"/></svg>
             <span class="cart-count" aria-hidden="true">0</span>
@@ -151,7 +147,7 @@
         </div>
 
         <p class="pdp-size" id="pdp-size"><span class="pdp-size-band">Medium</span><span aria-hidden="true">·</span><b class="pdp-size-mm">54 □ 15 145</b></p>
-        <p class="pdp-stock" id="pdp-stock" aria-live="polite">In stock · Ships in 1–2 business days</p>
+        <p class="pdp-stock" id="pdp-stock" aria-live="polite">In stock · The frame ships in 1–2 business days; with prescription lenses, 10–15</p>
 
         <button class="btn pdp-cta" type="button" id="pdp-cta" aria-controls="cfg" aria-expanded="false">
           <span data-i18n="prod.lenses">Select lenses</span>
@@ -176,24 +172,24 @@
           </div>
           <div class="cfg-head">
             <h2 id="cfg-title" class="cfg-title" data-i18n="cfg.title">Choose your lenses</h2>
-            <p class="cfg-lead" data-i18n="cfg.lead">Four short steps. A licensed optician checks everything before the lab starts.</p>
+            <p class="cfg-lead" data-i18n="cfg.lead">Three short steps. A licensed optician checks everything before the lab starts.</p>
           </div>
 
           <form id="cfg-form" novalidate onsubmit="return false">
-            <details class="cfg-step" id="cfg-s1" data-step="1">
+            <details class="cfg-step" id="cfg-s1" data-step="1" hidden>
               <summary><span class="cfg-n">1</span><span class="cfg-step-t" data-i18n="cfg.stepZip">ZIP code</span><span class="cfg-sum" id="cfg-sum1"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
               <div class="cfg-body" id="cfg-body1"></div>
             </details>
             <details class="cfg-step" id="cfg-s2" data-step="2">
-              <summary><span class="cfg-n">2</span><span class="cfg-step-t" data-i18n="cfg.step1">Use</span><span class="cfg-sum" id="cfg-sum2"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
+              <summary><span class="cfg-n">1</span><span class="cfg-step-t" data-i18n="cfg.step1">Use</span><span class="cfg-sum" id="cfg-sum2"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
               <div class="cfg-body" id="cfg-body2"></div>
             </details>
             <details class="cfg-step" id="cfg-s3" data-step="3">
-              <summary><span class="cfg-n">3</span><span class="cfg-step-t" data-i18n="cfg.step2">Prescription</span><span class="cfg-sum" id="cfg-sum3"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
+              <summary><span class="cfg-n">2</span><span class="cfg-step-t" data-i18n="cfg.step2">Prescription</span><span class="cfg-sum" id="cfg-sum3"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
               <div class="cfg-body" id="cfg-body3"></div>
             </details>
             <details class="cfg-step" id="cfg-s4" data-step="4">
-              <summary><span class="cfg-n">4</span><span class="cfg-step-t" data-i18n="cfg.step3">Lenses</span><span class="cfg-sum" id="cfg-sum4"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
+              <summary><span class="cfg-n">3</span><span class="cfg-step-t" data-i18n="cfg.step3">Lenses</span><span class="cfg-sum" id="cfg-sum4"></span><span class="cfg-edit" data-i18n="cfg.edit">Edit</span></summary>
               <div class="cfg-body" id="cfg-body4">
                 <div class="cfg-body-in cfg-body-in--lenses">
                   <div class="cfg-opts" id="cfg-opts4"></div>
@@ -301,21 +297,21 @@
         <ul class="look-grid" id="pdp-more-grid" data-reveal="stagger" style="--rv-step:60ms"><li class="fcard" data-id="HOE-M-2380">
       <a href="nike-nike-7258-n-900-hoe-m-2380.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Nike 7258 N · Clear" data-ph="2" data-bg="assets/frames/nike-nike-7258-n-clear-hoe-m-2380.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Nike 7258 N</span><span class="fcard-price">$79</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Nike 7258 N</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$79</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-2380" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-M-2331" style="--c:#2b4a7a"></li></ul>
       </a>
     </li>
           <li class="fcard" data-id="HOE-M-1608">
       <a href="carrera-carrera-8893-008a00-hoe-m-1608.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 8893 · Black" data-ph="2" data-bg="assets/frames/carrera-carrera-8893-black-hoe-m-1608.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 8893</span><span class="fcard-price">$73</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Carrera 8893</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$73</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1608" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-M-906" style="--c:#1b1917"></li><li data-sku="HOE-M-1643" style="--c:#1b1917"></li><li data-sku="HOE-M-1622" style="--c:#5c5e63"></li></ul>
       </a>
     </li>
           <li class="fcard" data-id="HOE-M-1594">
       <a href="under-armour-ua-5015-g-0s0500-hoe-m-1594.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Under Armour UA 5015/G · Grey Brown" data-ph="2" data-bg="assets/frames/under-armour-ua-5015-g-grey-brown-hoe-m-1594.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Under Armour UA 5015/G</span><span class="fcard-price">$78</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Under Armour UA 5015/G</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$78</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1594" class="is-on" style="--c:#8a8a8a"></li><li data-sku="HOE-M-735" style="--c:#1b1917"></li><li data-sku="HOE-M-3077" style="--c:#2b4a7a"></li></ul>
       </a>
     </li></ul>
@@ -362,7 +358,7 @@
             <li><a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a></li>
             <li><a href="legal.html#shipping" data-i18n="foot.ship">Shipping</a></li>
             <li><a href="legal.html#returns" data-i18n="foot.returns">Returns</a></li>
-            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Track your order</a></li>
+            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Where is my order?</a></li>
             <li><a href="ayuda.html#contacto" data-i18n="drawer.contact">Contact</a></li>
             <li><a href="about.html" data-i18n="foot.about">About us</a></li>
           </ul>
@@ -477,8 +473,8 @@
   </aside>
 
 
-  <script src="js/i18n.d4e8a1d0ca.js"></script>
-  <script src="js/i18n/producto.00752846e6.js"></script>
+  <script src="js/i18n.7ff8997dc9.js"></script>
+  <script src="js/i18n/producto.5b87787dc9.js"></script>
   <script src="js/i18n/pd-ficha.2967759470.js"></script>
   <script src="js/i18n/cadena.c8fcd065b9.js"></script>
   <script src="js/i18n/lectura.8f47fbe7e5.js"></script>
@@ -488,11 +484,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/motion.6840366b9e.js"></script>
-  <script src="js/main.126465ff4f.js"></script>
+  <script src="js/main.1cee6dc74c.js"></script>
   <script src="js/data/lenses.a0591bfe91.js"></script>
-  <script src="js/cart.57f96ccd4f.js"></script>
+  <script src="js/cart.dd14919f61.js"></script>
   <script src="js/data/rx-states.75da3d2f41.js"></script>
-  <script src="js/pages/producto.20c4ca9663.js"></script>
+  <script src="js/pages/producto.d085c290b5.js"></script>
   <script src="js/pages/producto-opiniones.a1d6573e76.js"></script>
 </body>
 </html>

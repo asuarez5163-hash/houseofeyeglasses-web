@@ -31,6 +31,10 @@
   <link rel="stylesheet" href="css/pages/categoria.d7f39f3d23.css">
   <link rel="stylesheet" href="css/pages/ayuda.01d179f3dd.css">
   <link rel="stylesheet" href="css/pages/tipo.bb77d69ae6.css">
+  <link rel="stylesheet" href="css/pages/catalogo.8e49315ca5.css">
+  <link rel="stylesheet" href="css/pages/catalogo2.93297f26e6.css">
+  <link rel="stylesheet" href="css/pages/catpage1220.97e6085f1d.css">
+  <link rel="stylesheet" href="css/pages/kw1220.4305758954.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -64,7 +68,6 @@
             <li><a href="catalogo.es.html?cat=women" data-i18n="nav.women">Mujer</a></li>
             <li><a href="catalogo.es.html?cat=kids" data-i18n="nav.kids">Niños</a></li>
             <li><a href="sunglasses.es.html" data-i18n="nav.sun">Lentes de sol</a></li>
-            <li><a href="contacts.es.html" data-i18n="nav.contacts">Lentes de contacto</a></li>
           </ul>
         </nav>
 
@@ -77,9 +80,6 @@
           <button class="icon-btn" type="button" data-open="search" aria-controls="search-panel" aria-expanded="false" data-i18n-aria="search" aria-label="Buscar">
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
           </button>
-          <a class="icon-btn" href="ayuda.es.html#orders" data-i18n-aria="account" aria-label="Mi cuenta">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.5 25c.8-5.2 4.6-8.5 9.5-8.5s8.7 3.3 9.5 8.5"/></svg>
-          </a>
           <button class="icon-btn cart-btn" type="button" data-open="cart" aria-controls="cart" aria-expanded="false" data-i18n-aria="cart" aria-label="Carrito">
             <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-1.4 16H6.4z"/><path d="M10 12V7.5a4 4 0 0 1 8 0V12"/></svg>
             <span class="cart-count" aria-hidden="true">0</span>
@@ -122,103 +122,319 @@
       </div>
     </section>
 
-    <!-- twelve frames of the category, on paper tiles; the count is the whole category -->
-    <section class="sec cp-frames" aria-labelledby="cp-frames-title">
-      <div class="sec-head" data-reveal-self>
-        <div class="page-head">
+    <!-- 12/20 (Armando, fix 1): EVERY frame of the category right under the photo, the filters beside them (desktop: a column that
+         starts open; phone: the Filters sheet) and the most popular first. js/pages/catalogo.js runs here on a fixed category
+         (data-fixed); the Central writes the first 36 into the HTML (ssr:cards) and the whole count (ssr:count). -->
+    <section class="sec sec--bleed cp-frames cp-shop catp" data-fixed="kids" aria-labelledby="cp-frames-title">
+      <div class="wrap">
+        <div class="page-head" data-reveal-self>
           <p class="kicker"><span data-i18n="catpage.samples">Armazones</span><span class="cp-count" id="cp-count">67 armazones</span></p>
           <h2 id="cp-frames-title" data-i18n="catpage.samplesTitle">En existencia, listos para tus lentes.</h2>
           <p class="lead" data-i18n="catpage.samplesLead">Armazones reales fotografiados tal cual, con su marca, código de color y medidas. Elige uno y tus lentes se hacen con tu receta.</p>
         </div>
-        <a class="link-arrow" href="catalogo.es.html?cat=kids"><span data-i18n="catpage.filter">Filtrar por marca, forma, color y talla</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
-      <ul class="look-grid cp-grid" id="cp-grid" data-reveal="stagger" style="--rv-step:60ms"><li class="fcard" data-id="HOE-K-52">
-      <a href="carrera-carrera-2026t-0ham00-hoe-k-52.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2026T · Champán" data-ph="2" data-bg="assets/frames/carrera-carrera-2026t-champagne-hoe-k-52.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 2026T</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-52" class="is-on" style="--c:#d8c9a8"></li></ul>
+      <div class="catp-bar" id="cat-bar">
+        <div class="wrap catp-bar__in">
+          <button class="catp-filters-btn" type="button" id="cat-filters-btn" aria-controls="cat-panel" aria-expanded="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+            <span data-i18n="catalogo.filters">Filtros</span><span class="catp-filters-n" id="cat-filters-n" hidden></span>
+          </button>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Ordenar</span>
+            <select id="cat-sort" data-i18n-aria="catalogo.sort" aria-label="Ordenar">
+              <option value="rel" data-i18n="catalogo.sort.pop">Más populares</option>
+              <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Precio, de menor a mayor</option>
+              <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Precio, de mayor a menor</option>
+              <option value="brand" data-i18n="catalogo.sort.brand">Marca A–Z</option>
+            </select>
+          </label>
+          <ul class="catp-chips" id="cat-chips" data-i18n-aria="catalogo.active" aria-label="Filtros activos" hidden></ul>
+        </div>
+      </div>
+      <div class="wrap catp-body" id="cat-body">
+        <aside class="catp-panel" id="cat-panel" data-i18n-aria="catalogo.filters" aria-label="Filtros">
+          <div class="catp-panel-head">
+            <span data-i18n="catalogo.filters">Filtros</span>
+            <button type="button" class="text-btn" id="cat-clear" data-i18n="catalogo.clear">Limpiar</button>
+            <button type="button" class="icon-btn catp-panel-close" id="cat-panel-close" data-i18n-aria="catalogo.filtersClose" aria-label="Cerrar filtros">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+            </button>
+          </div>
+          <form id="cat-form" novalidate onsubmit="return false"></form>
+          <div class="catp-panel-foot">
+            <button type="button" class="btn" id="cat-apply"><span id="cat-apply-txt"></span></button>
+          </div>
+        </aside>
+        <div class="catp-scrim" id="cat-scrim" hidden></div>
+        <div class="catp-results">
+          <ul class="catp-grid" id="cat-grid" data-reveal="stagger" style="--rv-step:40ms"><li class="fcard" data-id="HOE-K-51">
+      <a href="carrera-carrera-2045t-08lz00-hoe-k-51.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2045T · Negro/Naranja" data-ph="3" data-bg="assets/frames/carrera-carrera-2045t-black-orange-hoe-k-51.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Carrera 2045T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$66</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-51" class="is-on" style="--c:#1b1917"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-30">
-      <a href="carrera-carrera-2043t-0o6300-hoe-k-30.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2043T · Habana rojo" data-ph="2" data-bg="assets/frames/carrera-carrera-2043t-havana-red-hoe-k-30.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 2043T</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-30" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-23" style="--c:#8a8a8a"></li></ul>
+    <li class="fcard" data-id="HOE-K-67">
+      <a href="harley-davidson-hd0135t-090-hoe-k-67.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Harley Davidson HD0135T · Azul habana" data-ph="2" data-bg="assets/frames/harley-davidson-hd0135t-blue-havana-hoe-k-67.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Harley Davidson HD0135T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$65</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-67" class="is-on" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-28">
+      <a href="kate-spade-abbeville-008600-hoe-k-28.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade ABBEVILLE · Habana" data-ph="2" data-bg="assets/frames/kate-spade-abbeville-havana-hoe-k-28.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade ABBEVILLE</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-28" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-29" style="--c:#1b1917"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-21">
+      <a href="kate-spade-jemma-05mu00-hoe-k-21.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade JEMMA · Habana multicolor" data-ph="2" data-bg="assets/frames/kate-spade-jemma-havana-multicolor-hoe-k-21.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade JEMMA</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-21" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-39" style="--c:#1b1917"></li><li data-sku="HOE-K-40" style="--c:#2b4a7a"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-K-23">
       <a href="carrera-carrera-2043t-0r6s00-hoe-k-23.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2043T · Gris negro" data-ph="2" data-bg="assets/frames/carrera-carrera-2043t-grey-black-hoe-k-23.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 2043T</span><span class="fcard-price">$67</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Carrera 2043T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-23" class="is-on" style="--c:#8a8a8a"></li><li data-sku="HOE-K-30" style="--c:#7a4a1e"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-62">
+      <a href="harley-davidson-hd0137t-092-hoe-k-62.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Harley Davidson HD0137T · Azul brillante" data-ph="2" data-bg="assets/frames/harley-davidson-hd0137t-shiny-blue-hoe-k-62.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Harley Davidson HD0137T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$65</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-62" class="is-on" style="--c:#2b4a7a"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-K-22">
       <a href="carrera-carrera-2044t-0o6300-hoe-k-22.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2044T · Habana rojo" data-ph="2" data-bg="assets/frames/carrera-carrera-2044t-havana-red-hoe-k-22.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 2044T</span><span class="fcard-price">$67</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Carrera 2044T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-22" class="is-on" style="--c:#7a4a1e"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-51">
-      <a href="carrera-carrera-2045t-08lz00-hoe-k-51.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2045T · Negro/Naranja" data-ph="3" data-bg="assets/frames/carrera-carrera-2045t-black-orange-hoe-k-51.webp" style="--ph:3"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera 2045T</span><span class="fcard-price">$66</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-51" class="is-on" style="--c:#1b1917"></li></ul>
+    <li class="fcard" data-id="HOE-K-41">
+      <a href="lacoste-l3655-300-hoe-k-41.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3655 · Verde" data-ph="2" data-bg="assets/frames/lacoste-l3655-green-hoe-k-41.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3655</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-41" class="is-on" style="--c:#3f6b45"></li><li data-sku="HOE-K-37" style="--c:#8a8a8a"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-61">
-      <a href="carrera-carrerino-67-058100-hoe-k-61.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera CARRERINO 67 · Habana" data-ph="2" data-bg="assets/frames/carrera-carrerino-67-havana-hoe-k-61.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera CARRERINO 67</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-61" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-45" style="--c:#6b4a9a"></li></ul>
+    <li class="fcard" data-id="HOE-K-65">
+      <a href="harley-davidson-hd0151t-091-hoe-k-65.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Harley Davidson HD0151T · Azul mate" data-ph="2" data-bg="assets/frames/harley-davidson-hd0151t-matte-blue-hoe-k-65.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Harley Davidson HD0151T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$65</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-65" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-M-582" style="--c:#8a8a8a"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-45">
-      <a href="carrera-carrerino-67-0hkz00-hoe-k-45.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera CARRERINO 67 · Violeta habana" data-ph="2" data-bg="assets/frames/carrera-carrerino-67-violet-havana-hoe-k-45.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera CARRERINO 67</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-45" class="is-on" style="--c:#6b4a9a"></li><li data-sku="HOE-K-61" style="--c:#7a4a1e"></li></ul>
+    <li class="fcard" data-id="HOE-K-44">
+      <a href="lacoste-l3804b-mi-444-hoe-k-44.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3804B MI · Aguamarina mate" data-ph="2" data-bg="assets/frames/lacoste-l3804b-mi-aqua-matte-hoe-k-44.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3804B MI</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-44" class="is-on" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-31">
+      <a href="kate-spade-tamalyn-008600-hoe-k-31.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade TAMALYN · Habana" data-ph="2" data-bg="assets/frames/kate-spade-tamalyn-havana-hoe-k-31.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade TAMALYN</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-31" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-35" style="--c:#7a4a1e"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-60">
+      <a href="skechers-se1640-1-090-hoe-k-60.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Skechers SE1640-1 · Azul brillante" data-ph="2" data-bg="assets/frames/skechers-se1640-1-shiny-blue-hoe-k-60.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Skechers SE1640-1</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$57</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-60" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-K-59" style="--c:#6b4a9a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-17">
+      <a href="lacoste-l3111-315-hoe-k-17.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3111 · Verde" data-ph="2" data-bg="assets/frames/lacoste-l3111-green-hoe-k-17.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3111</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-17" class="is-on" style="--c:#3f6b45"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-K-43">
       <a href="carrera-carrerino-68-0pjp00-hoe-k-43.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera CARRERINO 68 · Azul" data-ph="2" data-bg="assets/frames/carrera-carrerino-68-blue-hoe-k-43.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carrera CARRERINO 68</span><span class="fcard-price">$67</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Carrera CARRERINO 68</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-43" class="is-on" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-32">
+      <a href="kate-spade-emmi-080700-hoe-k-32.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade EMMI · Negro" data-ph="2" data-bg="assets/frames/kate-spade-emmi-black-hoe-k-32.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade EMMI</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-32" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-27" style="--c:#d58aa0"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-K-50">
       <a href="dolce-gabbana-dx5095-501-hoe-k-50.html" data-press>
         <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Dolce &amp; Gabbana DX5095 · Negro" data-ph="3" data-bg="assets/frames/dolce-gabbana-dx5095-black-hoe-k-50.webp" style="--ph:3"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Dolce &amp; Gabbana DX5095</span><span class="fcard-price">$66</span></div>
+        <div class="fcard-meta"><span class="fcard-name">Dolce &amp; Gabbana DX5095</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$66</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-50" class="is-on" style="--c:#1b1917"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-68">
-      <a href="guess-gu9192-005-hoe-k-68.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU9192 · Negro/Blanco" data-ph="2" data-bg="assets/frames/guess-gu9192-black-white-hoe-k-68.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Guess GU9192</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-68" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-9" style="--c:#7a4a1e"></li><li data-sku="HOE-K-10" style="--c:#d58aa0"></li><li data-sku="HOE-K-11" style="--c:#d58aa0"></li></ul>
+    <li class="fcard" data-id="HOE-K-11">
+      <a href="guess-gu9192-089-hoe-k-11.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU9192 · Rosa/Azul" data-ph="2" data-bg="assets/frames/guess-gu9192-pink-blue-hoe-k-11.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Guess GU9192</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-11" class="is-on" style="--c:#d58aa0"></li><li data-sku="HOE-K-68" style="--c:#1b1917"></li><li data-sku="HOE-K-9" style="--c:#7a4a1e"></li><li data-sku="HOE-K-10" style="--c:#d58aa0"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-9">
-      <a href="guess-gu9192-056-hoe-k-9.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU9192 · Habana" data-ph="2" data-bg="assets/frames/guess-gu9192-havana-hoe-k-9.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Guess GU9192</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-9" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-68" style="--c:#1b1917"></li><li data-sku="HOE-K-10" style="--c:#d58aa0"></li><li data-sku="HOE-K-11" style="--c:#d58aa0"></li></ul>
+    <li class="fcard" data-id="HOE-K-42">
+      <a href="lacoste-l3803b-mi-662-hoe-k-42.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3803B MI · Rosa" data-ph="2" data-bg="assets/frames/lacoste-l3803b-mi-rose-hoe-k-42.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3803B MI</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-42" class="is-on" style="--c:#d58aa0"></li><li data-sku="HOE-K-79" style="--c:#8a8a8a"></li><li data-sku="HOE-K-70" style="--c:#5e3a7a"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-K-10">
-      <a href="guess-gu9192-074-hoe-k-10.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU9192 · Rosa/Verde" data-ph="2" data-bg="assets/frames/guess-gu9192-pink-green-hoe-k-10.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Guess GU9192</span><span class="fcard-price">$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-10" class="is-on" style="--c:#d58aa0"></li><li data-sku="HOE-K-68" style="--c:#1b1917"></li><li data-sku="HOE-K-9" style="--c:#7a4a1e"></li><li data-sku="HOE-K-11" style="--c:#d58aa0"></li></ul>
+    <li class="fcard" data-id="HOE-K-2">
+      <a href="m-missoni-mmi-0110-tn-0j5g00-hoe-k-2.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="M Missoni MMI 0110/TN · Dorado" data-ph="2" data-bg="assets/frames/m-missoni-mmi-0110-tn-gold-hoe-k-2.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">M Missoni MMI 0110/TN</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-2" class="is-on" style="--c:#b8903f"></li><li data-sku="HOE-K-1" style="--c:#b9b9b9"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-78">
+      <a href="lacoste-l3804b-210-hoe-k-78.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3804B · Marrón mate" data-ph="2" data-bg="assets/frames/lacoste-l3804b-brown-matte-hoe-k-78.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3804B</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-78" class="is-on" style="--c:#5a3a22"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-4">
+      <a href="m-missoni-mmi-0111-tn-0ddb00-hoe-k-4.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="M Missoni MMI 0111/TN · Rosa dorado" data-ph="2" data-bg="assets/frames/m-missoni-mmi-0111-tn-rose-gold-hoe-k-4.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">M Missoni MMI 0111/TN</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-4" class="is-on" style="--c:#d58aa0"></li><li data-sku="HOE-K-3" style="--c:#b9b9b9"></li><li data-sku="HOE-K-5" style="--c:#b8903f"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-63">
+      <a href="harley-davidson-hd0146t-002-hoe-k-63.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Harley Davidson HD0146T · Negro mate" data-ph="2" data-bg="assets/frames/harley-davidson-hd0146t-matte-black-hoe-k-63.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Harley Davidson HD0146T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$65</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-63" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-64" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-58">
+      <a href="skechers-se1164-1-020-hoe-k-58.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Skechers SE1164-1 · Marrón" data-ph="2" data-bg="assets/frames/skechers-se1164-1-brown-hoe-k-58.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Skechers SE1164-1</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$57</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-58" class="is-on" style="--c:#5a3a22"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-80">
+      <a href="lacoste-l3650-214-hoe-k-80.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3650 · Habana" data-ph="2" data-bg="assets/frames/lacoste-l3650-havana-hoe-k-80.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3650</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-80" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-15" style="--c:#1b1917"></li><li data-sku="HOE-K-26" style="--c:#5a3a22"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-61">
+      <a href="carrera-carrerino-67-058100-hoe-k-61.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera CARRERINO 67 · Habana" data-ph="2" data-bg="assets/frames/carrera-carrerino-67-havana-hoe-k-61.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Carrera CARRERINO 67</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-61" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-K-45" style="--c:#6b4a9a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-20">
+      <a href="hugo-boss-boss1547-0b5900-hoe-k-20.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Hugo Boss BOSS1547 · Oliva transparente verde" data-ph="2" data-bg="assets/frames/hugo-boss-boss1547-transparent-olive-green-hoe-k-20.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Hugo Boss BOSS1547</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$75</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-20" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-K-13" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-36">
+      <a href="kate-spade-talynn-008600-hoe-k-36.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade TALYNN · Habana" data-ph="2" data-bg="assets/frames/kate-spade-talynn-havana-hoe-k-36.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade TALYNN</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-36" class="is-on" style="--c:#7a4a1e"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-52">
+      <a href="carrera-carrera-2026t-0ham00-hoe-k-52.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carrera 2026T · Champán" data-ph="2" data-bg="assets/frames/carrera-carrera-2026t-champagne-hoe-k-52.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Carrera 2026T</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-52" class="is-on" style="--c:#d8c9a8"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-12">
+      <a href="hugo-boss-boss-1546-08yw00-hoe-k-12.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Hugo Boss BOSS 1546 · Verde/Gris" data-ph="2" data-bg="assets/frames/hugo-boss-boss-1546-green-grey-hoe-k-12.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Hugo Boss BOSS 1546</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$85</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-12" class="is-on" style="--c:#3f6b45"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-77">
+      <a href="kate-spade-aubrie-010a00-hoe-k-77.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade AUBRIE · Rosa" data-ph="2" data-bg="assets/frames/kate-spade-aubrie-pink-hoe-k-77.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade AUBRIE</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-77" class="is-on" style="--c:#d58aa0"></li><li data-sku="HOE-K-33" style="--c:#3f6b45"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-18">
+      <a href="kate-spade-massy-080700-hoe-k-18.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade MASSY · Negro" data-ph="2" data-bg="assets/frames/kate-spade-massy-black-hoe-k-18.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade MASSY</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-18" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-19" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-38">
+      <a href="kate-spade-paris-0zi900-hoe-k-38.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade PARIS · Azul" data-ph="2" data-bg="assets/frames/kate-spade-paris-blue-hoe-k-38.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade PARIS</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-38" class="is-on" style="--c:#2b4a7a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-16">
+      <a href="lacoste-l3646-001-hoe-k-16.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3646 · Negro" data-ph="2" data-bg="assets/frames/lacoste-l3646-black-hoe-k-16.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3646</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-16" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-25" style="--c:#8a8a8a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-74">
+      <a href="lacoste-l3648-214-hoe-k-74.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3648 · Marrón habana" data-ph="2" data-bg="assets/frames/lacoste-l3648-brown-havana-hoe-k-74.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3648</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-74" class="is-on" style="--c:#5a3a22"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-69">
+      <a href="lacoste-l3803b-525-hoe-k-69.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L3803B · Fucsia brillo" data-ph="2" data-bg="assets/frames/lacoste-l3803b-fuchsia-glitter-hoe-k-69.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Lacoste L3803B</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-69" class="is-on" style="--c:#d58aa0"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-K-6">
+      <a href="m-missoni-mmi-0109-tn-000300-hoe-k-6.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="M Missoni MMI 0109/TN · Negro mate" data-ph="2" data-bg="assets/frames/m-missoni-mmi-0109-tn-matte-black-hoe-k-6.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">M Missoni MMI 0109/TN</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-6" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-K-7" style="--c:#8a2a2a"></li><li data-sku="HOE-K-8" style="--c:#2b4a7a"></li></ul>
       </a>
     </li></ul>
+          <script>document.getElementById('cat-grid').textContent = '';</script><!-- js/pages/catalogo.js paints them (and the filters of the URL) -->
+          <div class="catp-more" id="cat-more" hidden>
+            <p class="catp-shown" id="cat-shown"></p>
+            <button type="button" class="btn btn--ghost" id="cat-more-btn"><span data-i18n="catalogo.more">Ver más</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+          </div>
+          <div class="catp-empty" id="cat-empty" hidden>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
+            <p id="cat-empty-p" data-i18n="catalogo.empty">Ningún armazón coincide con estos filtros.</p>
+            <button type="button" class="link-u" id="cat-empty-cta" data-act="clear" data-i18n="catalogo.emptyCta">Limpiar los filtros</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- what this category has, in numbers (the Central writes it from the inventory: lib/optica/categorias.py) -->
+    <details class="kw-more cp-more">
+      <summary class="kw-more__sum"><span class="wrap"><span class="kw-more__row"><span data-i18n="kw.about">Más sobre estos armazones</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></span></summary>
     <section class="sec cp-about" aria-labelledby="cp-about-h">
       <div class="wrap">
         <div class="tp-rows offset-1" id="cp-about" data-lang="es">
@@ -234,6 +450,7 @@
       </div>
       <script type="application/json" id="cp-about-data">{"en":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">About our kids’ frames<\/h2>\n          <div class=\"tp-txt\"><p>We carry 67 kids’ eyeglass frames from 11 designer brands, every one new and in stock, from $57 to $85. Brands with the most frames: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (15), <a href=\"lacoste-eyeglasses.html\">Lacoste<\/a> (15), <a href=\"m-missoni-eyeglasses.html\">M Missoni<\/a> (9), <a href=\"carrera-eyeglasses.html\">Carrera<\/a> (8), <a href=\"harley-davidson-eyeglasses.html\">Harley Davidson<\/a> (5), <a href=\"skechers-eyeglasses.html\">Skechers<\/a> (5), <a href=\"guess-eyeglasses.html\">Guess<\/a> (4), <a href=\"hugo-boss-eyeglasses.html\">Hugo Boss<\/a> (3), <a href=\"dolce-gabbana-eyeglasses.html\">Dolce &amp; Gabbana<\/a> (1) and <a href=\"moschino-love-eyeglasses.html\">Moschino Love<\/a> (1). See <a href=\"brands.html\">all designer brands<\/a>.<\/p><p>Shapes: <a href=\"rectangle-glasses.html\">rectangle<\/a> (31), <a href=\"square-glasses.html\">square<\/a> (14), <a href=\"cat-eye-glasses.html\">cat-eye<\/a> (10), <a href=\"round-glasses.html\">round<\/a> (6), <a href=\"oval-glasses.html\">oval<\/a> (5) and <a href=\"geometric-glasses.html\">geometric<\/a> (1). Materials: <a href=\"acetate-glasses.html\">acetate<\/a> (32), <a href=\"tr90-glasses.html\">TR-90<\/a> (23), <a href=\"metal-glasses.html\">metal<\/a> (11) and mixed materials (1). Lens widths run from 45 to 52 mm: <a href=\"talla.html\">find your size<\/a> from the glasses you already own.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Kids’ prescription glasses<\/h2>\n          <div class=\"tp-txt\"><p>Kids’ lenses are made in <a href=\"polycarbonate-lenses.html\">impact-resistant polycarbonate<\/a>. Every frame on this page can be made with your child’s prescription, clear or as <a href=\"sunglasses.html\">prescription sunglasses<\/a>, with <a href=\"anti-glare-glasses.html\">anti-glare<\/a> or <a href=\"photochromic-glasses.html\">light-responsive<\/a> options. You add the prescription in four short steps, and an optician checks every prescription.<\/p><p>Looking for sunglasses? See our <a href=\"kids-sunglasses.html\">kids’ sunglasses<\/a>.<\/p><p>Standard U.S. shipping is free. Frames ordered without prescription lenses can be returned within 30 days.<\/p><\/div>\n        <\/div>","es":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">Nuestros armazones para niños<\/h2>\n          <div class=\"tp-txt\"><p>Tenemos 67 armazones de espejuelos para niños de 11 marcas de diseñador, todos nuevos y en existencia, de $57 a $85. Las marcas con más armazones: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (15), <a href=\"lacoste-eyeglasses.html\">Lacoste<\/a> (15), <a href=\"m-missoni-eyeglasses.html\">M Missoni<\/a> (9), <a href=\"carrera-eyeglasses.html\">Carrera<\/a> (8), <a href=\"harley-davidson-eyeglasses.html\">Harley Davidson<\/a> (5), <a href=\"skechers-eyeglasses.html\">Skechers<\/a> (5), <a href=\"guess-eyeglasses.html\">Guess<\/a> (4), <a href=\"hugo-boss-eyeglasses.html\">Hugo Boss<\/a> (3), <a href=\"dolce-gabbana-eyeglasses.html\">Dolce &amp; Gabbana<\/a> (1) y <a href=\"moschino-love-eyeglasses.html\">Moschino Love<\/a> (1). Mira <a href=\"brands.html\">todas las marcas<\/a>.<\/p><p>Formas: <a href=\"rectangle-glasses.html\">rectangulares<\/a> (31), <a href=\"square-glasses.html\">cuadrados<\/a> (14), <a href=\"cat-eye-glasses.html\">ojo de gato<\/a> (10), <a href=\"round-glasses.html\">redondos<\/a> (6), <a href=\"oval-glasses.html\">ovalados<\/a> (5) y <a href=\"geometric-glasses.html\">geométricos<\/a> (1). Materiales: <a href=\"acetate-glasses.html\">acetato<\/a> (32), <a href=\"tr90-glasses.html\">TR-90<\/a> (23), <a href=\"metal-glasses.html\">metal<\/a> (11) y materiales mixtos (1). El ancho de lente va de 45 a 52 mm: <a href=\"talla.html\">encuentra tu talla<\/a> con los espejuelos que ya tienes.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Espejuelos graduados para niños<\/h2>\n          <div class=\"tp-txt\"><p>Los lentes para niños se hacen en <a href=\"polycarbonate-lenses.html\">policarbonato resistente a impactos<\/a>. Cualquier armazón de esta página se puede hacer con la receta de tu hijo, transparente o como <a href=\"sunglasses.html\">lentes de sol con receta<\/a>, con <a href=\"anti-glare-glasses.html\">antirreflejo<\/a> o <a href=\"photochromic-glasses.html\">fotocromáticos<\/a>. Agregas la receta en cuatro pasos cortos y un óptico revisa cada receta.<\/p><p>¿Buscas lentes de sol? Mira nuestros <a href=\"kids-sunglasses.html\">lentes de sol para niños<\/a>.<\/p><p>El envío estándar en EE. UU. es gratis. Los armazones pedidos sin lentes graduados se pueden devolver en 30 días.<\/p><\/div>\n        <\/div>"}</script>
     </section>
+    </details>
 
     <!-- the three guides, before choosing (global .tool-list rows) -->
     <section class="sec sec--alt cp-guides" aria-labelledby="cp-guides-title">
@@ -345,7 +562,7 @@
             <li><a href="ayuda.es.html" data-i18n="nav.help">Ayuda y preguntas</a></li>
             <li><a href="legal.html#shipping" data-i18n="foot.ship">Envíos</a></li>
             <li><a href="legal.html#returns" data-i18n="foot.returns">Devoluciones</a></li>
-            <li><a href="ayuda.es.html#track-order" data-i18n="foot.track">Rastrea tu pedido</a></li>
+            <li><a href="ayuda.es.html#track-order" data-i18n="foot.track">¿Dónde está mi pedido?</a></li>
             <li><a href="ayuda.es.html#contacto" data-i18n="drawer.contact">Contacto</a></li>
             <li><a href="about.es.html" data-i18n="foot.about">Quiénes somos</a></li>
           </ul>
@@ -460,22 +677,26 @@
   </aside>
 
 
-  <script src="js/i18n.d4e8a1d0ca.js"></script>
+  <script src="js/i18n.7ff8997dc9.js"></script>
   <script src="js/i18n/categoria.3825202d82.js"></script>
   <script src="js/i18n/categoria2.d3f5176910.js"></script>
   <script src="js/i18n/tipo.c0cf183d9d.js"></script>
   <script src="js/i18n/categoria3.871c8deb5d.js"></script>
   <script src="js/i18n/titulos1207.1345f98dc9.js"></script>
   <script src="js/i18n/seo1211.4ae2a4ed78.js"></script>
+  <script src="js/i18n/catalogo.095f041fb1.js"></script>
+  <script src="js/i18n/catpage1220.ce40fe4f91.js"></script>
+  <script src="js/i18n/kw1220.e8a627d873.js"></script>
   <script src="js/catalog.e23b4a194b.js"></script>
   <script src="js/data/search.760ecc0c82.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/motion.6840366b9e.js"></script>
-  <script src="js/main.126465ff4f.js"></script>
+  <script src="js/main.1cee6dc74c.js"></script>
   <script src="js/data/lenses.a0591bfe91.js"></script>
-  <script src="js/cart.57f96ccd4f.js"></script>
-  <script src="js/pages/categoria.259120b0b5.js"></script>
+  <script src="js/cart.dd14919f61.js"></script>
+  <script src="js/pages/categoria.7dba2d8730.js"></script>
   <script src="js/pages/categoria2.a0037542ba.js"></script>
+  <script src="js/pages/catalogo.2b4b720209.js"></script>
 </body>
 </html>

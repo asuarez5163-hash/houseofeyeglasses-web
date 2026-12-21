@@ -31,6 +31,10 @@
   <link rel="stylesheet" href="css/pages/categoria.d7f39f3d23.css">
   <link rel="stylesheet" href="css/pages/ayuda.01d179f3dd.css">
   <link rel="stylesheet" href="css/pages/tipo.bb77d69ae6.css">
+  <link rel="stylesheet" href="css/pages/catalogo.8e49315ca5.css">
+  <link rel="stylesheet" href="css/pages/catalogo2.93297f26e6.css">
+  <link rel="stylesheet" href="css/pages/catpage1220.97e6085f1d.css">
+  <link rel="stylesheet" href="css/pages/kw1220.4305758954.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -64,7 +68,6 @@
             <li><a href="catalogo.html?cat=women" data-i18n="nav.women">Shop Women</a></li>
             <li><a href="catalogo.html?cat=kids" data-i18n="nav.kids">Shop Kids</a></li>
             <li><a href="sunglasses.html" data-i18n="nav.sun">Sunglasses</a></li>
-            <li><a href="contacts.html" data-i18n="nav.contacts">Contacts</a></li>
           </ul>
         </nav>
 
@@ -77,9 +80,6 @@
           <button class="icon-btn" type="button" data-open="search" aria-controls="search-panel" aria-expanded="false" data-i18n-aria="search" aria-label="Search">
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7"/></svg>
           </button>
-          <a class="icon-btn" href="ayuda.html#orders" data-i18n-aria="account" aria-label="Account">
-            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="9" r="5"/><path d="M4.5 25c.8-5.2 4.6-8.5 9.5-8.5s8.7 3.3 9.5 8.5"/></svg>
-          </a>
           <button class="icon-btn cart-btn" type="button" data-open="cart" aria-controls="cart" aria-expanded="false" data-i18n-aria="cart" aria-label="Cart">
             <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18l-1.4 16H6.4z"/><path d="M10 12V7.5a4 4 0 0 1 8 0V12"/></svg>
             <span class="cart-count" aria-hidden="true">0</span>
@@ -124,109 +124,325 @@
       </div>
     </section>
 
-    <!-- twelve frames of the category, on paper tiles; the count is the whole category -->
-    <section class="sec cp-frames" aria-labelledby="cp-frames-title">
-      <div class="sec-head" data-reveal-self>
-        <div class="page-head">
-          <p class="kicker"><span data-i18n="catpage.samples">Frames</span><span class="cp-count" id="cp-count">4088 frames</span></p>
+    <!-- 12/20 (Armando, fix 1): EVERY frame of the category right under the photo, the filters beside them (desktop: a column that
+         starts open; phone: the Filters sheet) and the most popular first. js/pages/catalogo.js runs here on a fixed category
+         (data-fixed); the Central writes the first 36 into the HTML (ssr:cards) and the whole count (ssr:count). -->
+    <section class="sec sec--bleed cp-frames cp-shop catp" data-fixed="women" aria-labelledby="cp-frames-title">
+      <div class="wrap">
+        <div class="page-head" data-reveal-self>
+          <p class="kicker"><span data-i18n="catpage.samples">Frames</span><span class="cp-count" id="cp-count">4086 frames</span></p>
           <h2 id="cp-frames-title" data-i18n="catpage.samplesTitle">In stock, ready for your lenses.</h2>
           <p class="lead" data-i18n="catpage.samplesLead">Real frames photographed as they are, with their brand, color code and measurements. Pick one and your lenses are made to your prescription.</p>
         </div>
-        <a class="link-arrow" href="catalogo.html?cat=women"><span data-i18n="catpage.filter">Filter by brand, shape, color and size</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
-      <ul class="look-grid cp-grid" id="cp-grid" data-reveal="stagger" style="--rv-step:60ms"><li class="fcard" data-id="HOE-W-678">
-      <a href="abercrombie-fitch-af50026-001-hoe-w-678.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Abercrombie &amp; Fitch AF50026 · Shiny Black" data-ph="2" data-bg="assets/frames/abercrombie-fitch-af50026-shiny-black-hoe-w-678.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Abercrombie &amp; Fitch AF50026</span><span class="fcard-price">$65</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-678" class="is-on" style="--c:#1b1917"></li></ul>
+      <div class="catp-bar" id="cat-bar">
+        <div class="wrap catp-bar__in">
+          <button class="catp-filters-btn" type="button" id="cat-filters-btn" aria-controls="cat-panel" aria-expanded="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>
+            <span data-i18n="catalogo.filters">Filters</span><span class="catp-filters-n" id="cat-filters-n" hidden></span>
+          </button>
+          <label class="catp-sort"><span data-i18n="catalogo.sort">Sort</span>
+            <select id="cat-sort" data-i18n-aria="catalogo.sort" aria-label="Sort">
+              <option value="rel" data-i18n="catalogo.sort.pop">Most popular</option>
+              <option value="price-asc" data-i18n="catalogo.sort.priceAsc">Price, low to high</option>
+              <option value="price-desc" data-i18n="catalogo.sort.priceDesc">Price, high to low</option>
+              <option value="brand" data-i18n="catalogo.sort.brand">Brand A–Z</option>
+            </select>
+          </label>
+          <ul class="catp-chips" id="cat-chips" data-i18n-aria="catalogo.active" aria-label="Active filters" hidden></ul>
+        </div>
+      </div>
+      <div class="wrap catp-body" id="cat-body">
+        <aside class="catp-panel" id="cat-panel" data-i18n-aria="catalogo.filters" aria-label="Filters">
+          <div class="catp-panel-head">
+            <span data-i18n="catalogo.filters">Filters</span>
+            <button type="button" class="text-btn" id="cat-clear" data-i18n="catalogo.clear">Clear</button>
+            <button type="button" class="icon-btn catp-panel-close" id="cat-panel-close" data-i18n-aria="catalogo.filtersClose" aria-label="Close filters">
+              <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
+            </button>
+          </div>
+          <form id="cat-form" novalidate onsubmit="return false"></form>
+          <div class="catp-panel-foot">
+            <button type="button" class="btn" id="cat-apply"><span id="cat-apply-txt"></span></button>
+          </div>
+        </aside>
+        <div class="catp-scrim" id="cat-scrim" hidden></div>
+        <div class="catp-results">
+          <ul class="catp-grid" id="cat-grid" data-reveal="stagger" style="--rv-step:40ms"><li class="fcard" data-id="HOE-W-3942">
+      <a href="celine-cl50147i-052-hoe-w-3942.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Celine CL50147I · Dark Havana" data-ph="3" data-bg="assets/frames/celine-cl50147i-dark-havana-hoe-w-3942.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Celine CL50147I</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$158</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3942" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-M-2290" style="--c:#5a3a22"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-4254">
-      <a href="abercrombie-fitch-af50034-001-hoe-w-4254.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Abercrombie &amp; Fitch AF50034 · Shiny Black" data-ph="2" data-bg="assets/frames/abercrombie-fitch-af50034-shiny-black-hoe-w-4254.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Abercrombie &amp; Fitch AF50034</span><span class="fcard-price">$65</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4254" class="is-on" style="--c:#1b1917"></li></ul>
+    <li class="fcard" data-id="HOE-W-1985">
+      <a href="montblanc-mb0193o-002-hoe-w-1985.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Montblanc MB0193O · Black/Gold" data-ph="3" data-bg="assets/frames/montblanc-mb0193o-black-gold-hoe-w-1985.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Montblanc MB0193O</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$158</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1985" class="is-on" style="--c:#1b1917"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-M-605">
-      <a href="abercrombie-fitch-af50051-052-hoe-m-605.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Abercrombie &amp; Fitch AF50051 · Dark Havana" data-ph="2" data-bg="assets/frames/abercrombie-fitch-af50051-dark-havana-hoe-m-605.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Abercrombie &amp; Fitch AF50051</span><span class="fcard-price">$65</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-605" class="is-on" style="--c:#7a4a1e"></li></ul>
+    <li class="fcard" data-id="HOE-M-1677">
+      <a href="gucci-gg1746oa-003-hoe-m-1677.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Gucci GG1746OA · Transparent Grey" data-ph="3" data-bg="assets/frames/gucci-gg1746oa-transparent-grey-hoe-m-1677.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Gucci GG1746OA</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$238</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1677" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-M-1678" style="--c:#e8e4dc"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-1897">
-      <a href="adensco-ad-200-0da400-hoe-w-1897.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 200 · Satin Navy" data-ph="2" data-bg="assets/frames/adensco-ad-200-satin-navy-hoe-w-1897.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 200</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1897" class="is-on" style="--c:#2b4a7a"></li></ul>
+    <li class="fcard" data-id="HOE-W-3146">
+      <a href="valentino-v-essential-ii-vlx-124-b-hoe-w-3146.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Valentino V-ESSENTIAL II VLX-124 · Crystal Emerald Green" data-ph="3" data-bg="assets/frames/valentino-v-essential-ii-vlx-124-crystal-emerald-green-hoe-w-3146.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Valentino V-ESSENTIAL II VLX-124</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$140</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3146" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-W-3007" style="--c:#1b1917"></li><li data-sku="HOE-W-3024" style="--c:#d58aa0"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-3492">
-      <a href="adensco-ad-208-0dc400-hoe-w-3492.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 208 · Burgundy" data-ph="2" data-bg="assets/frames/adensco-ad-208-burgundy-hoe-w-3492.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 208</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3492" class="is-on" style="--c:#8a2a2a"></li></ul>
+    <li class="fcard" data-id="HOE-W-825">
+      <a href="moschino-love-mol529-sam-0pjp00-hoe-w-825.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Moschino Love MOL529/SAM · Blue/Gold" data-ph="2" data-bg="assets/frames/moschino-love-mol529-sam-blue-gold-hoe-w-825.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Moschino Love MOL529/SAM</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$69</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-825" class="is-on" style="--c:#2b4a7a"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-4216">
-      <a href="adensco-ad-220-080700-hoe-w-4216.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 220 · Black" data-ph="2" data-bg="assets/frames/adensco-ad-220-black-hoe-w-4216.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 220</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4216" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-W-4217" style="--c:#5a3a22"></li></ul>
+    <li class="fcard" data-id="HOE-M-3249">
+      <a href="maison-margiela-lunettes-9-wc9-hoe-m-3249.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Maison Margiela LUNETTES 9 · Shiny Black" data-ph="2" data-bg="assets/frames/maison-margiela-lunettes-9-shiny-black-hoe-m-3249.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Maison Margiela LUNETTES 9</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$200</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-3249" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-M-3252" style="--c:#e8e4dc"></li><li data-sku="HOE-M-3250" style="--c:#7a4a1e"></li><li data-sku="HOE-M-3251" style="--c:#5a3a22"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-4217">
-      <a href="adensco-ad-220-0dq200-hoe-w-4217.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 220 · Brown Pink" data-ph="2" data-bg="assets/frames/adensco-ad-220-brown-pink-hoe-w-4217.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 220</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4217" class="is-on" style="--c:#5a3a22"></li><li data-sku="HOE-W-4216" style="--c:#1b1917"></li></ul>
+    <li class="fcard" data-id="HOE-W-2940">
+      <a href="guess-gu50107-074-hoe-w-2940.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU50107 · Pink" data-ph="2" data-bg="assets/frames/guess-gu50107-pink-hoe-w-2940.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Guess GU50107</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$65</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2940" class="is-on" style="--c:#d58aa0"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-1883">
-      <a href="adensco-ad-222-0tui00-hoe-w-1883.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 222 · Light Brown" data-ph="2" data-bg="assets/frames/adensco-ad-222-light-brown-hoe-w-1883.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 222</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1883" class="is-on" style="--c:#5a3a22"></li></ul>
+    <li class="fcard" data-id="HOE-M-1686">
+      <a href="maui-jim-mjo2515-2m-hoe-m-1686.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Maui Jim MJO2515 · Black" data-ph="3" data-bg="assets/frames/maui-jim-mjo2515-black-hoe-m-1686.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Maui Jim MJO2515</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$103</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1686" class="is-on" style="--c:#1b1917"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-3516">
-      <a href="adensco-ad-223-01mf00-hoe-w-3516.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 223 · Violet Havana" data-ph="2" data-bg="assets/frames/adensco-ad-223-violet-havana-hoe-w-3516.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 223</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3516" class="is-on" style="--c:#6b4a9a"></li></ul>
+    <li class="fcard" data-id="HOE-W-4314">
+      <a href="escada-es1003t-13a-hoe-w-4314.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Escada ES1003T · Shiny Purple" data-ph="2" data-bg="assets/frames/escada-es1003t-shiny-purple-hoe-w-4314.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Escada ES1003T</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$85</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4314" class="is-on" style="--c:#5e3a7a"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-3522">
-      <a href="adensco-ad-242-00t400-hoe-w-3522.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 242 · Havana Pink" data-ph="1" data-bg="assets/frames/adensco-ad-242-havana-pink-hoe-w-3522.webp" style="--ph:1"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 242</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3522" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-W-3863" style="--c:#e8e4dc"></li><li data-sku="HOE-W-3869" style="--c:#2b4a7a"></li></ul>
+    <li class="fcard" data-id="HOE-M-2863">
+      <a href="tom-ford-ft5801-b-090-hoe-m-2863.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Tom Ford FT5801-B · Shiny Blue" data-ph="2" data-bg="assets/frames/tom-ford-ft5801-b-shiny-blue-hoe-m-2863.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Tom Ford FT5801-B</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$146</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-2863" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-M-439" style="--c:#7a4a1e"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-3863">
-      <a href="adensco-ad-242-063m00-hoe-w-3863.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 242 · Crystal Grey" data-ph="2" data-bg="assets/frames/adensco-ad-242-crystal-grey-hoe-w-3863.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 242</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3863" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-W-3522" style="--c:#7a4a1e"></li><li data-sku="HOE-W-3869" style="--c:#2b4a7a"></li></ul>
+    <li class="fcard" data-id="HOE-W-2721">
+      <a href="missoni-mis-0090-00ae00-hoe-w-2721.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Missoni MIS 0090 · Coloured Havana" data-ph="2" data-bg="assets/frames/missoni-mis-0090-coloured-havana-hoe-w-2721.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Missoni MIS 0090</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$83</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2721" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-W-2213" style="--c:#5a3a22"></li><li data-sku="HOE-W-1395" style="--c:#1b1917"></li><li data-sku="HOE-W-1450" style="--c:#1b1917"></li></ul>
       </a>
     </li>
-    <li class="fcard" data-id="HOE-W-3869">
-      <a href="adensco-ad-242-0oxz00-hoe-w-3869.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adensco AD 242 · Blue Crystal" data-ph="1" data-bg="assets/frames/adensco-ad-242-blue-crystal-hoe-w-3869.webp" style="--ph:1"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adensco AD 242</span><span class="fcard-price">$59</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3869" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-W-3522" style="--c:#7a4a1e"></li><li data-sku="HOE-W-3863" style="--c:#e8e4dc"></li></ul>
+    <li class="fcard" data-id="HOE-W-1858">
+      <a href="max-mara-mm5145-001-hoe-w-1858.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Max Mara MM5145 · Shiny Black" data-ph="2" data-bg="assets/frames/max-mara-mm5145-shiny-black-hoe-w-1858.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Max Mara MM5145</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$72</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1858" class="is-on" style="--c:#1b1917"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-3254">
+      <a href="maison-margiela-lunettes-11-7h2-hoe-m-3254.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Maison Margiela LUNETTES 11 · Shiny Havana" data-ph="2" data-bg="assets/frames/maison-margiela-lunettes-11-shiny-havana-hoe-m-3254.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Maison Margiela LUNETTES 11</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$224</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-3254" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-M-3256" style="--c:#e8e4dc"></li><li data-sku="HOE-M-3253" style="--c:#1b1917"></li><li data-sku="HOE-M-3255" style="--c:#8a8a8a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-844">
+      <a href="max-mara-mm5012-001-hoe-w-844.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Max Mara MM5012 · Shiny Black" data-ph="2" data-bg="assets/frames/max-mara-mm5012-shiny-black-hoe-w-844.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Max Mara MM5012</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$73</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-844" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-W-845" style="--c:#7a4a1e"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-3033">
+      <a href="bebe-bb5194-603-hoe-w-3033.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Bebe BB5194 · Berry Animal" data-ph="2" data-bg="assets/frames/bebe-bb5194-berry-animal-hoe-w-3033.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Bebe BB5194</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$60</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3033" class="is-on" style="--c:#8a8a8a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-517">
+      <a href="guess-gu50154-d-026-hoe-w-517.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU50154-D · Crystal" data-ph="2" data-bg="assets/frames/guess-gu50154-d-crystal-hoe-w-517.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Guess GU50154-D</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-517" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-W-4658" style="--c:#1b1917"></li><li data-sku="HOE-W-1974" style="--c:#5a3a22"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-1459">
+      <a href="silhouette-titan-minimal-art-the-must-collection-6683-6073-hoe-m-1459.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Silhouette TITAN MINIMAL ART THE MUST COLLECTION 6683 · True Gold Shiny" data-ph="3" data-bg="assets/frames/silhouette-titan-minimal-art-the-must-collection-6683-true-gold-shiny-hoe-m-1459.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Silhouette TITAN MINIMAL ART THE MUST COLLECTION 6683</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$200</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1459" class="is-on" style="--c:#b8903f"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-695">
+      <a href="bebe-bb5183-200-hoe-w-695.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Bebe BB5183 · Tortoise" data-ph="2" data-bg="assets/frames/bebe-bb5183-tortoise-hoe-w-695.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Bebe BB5183</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$60</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-695" class="is-on" style="--c:#6b3f1d"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-1135">
+      <a href="tom-ford-ft5933-d-b-052-hoe-m-1135.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Tom Ford FT5933-D-B · Havana/Gold" data-ph="3" data-bg="assets/frames/tom-ford-ft5933-d-b-havana-gold-hoe-m-1135.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Tom Ford FT5933-D-B</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$176</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1135" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-M-1174" style="--c:#e8e4dc"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-2003">
+      <a href="maui-jim-mjo2419-17a-hoe-w-2003.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Maui Jim MJO2419 · Silver" data-ph="3" data-bg="assets/frames/maui-jim-mjo2419-silver-hoe-w-2003.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Maui Jim MJO2419</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$103</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2003" class="is-on" style="--c:#b9b9b9"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-2799">
+      <a href="kate-spade-noel-g-0j5g00-hoe-w-2799.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade NOEL/G · Gold" data-ph="3" data-bg="assets/frames/kate-spade-noel-g-gold-hoe-w-2799.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade NOEL/G</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$79</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2799" class="is-on" style="--c:#b8903f"></li><li data-sku="HOE-W-1029" style="--c:#b8903f"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-4378">
+      <a href="gucci-gg1285o-001-hoe-w-4378.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Gucci GG1285O · Gold" data-ph="3" data-bg="assets/frames/gucci-gg1285o-gold-hoe-w-4378.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Gucci GG1285O</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$292</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4378" class="is-on" style="--c:#b8903f"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-4387">
+      <a href="salvatore-ferragamo-sf3021-001-hoe-w-4387.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Salvatore Ferragamo SF3021 · Black" data-ph="2" data-bg="assets/frames/salvatore-ferragamo-sf3021-black-hoe-w-4387.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Salvatore Ferragamo SF3021</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$103</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4387" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-W-1644" style="--c:#e8e4dc"></li><li data-sku="HOE-W-915" style="--c:#e8e4dc"></li><li data-sku="HOE-W-2438" style="--c:#e8e4dc"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-71">
+      <a href="max-co-mo5003-055-hoe-w-71.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Max &amp; Co MO5003 · Havana" data-ph="2" data-bg="assets/frames/max-co-mo5003-havana-hoe-w-71.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Max &amp; Co MO5003</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$73</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-71" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-W-503" style="--c:#1b1917"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-4205">
+      <a href="fossil-fos-7172-04c300-hoe-w-4205.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Fossil FOS 7172 · Shiny Olive" data-ph="2" data-bg="assets/frames/fossil-fos-7172-shiny-olive-hoe-w-4205.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Fossil FOS 7172</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$64</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4205" class="is-on" style="--c:#3f6b45"></li><li data-sku="HOE-W-4204" style="--c:#8a2a2a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-3350">
+      <a href="skechers-se50120-d-090-hoe-m-3350.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Skechers SE50120-D · Shiny Blue" data-ph="2" data-bg="assets/frames/skechers-se50120-d-shiny-blue-hoe-m-3350.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Skechers SE50120-D</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$57</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-3350" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-M-3740" style="--c:#1b1917"></li><li data-sku="HOE-M-3741" style="--c:#8a8a8a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-1221">
+      <a href="kate-spade-seline-0pjp00-hoe-w-1221.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade Seline · Blue" data-ph="2" data-bg="assets/frames/kate-spade-seline-blue-hoe-w-1221.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade Seline</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1221" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-W-4554" style="--c:#8a2a2a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-2515">
+      <a href="isabel-marant-im-0057-001000-hoe-m-2515.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Isabel Marant IM 0057 · Palladium" data-ph="3" data-bg="assets/frames/isabel-marant-im-0057-palladium-hoe-m-2515.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Isabel Marant IM 0057</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$82</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-2515" class="is-on" style="--c:#b9b9b9"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-2571">
+      <a href="furla-vfu642v-06pf-hoe-w-2571.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Furla VFU642V · Shiny Transparent Lilac" data-ph="2" data-bg="assets/frames/furla-vfu642v-shiny-transparent-lilac-hoe-w-2571.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Furla VFU642V</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$85</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2571" class="is-on" style="--c:#e8e4dc"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-1274">
+      <a href="kate-spade-natalia-0xp800-hoe-w-1274.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade NATALIA · Havana Blue" data-ph="2" data-bg="assets/frames/kate-spade-natalia-havana-blue-hoe-w-1274.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade NATALIA</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-1274" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-W-3019" style="--c:#8a8a8a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-2790">
+      <a href="fendi-fe50087f-081-hoe-w-2790.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Fendi FE50087F · Shiny Violet" data-ph="3" data-bg="assets/frames/fendi-fe50087f-shiny-violet-hoe-w-2790.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Fendi FE50087F</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$159</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2790" class="is-on" style="--c:#6b4a9a"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-3904">
+      <a href="carolina-herrera-her-0233-0p9x00-hoe-w-3904.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carolina Herrera HER 0233 · Black Glitter" data-ph="2" data-bg="assets/frames/carolina-herrera-her-0233-black-glitter-hoe-w-3904.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Carolina Herrera HER 0233</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$89</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3904" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-W-901" style="--c:#1b1917"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-M-1590">
+      <a href="tommy-hilfiger-th-1893-090000-hoe-m-1590.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Tommy Hilfiger TH 1893 · Crystal" data-ph="2" data-bg="assets/frames/tommy-hilfiger-th-1893-crystal-hoe-m-1590.webp" style="--ph:2"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Tommy Hilfiger TH 1893</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$76</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-1590" class="is-on" style="--c:#e8e4dc"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-2592">
+      <a href="karl-lagerfeld-kl6213-610-hoe-w-2592.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="KARL LAGERFELD KL6213 · Rose" data-ph="3" data-bg="assets/frames/karl-lagerfeld-kl6213-rose-hoe-w-2592.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">KARL LAGERFELD KL6213</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$67</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-2592" class="is-on" style="--c:#d58aa0"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-3028">
+      <a href="valentino-v-tale-vlx-140-c-hoe-w-3028.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Valentino V-TALE VLX-140 · Transparent Pink" data-ph="3" data-bg="assets/frames/valentino-v-tale-vlx-140-transparent-pink-hoe-w-3028.webp" style="--ph:3"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Valentino V-TALE VLX-140</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$140</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3028" class="is-on" style="--c:#e8e4dc"></li><li data-sku="HOE-W-3184" style="--c:#7a4a1e"></li></ul>
+      </a>
+    </li>
+    <li class="fcard" data-id="HOE-W-3804">
+      <a href="kate-spade-talulah-02f700-hoe-w-3804.html" data-press>
+        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kate Spade TALULAH · Gold Grey" data-ph="1" data-bg="assets/frames/kate-spade-talulah-gold-grey-hoe-w-3804.webp" style="--ph:1"></div></figure>
+        <div class="fcard-meta"><span class="fcard-name">Kate Spade TALULAH</span><span class="fcard-price"><span data-i18n="card.frame">Frame</span>&nbsp;$78</span></div>
+        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-3804" class="is-on" style="--c:#b8903f"></li></ul>
       </a>
     </li></ul>
+          <script>document.getElementById('cat-grid').textContent = '';</script><!-- js/pages/catalogo.js paints them (and the filters of the URL) -->
+          <div class="catp-more" id="cat-more" hidden>
+            <p class="catp-shown" id="cat-shown"></p>
+            <button type="button" class="btn btn--ghost" id="cat-more-btn"><span data-i18n="catalogo.more">Show more</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5.5 11.5 10 16l4.5-4.5"/></svg></button>
+          </div>
+          <div class="catp-empty" id="cat-empty" hidden>
+            <svg viewBox="0 0 48 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><circle cx="36" cy="13" r="8.5"/><path d="M20.5 11.5c2-2 5-2 7 0"/></svg>
+            <p id="cat-empty-p" data-i18n="catalogo.empty">No frames match these filters.</p>
+            <button type="button" class="link-u" id="cat-empty-cta" data-act="clear" data-i18n="catalogo.emptyCta">Clear the filters</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- what this category has, in numbers (the Central writes it from the inventory: lib/optica/categorias.py) -->
+    <details class="kw-more cp-more">
+      <summary class="kw-more__sum"><span class="wrap"><span class="kw-more__row"><span data-i18n="kw.about">More about these frames</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></span></summary>
     <section class="sec cp-about" aria-labelledby="cp-about-h">
       <div class="wrap">
         <div class="tp-rows offset-1" id="cp-about" data-lang="en">
         <div class="tp-row">
           <h2 id="cp-about-h">About our women’s frames</h2>
-          <div class="tp-txt"><p>We carry 4,088 women’s eyeglass frames from 144 designer brands, every one new and in stock, from $53 to $375. Brands with the most frames: <a href="kate-spade-eyeglasses.html">Kate Spade</a> (193), <a href="gucci-eyeglasses.html">Gucci</a> (191), <a href="guess-eyeglasses.html">Guess</a> (183), <a href="tom-ford-eyeglasses.html">Tom Ford</a> (179), <a href="max-mara-eyeglasses.html">Max Mara</a> (164), <a href="rag-bone-eyeglasses.html">Rag &amp; Bone</a> (162), <a href="carolina-herrera-eyeglasses.html">Carolina Herrera</a> (157), <a href="marc-jacobs-eyeglasses.html">Marc Jacobs</a> (125), <a href="retrosuperfuture-eyeglasses.html">RETROSUPERFUTURE</a> (112) and <a href="dkny-eyeglasses.html">DKNY</a> (103). See <a href="brands.html">all designer brands</a>.</p><p>Shapes: <a href="womens-square-glasses.html">square</a> (1,284), <a href="womens-cat-eye-glasses.html">cat-eye</a> (1,176), <a href="womens-rectangle-glasses.html">rectangle</a> (755), <a href="womens-oval-glasses.html">oval</a> (346), <a href="womens-round-glasses.html">round</a> (342) and <a href="womens-geometric-glasses.html">geometric</a> (110). Materials: <a href="acetate-glasses.html">acetate</a> (2,369), <a href="metal-glasses.html">metal</a> (886), <a href="womens-tr90-glasses.html">TR-90</a> (727), mixed materials (67) and <a href="womens-titanium-glasses.html">titanium</a> (11). Lens widths run from 43 to 60 mm: <a href="talla.html">find your size</a> from the glasses you already own.</p></div>
+          <div class="tp-txt"><p>We carry 4,086 women’s eyeglass frames from 144 designer brands, every one new and in stock, from $53 to $375. Brands with the most frames: <a href="kate-spade-eyeglasses.html">Kate Spade</a> (193), <a href="gucci-eyeglasses.html">Gucci</a> (191), <a href="guess-eyeglasses.html">Guess</a> (183), <a href="tom-ford-eyeglasses.html">Tom Ford</a> (179), <a href="max-mara-eyeglasses.html">Max Mara</a> (163), <a href="rag-bone-eyeglasses.html">Rag &amp; Bone</a> (162), <a href="carolina-herrera-eyeglasses.html">Carolina Herrera</a> (157), <a href="marc-jacobs-eyeglasses.html">Marc Jacobs</a> (125), <a href="retrosuperfuture-eyeglasses.html">RETROSUPERFUTURE</a> (112) and <a href="dkny-eyeglasses.html">DKNY</a> (103). See <a href="brands.html">all designer brands</a>.</p><p>Shapes: <a href="womens-square-glasses.html">square</a> (1,283), <a href="womens-cat-eye-glasses.html">cat-eye</a> (1,175), <a href="womens-rectangle-glasses.html">rectangle</a> (755), <a href="womens-oval-glasses.html">oval</a> (346), <a href="womens-round-glasses.html">round</a> (342) and <a href="womens-geometric-glasses.html">geometric</a> (110). Materials: <a href="acetate-glasses.html">acetate</a> (2,367), <a href="metal-glasses.html">metal</a> (886), <a href="womens-tr90-glasses.html">TR-90</a> (727), mixed materials (67) and <a href="womens-titanium-glasses.html">titanium</a> (11). Lens widths run from 43 to 60 mm: <a href="talla.html">find your size</a> from the glasses you already own.</p></div>
         </div>
         <div class="tp-row">
           <h2>Women’s prescription glasses</h2>
@@ -234,8 +450,9 @@
         </div>
         </div>
       </div>
-      <script type="application/json" id="cp-about-data">{"en":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">About our women’s frames<\/h2>\n          <div class=\"tp-txt\"><p>We carry 4,088 women’s eyeglass frames from 144 designer brands, every one new and in stock, from $53 to $375. Brands with the most frames: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (193), <a href=\"gucci-eyeglasses.html\">Gucci<\/a> (191), <a href=\"guess-eyeglasses.html\">Guess<\/a> (183), <a href=\"tom-ford-eyeglasses.html\">Tom Ford<\/a> (179), <a href=\"max-mara-eyeglasses.html\">Max Mara<\/a> (164), <a href=\"rag-bone-eyeglasses.html\">Rag &amp; Bone<\/a> (162), <a href=\"carolina-herrera-eyeglasses.html\">Carolina Herrera<\/a> (157), <a href=\"marc-jacobs-eyeglasses.html\">Marc Jacobs<\/a> (125), <a href=\"retrosuperfuture-eyeglasses.html\">RETROSUPERFUTURE<\/a> (112) and <a href=\"dkny-eyeglasses.html\">DKNY<\/a> (103). See <a href=\"brands.html\">all designer brands<\/a>.<\/p><p>Shapes: <a href=\"womens-square-glasses.html\">square<\/a> (1,284), <a href=\"womens-cat-eye-glasses.html\">cat-eye<\/a> (1,176), <a href=\"womens-rectangle-glasses.html\">rectangle<\/a> (755), <a href=\"womens-oval-glasses.html\">oval<\/a> (346), <a href=\"womens-round-glasses.html\">round<\/a> (342) and <a href=\"womens-geometric-glasses.html\">geometric<\/a> (110). Materials: <a href=\"acetate-glasses.html\">acetate<\/a> (2,369), <a href=\"metal-glasses.html\">metal<\/a> (886), <a href=\"womens-tr90-glasses.html\">TR-90<\/a> (727), mixed materials (67) and <a href=\"womens-titanium-glasses.html\">titanium<\/a> (11). Lens widths run from 43 to 60 mm: <a href=\"talla.html\">find your size<\/a> from the glasses you already own.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Women’s prescription glasses<\/h2>\n          <div class=\"tp-txt\"><p>Every frame on this page can be made with your prescription. Choose <a href=\"single-vision-glasses.html\">single-vision<\/a>, <a href=\"progressive-glasses.html\">progressive<\/a> or <a href=\"computer-glasses.html\">computer<\/a> lenses, clear or as <a href=\"sunglasses.html\">prescription sunglasses<\/a>, and add <a href=\"anti-glare-glasses.html\">anti-glare<\/a>, <a href=\"blue-light-glasses.html\">blue-light<\/a> or <a href=\"photochromic-glasses.html\">light-responsive<\/a> options. Stronger prescriptions can use <a href=\"high-index-lenses.html\">thinner high-index lenses<\/a>. You add your prescription in four short steps, and an optician checks every prescription.<\/p><p>Looking for sunglasses? See our <a href=\"womens-sunglasses.html\">women’s sunglasses<\/a>.<\/p><p>Standard U.S. shipping is free. Frames ordered without prescription lenses can be returned within 30 days.<\/p><\/div>\n        <\/div>","es":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">Nuestros armazones para mujer<\/h2>\n          <div class=\"tp-txt\"><p>Tenemos 4,088 armazones de espejuelos para mujer de 144 marcas de diseñador, todos nuevos y en existencia, de $53 a $375. Las marcas con más armazones: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (193), <a href=\"gucci-eyeglasses.html\">Gucci<\/a> (191), <a href=\"guess-eyeglasses.html\">Guess<\/a> (183), <a href=\"tom-ford-eyeglasses.html\">Tom Ford<\/a> (179), <a href=\"max-mara-eyeglasses.html\">Max Mara<\/a> (164), <a href=\"rag-bone-eyeglasses.html\">Rag &amp; Bone<\/a> (162), <a href=\"carolina-herrera-eyeglasses.html\">Carolina Herrera<\/a> (157), <a href=\"marc-jacobs-eyeglasses.html\">Marc Jacobs<\/a> (125), <a href=\"retrosuperfuture-eyeglasses.html\">RETROSUPERFUTURE<\/a> (112) y <a href=\"dkny-eyeglasses.html\">DKNY<\/a> (103). Mira <a href=\"brands.html\">todas las marcas<\/a>.<\/p><p>Formas: <a href=\"womens-square-glasses.html\">cuadrados<\/a> (1,284), <a href=\"womens-cat-eye-glasses.html\">ojo de gato<\/a> (1,176), <a href=\"womens-rectangle-glasses.html\">rectangulares<\/a> (755), <a href=\"womens-oval-glasses.html\">ovalados<\/a> (346), <a href=\"womens-round-glasses.html\">redondos<\/a> (342) y <a href=\"womens-geometric-glasses.html\">geométricos<\/a> (110). Materiales: <a href=\"acetate-glasses.html\">acetato<\/a> (2,369), <a href=\"metal-glasses.html\">metal<\/a> (886), <a href=\"womens-tr90-glasses.html\">TR-90<\/a> (727), materiales mixtos (67) y <a href=\"womens-titanium-glasses.html\">titanio<\/a> (11). El ancho de lente va de 43 a 60 mm: <a href=\"talla.html\">encuentra tu talla<\/a> con los espejuelos que ya tienes.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Espejuelos graduados para mujer<\/h2>\n          <div class=\"tp-txt\"><p>Cualquier armazón de esta página se puede hacer con tu receta. Elige lentes <a href=\"single-vision-glasses.html\">monofocales<\/a>, <a href=\"progressive-glasses.html\">progresivos<\/a> o <a href=\"computer-glasses.html\">para computadora<\/a>, transparentes o como <a href=\"sunglasses.html\">lentes de sol con receta<\/a>, y agrega <a href=\"anti-glare-glasses.html\">antirreflejo<\/a>, <a href=\"blue-light-glasses.html\">filtro de luz azul<\/a> o <a href=\"photochromic-glasses.html\">fotocromáticos<\/a>. Para graduaciones altas hay <a href=\"high-index-lenses.html\">lentes más delgados de alto índice<\/a>. Agregas tu receta en cuatro pasos cortos y un óptico revisa cada receta.<\/p><p>¿Buscas lentes de sol? Mira nuestros <a href=\"womens-sunglasses.html\">lentes de sol para mujer<\/a>.<\/p><p>El envío estándar en EE. UU. es gratis. Los armazones pedidos sin lentes graduados se pueden devolver en 30 días.<\/p><\/div>\n        <\/div>"}</script>
+      <script type="application/json" id="cp-about-data">{"en":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">About our women’s frames<\/h2>\n          <div class=\"tp-txt\"><p>We carry 4,086 women’s eyeglass frames from 144 designer brands, every one new and in stock, from $53 to $375. Brands with the most frames: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (193), <a href=\"gucci-eyeglasses.html\">Gucci<\/a> (191), <a href=\"guess-eyeglasses.html\">Guess<\/a> (183), <a href=\"tom-ford-eyeglasses.html\">Tom Ford<\/a> (179), <a href=\"max-mara-eyeglasses.html\">Max Mara<\/a> (163), <a href=\"rag-bone-eyeglasses.html\">Rag &amp; Bone<\/a> (162), <a href=\"carolina-herrera-eyeglasses.html\">Carolina Herrera<\/a> (157), <a href=\"marc-jacobs-eyeglasses.html\">Marc Jacobs<\/a> (125), <a href=\"retrosuperfuture-eyeglasses.html\">RETROSUPERFUTURE<\/a> (112) and <a href=\"dkny-eyeglasses.html\">DKNY<\/a> (103). See <a href=\"brands.html\">all designer brands<\/a>.<\/p><p>Shapes: <a href=\"womens-square-glasses.html\">square<\/a> (1,283), <a href=\"womens-cat-eye-glasses.html\">cat-eye<\/a> (1,175), <a href=\"womens-rectangle-glasses.html\">rectangle<\/a> (755), <a href=\"womens-oval-glasses.html\">oval<\/a> (346), <a href=\"womens-round-glasses.html\">round<\/a> (342) and <a href=\"womens-geometric-glasses.html\">geometric<\/a> (110). Materials: <a href=\"acetate-glasses.html\">acetate<\/a> (2,367), <a href=\"metal-glasses.html\">metal<\/a> (886), <a href=\"womens-tr90-glasses.html\">TR-90<\/a> (727), mixed materials (67) and <a href=\"womens-titanium-glasses.html\">titanium<\/a> (11). Lens widths run from 43 to 60 mm: <a href=\"talla.html\">find your size<\/a> from the glasses you already own.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Women’s prescription glasses<\/h2>\n          <div class=\"tp-txt\"><p>Every frame on this page can be made with your prescription. Choose <a href=\"single-vision-glasses.html\">single-vision<\/a>, <a href=\"progressive-glasses.html\">progressive<\/a> or <a href=\"computer-glasses.html\">computer<\/a> lenses, clear or as <a href=\"sunglasses.html\">prescription sunglasses<\/a>, and add <a href=\"anti-glare-glasses.html\">anti-glare<\/a>, <a href=\"blue-light-glasses.html\">blue-light<\/a> or <a href=\"photochromic-glasses.html\">light-responsive<\/a> options. Stronger prescriptions can use <a href=\"high-index-lenses.html\">thinner high-index lenses<\/a>. You add your prescription in four short steps, and an optician checks every prescription.<\/p><p>Looking for sunglasses? See our <a href=\"womens-sunglasses.html\">women’s sunglasses<\/a>.<\/p><p>Standard U.S. shipping is free. Frames ordered without prescription lenses can be returned within 30 days.<\/p><\/div>\n        <\/div>","es":"<div class=\"tp-row\">\n          <h2 id=\"cp-about-h\">Nuestros armazones para mujer<\/h2>\n          <div class=\"tp-txt\"><p>Tenemos 4,086 armazones de espejuelos para mujer de 144 marcas de diseñador, todos nuevos y en existencia, de $53 a $375. Las marcas con más armazones: <a href=\"kate-spade-eyeglasses.html\">Kate Spade<\/a> (193), <a href=\"gucci-eyeglasses.html\">Gucci<\/a> (191), <a href=\"guess-eyeglasses.html\">Guess<\/a> (183), <a href=\"tom-ford-eyeglasses.html\">Tom Ford<\/a> (179), <a href=\"max-mara-eyeglasses.html\">Max Mara<\/a> (163), <a href=\"rag-bone-eyeglasses.html\">Rag &amp; Bone<\/a> (162), <a href=\"carolina-herrera-eyeglasses.html\">Carolina Herrera<\/a> (157), <a href=\"marc-jacobs-eyeglasses.html\">Marc Jacobs<\/a> (125), <a href=\"retrosuperfuture-eyeglasses.html\">RETROSUPERFUTURE<\/a> (112) y <a href=\"dkny-eyeglasses.html\">DKNY<\/a> (103). Mira <a href=\"brands.html\">todas las marcas<\/a>.<\/p><p>Formas: <a href=\"womens-square-glasses.html\">cuadrados<\/a> (1,283), <a href=\"womens-cat-eye-glasses.html\">ojo de gato<\/a> (1,175), <a href=\"womens-rectangle-glasses.html\">rectangulares<\/a> (755), <a href=\"womens-oval-glasses.html\">ovalados<\/a> (346), <a href=\"womens-round-glasses.html\">redondos<\/a> (342) y <a href=\"womens-geometric-glasses.html\">geométricos<\/a> (110). Materiales: <a href=\"acetate-glasses.html\">acetato<\/a> (2,367), <a href=\"metal-glasses.html\">metal<\/a> (886), <a href=\"womens-tr90-glasses.html\">TR-90<\/a> (727), materiales mixtos (67) y <a href=\"womens-titanium-glasses.html\">titanio<\/a> (11). El ancho de lente va de 43 a 60 mm: <a href=\"talla.html\">encuentra tu talla<\/a> con los espejuelos que ya tienes.<\/p><\/div>\n        <\/div>\n        <div class=\"tp-row\">\n          <h2>Espejuelos graduados para mujer<\/h2>\n          <div class=\"tp-txt\"><p>Cualquier armazón de esta página se puede hacer con tu receta. Elige lentes <a href=\"single-vision-glasses.html\">monofocales<\/a>, <a href=\"progressive-glasses.html\">progresivos<\/a> o <a href=\"computer-glasses.html\">para computadora<\/a>, transparentes o como <a href=\"sunglasses.html\">lentes de sol con receta<\/a>, y agrega <a href=\"anti-glare-glasses.html\">antirreflejo<\/a>, <a href=\"blue-light-glasses.html\">filtro de luz azul<\/a> o <a href=\"photochromic-glasses.html\">fotocromáticos<\/a>. Para graduaciones altas hay <a href=\"high-index-lenses.html\">lentes más delgados de alto índice<\/a>. Agregas tu receta en cuatro pasos cortos y un óptico revisa cada receta.<\/p><p>¿Buscas lentes de sol? Mira nuestros <a href=\"womens-sunglasses.html\">lentes de sol para mujer<\/a>.<\/p><p>El envío estándar en EE. UU. es gratis. Los armazones pedidos sin lentes graduados se pueden devolver en 30 días.<\/p><\/div>\n        <\/div>"}</script>
     </section>
+    </details>
 
     <!-- the three guides, before choosing (global .tool-list rows) -->
     <section class="sec sec--alt cp-guides" aria-labelledby="cp-guides-title">
@@ -351,7 +568,7 @@
             <li><a href="ayuda.html" data-i18n="nav.help">Help &amp; FAQ</a></li>
             <li><a href="legal.html#shipping" data-i18n="foot.ship">Shipping</a></li>
             <li><a href="legal.html#returns" data-i18n="foot.returns">Returns</a></li>
-            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Track your order</a></li>
+            <li><a href="ayuda.html#track-order" data-i18n="foot.track">Where is my order?</a></li>
             <li><a href="ayuda.html#contacto" data-i18n="drawer.contact">Contact</a></li>
             <li><a href="about.html" data-i18n="foot.about">About us</a></li>
           </ul>
@@ -466,22 +683,26 @@
   </aside>
 
 
-  <script src="js/i18n.d4e8a1d0ca.js"></script>
+  <script src="js/i18n.7ff8997dc9.js"></script>
   <script src="js/i18n/categoria.3825202d82.js"></script>
   <script src="js/i18n/categoria2.d3f5176910.js"></script>
   <script src="js/i18n/tipo.c0cf183d9d.js"></script>
   <script src="js/i18n/categoria3.871c8deb5d.js"></script>
   <script src="js/i18n/titulos1207.1345f98dc9.js"></script>
   <script src="js/i18n/seo1211.4ae2a4ed78.js"></script>
+  <script src="js/i18n/catalogo.095f041fb1.js"></script>
+  <script src="js/i18n/catpage1220.ce40fe4f91.js"></script>
+  <script src="js/i18n/kw1220.e8a627d873.js"></script>
   <script src="js/catalog.e23b4a194b.js"></script>
   <script src="js/data/search.760ecc0c82.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/motion.6840366b9e.js"></script>
-  <script src="js/main.126465ff4f.js"></script>
+  <script src="js/main.1cee6dc74c.js"></script>
   <script src="js/data/lenses.a0591bfe91.js"></script>
-  <script src="js/cart.57f96ccd4f.js"></script>
-  <script src="js/pages/categoria.259120b0b5.js"></script>
+  <script src="js/cart.dd14919f61.js"></script>
+  <script src="js/pages/categoria.7dba2d8730.js"></script>
   <script src="js/pages/categoria2.a0037542ba.js"></script>
+  <script src="js/pages/catalogo.2b4b720209.js"></script>
 </body>
 </html>

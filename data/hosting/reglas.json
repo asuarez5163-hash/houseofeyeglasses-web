@@ -374,12 +374,5 @@
   }
  },
  "respaldo_s": 604800,
- "reintentar_s": 120,
- "catalogo": {
-  "rutas": [
-   "/catalogo.es.html",
-   "/catalogo.html"
-  ],
-  "filtros": "/data/hosting/filtros.json"
- }
+ "reintentar_s": 120
 }
