@@ -132,7 +132,7 @@
       rx.pd.kind = src.pd.kind === 'one' || (!src.pd.kind && src.pd.total && !(src.pd.od && src.pd.os)) ? 'one' : 'two';   // older carts only have the single number
     }
     if (src.doc && typeof src.doc === 'object') { rx.doc.name = src.doc.name || ''; rx.doc.phone = src.doc.phone || ''; }
-    if (src.path === 'upload' && src.file && src.file.id) { rx.path = 'upload'; rx.file = { id: src.file.id, name: src.file.name || '', type: src.file.type || '', size: src.file.size || 0 }; }
+    if (src.path === 'upload' && src.file && src.file.id) { rx.path = 'upload'; rx.file = { id: src.file.id, name: src.file.name || '', type: src.file.type || '', size: src.file.size || 0, ...(src.file.at ? { at: src.file.at } : {}) }; }
     rx.confirm = !!src.confirm;
     return rx;
   };
@@ -255,12 +255,15 @@
   if (thumbs) ['pointerenter', 'focusin', 'touchstart'].forEach(ev => thumbs.addEventListener(ev, warmViews, { once: true, passive: true }));
   // a colour sibling under the pointer shows its front photo in view 1; leaving brings this frame's back
   const firstImg = () => $('#pdp-view-1 .pdp-img');
-  const sibSrc = sku => { const el = firstImg(); return el && el.tagName === 'IMG' ? CAT.photo(sku, 0) : CAT.img(sku); };
+  // 12/19 (Paso 27): a sibling's front photo with the product's name when the Central wrote it (own.sib); else the usual
+  // assets/p/<SKU>.webp. If it fails, the error handler of view 1 brings this frame's own photo back (never a broken image)
+  const sibPhoto = sku => (own && own.sib && own.sib[sku]) || CAT.photo(sku, 0);
+  const sibSrc = sku => { const el = firstImg(); return el && el.tagName === 'IMG' ? sibPhoto(sku) : CAT.img(sku); };
   function previewSibling(sku) {
     const img = firstImg(); if (!img) return;
     const back = !sku || sku === frame.id;
     if (img.tagName === 'IMG') {   // the clean photo: another src (the browser keeps the one on screen until the new one is ready)
-      const src = back ? img.dataset.own : CAT.photo(sku, 0);
+      const src = back ? img.dataset.own : sibPhoto(sku);
       if (src && img.getAttribute('src') !== src) img.src = src;
       return;
     }
@@ -292,6 +295,21 @@
     if (!was) { was = document.createElement('s'); was.className = 'pdp-price__was'; was.id = 'pdp-price-was'; v.parentNode.insertBefore(was, v); }
     was.innerHTML = `<span class="visually-hidden" data-i18n="prod.was">${esc(T('prod.was'))}</span>${CAT.price(lp)}`;
   }
+  // 12/20 (Armando, fix 4: «Gucci $234 se vuelve $293 sin explicar»): under the price, what the frame costs WITH lenses, before
+  // choosing anything: optical = with single-vision lenses (frame + manifest.lentes.piezas.single) · no-line progressives from (frame +
+  // the Standard tier); sunglasses = they come with their sun lenses, with prescription lenses from (frame + single). The same sums the
+  // configurator charges (lensPrice: use + tier); without the manifest's numbers the line is not shown. Sunglasses also say «with its
+  // sun lenses» next to the price instead of «frame».
+  let lxNums = null;
+  function paintLx() {
+    const tag = document.querySelector('.pdp-price [data-i18n="prod.lensesIncluded"], .pdp-price [data-i18n="prod.sunIncluded"]');
+    if (tag && isSun) { tag.dataset.i18n = 'prod.sunIncluded'; tag.textContent = T('prod.sunIncluded'); }
+    const base = Number(frame.p) || 0, single = lxNums && Number(lxNums.single), prog = lxNums && Number(lxNums.estandar);
+    let el = $('#pdp-lx');
+    if (!base || !(single > 0) || (!isSun && !(prog > 0))) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('p'); el.className = 'pdp-lx'; el.id = 'pdp-lx'; $('.pdp-price').insertAdjacentElement('afterend', el); }
+    el.innerHTML = fill(esc(T(isSun ? 'prod.lx.sun' : 'prod.lx.opt')), { single: `<b>${CAT.price(base + single)}</b>`, prog: `<b>${CAT.price(base + prog)}</b>` });
+  }
   const h1Color = !!document.querySelector('#pdp-name .pdp-name__color');   // PASO 17: read once, before the first render
   function renderBuy() {
     // 12/19 PASO 17: the frame's colour inside the H1, on its own line, when the Central wrote it there ({{ssr:namecolor}}):
@@ -313,6 +331,7 @@
       frame.mat === 'other' ? '' : esc(T('mat.' + frame.mat))].filter(Boolean).join(' · ');
     $('#pdp-price-v').textContent = CAT.price(frame.p);
     paintWas();
+    paintLx();
     $('#pdp-color-name').textContent = `${CAT.colorName(frame)} · ${cc}`;
     $('#pdp-swatches').innerHTML = sibs().map((s, i) =>
       `<a role="radio" aria-checked="${s.self}" tabindex="${i === 0 ? 0 : -1}" href="${esc(CAT.url({ id: s.id, b: frame.b, n: frame.n, cc: s.cc }))}" style="--c:${CAT.colorHex(s.col)}" aria-label="${esc(sibName(s))}" data-sku="${esc(s.id)}"${s.self ? ' aria-current="page"' : ''}></a>`).join('');
@@ -472,7 +491,12 @@
      ========================================================= */
   const cfg = $('#cfg');
   const cta = $('#pdp-cta');
-  const STEPS = [1, 2, 3, 4];   // 1 ZIP · 2 use · 3 prescription · 4 lenses
+  // 12/20 (Armando, fix 5: «el configurador pide ZIP primero, hasta sin receta»): THREE visible steps, 2 use · 3 prescription · 4 lenses.
+  // The ZIP is asked INSIDE the prescription step and only when the use needs a prescription (its state decides whether the eye doctor or
+  // a copy is asked: js/data/rx-states.js); «Non-prescription» never asks for it. Step 1 stays in the page, hidden (old links ?step=1
+  // open step 2); the numbers on screen are 1–3 (VIS).
+  const STEPS = [2, 3, 4];
+  const VIS = n => n - 1;
   const stepEl = n => $('#cfg-s' + n);
   const bodyEl = n => $('#cfg-body' + n);
   const price = o => (o && o.price != null ? `<span class="price">+ ${CAT.price(o.price)}</span>` : '');   // lens options carry no surcharge today (js/data/lenses.js price: null): the frame price includes them
@@ -495,23 +519,33 @@
     const codes = RXS.codes().filter(c => !NO_PICK.includes(c)).sort((a, b) => stName(a).localeCompare(stName(b), L()));
     return `<option value="">—</option>` + codes.map(c => `<option value="${c}"${c === state.st ? ' selected' : ''}>${esc(stName(c))}</option>`).join('');
   }
-  function renderZip() {
+  function renderZip() { stepEl(1).hidden = true; bodyEl(1).innerHTML = ''; }   // 12/20: no ZIP step of its own (zipBlock, inside step 3)
+  const zipBlock = () => {
     const five = /^\d{5}$/.test(state.zip);
-    bodyEl(1).innerHTML = `<div class="cfg-body-in">
+    return `<div class="rxf-zipbox">
       <div class="rx-field rxf-one rxf-zip"><label for="cfg-zip">${T('cfg.zipLabel')}</label>
         <input class="rx-input" id="cfg-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="33606" value="${esc(state.zip)}"></div>
       <div class="rx-field rxf-one rxf-zip-pick" id="cfg-zip-pick"${five && !RXS.stateOf(state.zip) ? '' : ' hidden'}><label for="cfg-zip-state">${T('cfg.zipPick')}</label><select class="rx-select" id="cfg-zip-state">${stateOptions()}</select></div>
       <p class="rxf-zipnote" id="cfg-zipnote" aria-live="polite">${esc(zipNote())}</p>
-      <p class="rxf-help">${T('cfg.zipWhy')}</p>
-      ${errBox(1)}${nextBtn(1)}</div>`;
-  }
+      <p class="rxf-help">${T('cfg.zipWhy')}</p></div>`;
+  };
   function validateZip() {
     if (!/^\d{5}$/.test(state.zip)) return [T('cfg.errZip')];
     if (!state.st || !RXS.has(state.st)) return [T('cfg.errZipState')];
     return [];
   }
-  bodyEl(1).addEventListener('input', e => {
+  // the state can change what the step asks (eye doctor or a copy): then the step is drawn again, the cursor kept where it was
+  const zipRedraw = (before, el) => {
+    if (needsDoctor() === before) return;
+    const id = el.id, pos = el.selectionStart;
+    renderRx(); renderLens();
+    const back = $('#' + id); if (!back) return;
+    back.focus({ preventScroll: true });
+    if (pos != null && back.setSelectionRange) try { back.setSelectionRange(pos, pos); } catch (e) { /* select */ }
+  };
+  bodyEl(3).addEventListener('input', e => {
     if (e.target.id !== 'cfg-zip') return;
+    const before = needsDoctor();
     const clean = e.target.value.replace(/\D/g, '').slice(0, 5);
     if (clean !== e.target.value) e.target.value = clean;
     state.zip = clean;
@@ -519,11 +553,15 @@
     $('#cfg-zip-pick').hidden = !(clean.length === 5 && !state.st);
     $('#cfg-zipnote').textContent = zipNote();
     if (clean.length === 5 && !state.st) { const sel = $('#cfg-zip-state'); if (sel) sel.value = ''; }
+    zipRedraw(before, e.target);
   });
-  bodyEl(1).addEventListener('change', e => {
-    if (e.target.id === 'cfg-zip-state') { state.st = e.target.value; $('#cfg-zipnote').textContent = zipNote(); }
+  bodyEl(3).addEventListener('change', e => {
+    if (e.target.id !== 'cfg-zip-state') return;
+    const before = needsDoctor();
+    state.st = e.target.value; $('#cfg-zipnote').textContent = zipNote();
+    zipRedraw(before, e.target);
   });
-  bodyEl(1).addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'cfg-zip') { e.preventDefault(); const b = bodyEl(1).querySelector('[data-next="1"]'); if (b) b.click(); } });
+  bodyEl(3).addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'cfg-zip') e.preventDefault(); });
   function commitZip() {   // the ZIP is one per cart: the cart keeps it for every frame, the cart page and the payment
     if (window.hoeCart && window.hoeCart.setShip) window.hoeCart.setShip({ zip: state.zip, state: state.st });
     renderRx(); renderLens();
@@ -650,7 +688,7 @@
       if (!r.ok || !d.id) throw Object.assign(new Error('up'), { code: d.error });
       if (upThumb) URL.revokeObjectURL(upThumb);
       upThumb = /^image\/(jpeg|png|webp)$/.test(d.type) ? URL.createObjectURL(f) : '';
-      state.rx.file = { id: d.id, name: d.name, type: d.type, size: d.size };
+      state.rx.file = { id: d.id, name: d.name, type: d.type, size: d.size, at: Date.now() };
       showErrs(3, []);
     } catch (e) {
       upErr = T(UP_ERR[e && e.code] || 'rx.upErrNet');
@@ -672,7 +710,7 @@
     } else {
       autoMode();
       const up = uploading();
-      inner = `${modeBlock()}
+      inner = `${zipBlock()}${modeBlock()}
         ${up ? upBlock() : `${eyeRow('od')}${eyeRow('os')}
         ${(state.use === 'progressive' || state.use === 'office') ? `<div class="rx-field rxf-one"><label for="rx-add">${T('rx.add')}</label><select class="rx-select" id="rx-add">${addOptions(rx.add)}</select></div>` : ''}`}
         ${pdBlock()}
@@ -687,6 +725,7 @@
   function validateRx() {
     const rx = state.rx, errs = [];
     if (state.use === 'non-rx') return errs;
+    errs.push(...validateZip());                  // 12/20: the ZIP lives in this step (only with a prescription)
     const up = uploading();
     if (up) { if (!(rx.file && rx.file.id)) errs.push(T('rx.errUpload')); }
     else {
@@ -708,7 +747,7 @@
     const pd = rx.pd;
     if (pd.kind === 'one') rx.pd = { mode: 'own', kind: 'one', total: String(pd.total).replace(',', '.') };
     else rx.pd = { mode: 'own', kind: 'two', od: String(pd.od).replace(',', '.'), os: String(pd.os).replace(',', '.'), total: fmtMm(num(pd.od) + num(pd.os)) };
-    if (uploading() && rx.file && rx.file.id) return { path: 'upload', file: { id: rx.file.id, name: rx.file.name, type: rx.file.type, size: rx.file.size }, pd: rx.pd, confirm: rx.confirm };
+    if (uploading() && rx.file && rx.file.id) return { path: 'upload', file: { id: rx.file.id, name: rx.file.name, type: rx.file.type, size: rx.file.size, ...(rx.file.at ? { at: rx.file.at } : {}) }, pd: rx.pd, confirm: rx.confirm };
     rx.path = 'now'; delete rx.file;
     if (!needsDoctor()) delete rx.doc; else { rx.doc.name = rx.doc.name.trim(); rx.doc.phone = rx.doc.phone.trim(); }
     return rx;
@@ -861,7 +900,7 @@
   const opts4 = $('#cfg-opts4');
   // progressive tiers: their price comes from the Central (manifest.lentes.progressive); without it the group is not shown
   let tierPrices = null;
-  CAT.manifest().then(m => { tierPrices = (m && m.lentes && m.lentes.progressive) || null; piezaPrices = (m && m.lentes && (m.lentes.piezas || m.lentes.extras)) || {}; renderUse(); renderLens(); renderBar(); });
+  CAT.manifest().then(m => { tierPrices = (m && m.lentes && m.lentes.progressive) || null; piezaPrices = (m && m.lentes && (m.lentes.piezas || m.lentes.extras)) || {}; lxNums = { single: piezaPrecio('single'), estandar: tierPrices && Number(tierPrices.estandar) }; renderUse(); renderLens(); renderBar(); paintLx(); });
   const showTiers = () => state.use === 'progressive' && !!tierPrices && (OPTS.tiers || []).some(t => Number(tierPrices[t.id]) > 0);
   const noRx = () => state.use === 'non-rx';       // «Sin graduación» = el armazón tal cual, con sus lentes de muestra: todo incluido, nada que elegir ni cobrar
   const extrasPrice = () => noRx() ? 0 : [state.use, state.material, ...state.extras].reduce((s, id) => s + (piezaPrecio(id) || 0), 0);
@@ -978,7 +1017,7 @@
     const rx = state.rx;
     if (state.use === 'non-rx') return T('rx.sumNone');
     const pd = rx.pd.kind === 'one' ? `${T('rx.pd')} ${rx.pd.total}` : `${T('rx.pd')} ${rx.pd.od}/${rx.pd.os}`;
-    if (uploading()) return `${T('rx.sumUploaded')} · ${pd}`;
+    if (uploading()) return rx.file && rx.file.id ? `${T('rx.sumUploaded')} · ${pd}` : `${T('rx.sumUpPending')} · ${pd}`;   // 12/20: «uploaded» only with a file
     return `${T('rx.od')} ${fmt(rx.od.sph)} / ${T('rx.os')} ${fmt(rx.os.sph)} · ${pd}`;
   };
   const useName = () => loc(OPTS.uses.find(u => u.id === state.use)).name;
@@ -1031,11 +1070,11 @@
   $('#cfg-form').addEventListener('click', e => {
     const b = e.target.closest('[data-next]'); if (!b) return;
     const n = Number(b.dataset.next);
-    const errs = n === 1 ? validateZip() : n === 3 ? validateRx() : [];
+    const errs = n === 3 ? validateRx() : [];
     showErrs(n, errs);
     if (errs.length) return;
     state.done[n] = true;
-    if (n === 1) commitZip();
+    if (n === 3 && !noRx()) { state.done[1] = true; commitZip(); }
     renderSummaries();
     openStep(n + 1);
   });
@@ -1051,24 +1090,23 @@
   const syncActive = () => { const on = !!openStepN(); cfg.classList.toggle('is-active', on); cta.setAttribute('aria-expanded', on ? 'true' : 'false'); };
   STEPS.forEach(n => stepEl(n).addEventListener('toggle', syncActive));
   function openCfg(step) {
+    step = Math.max(2, Number(step) || 2);          // 12/20: there is no ZIP step of its own any more
     cfg.classList.add('is-active');
     cta.setAttribute('aria-expanded', 'true');
     openStep(step || 1, false);
     setTimeout(() => { cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); stepEl(step || 1).querySelector('summary').focus({ preventScroll: true }); }, 40);
   }
-  cta.addEventListener('click', () => { if (!openStepN()) openCfg(1); else cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); });
+  cta.addEventListener('click', () => { if (!openStepN()) openCfg(2); else cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); });
 
   // ---- add to cart (from step 4): the button says "Added ✓" for 1.2 s and the cart drawer opens ----
   const addBtn = $('#cfg-add');
   let addedTimer = 0;
   $('#cfg-form').addEventListener('click', e => {
     if (!e.target.closest('#cfg-add') || !window.hoeCart || addBtn.dataset.busy || !inStock) return;
-    const errsZip = validateZip();
-    if (errsZip.length) { showErrs(4, [fill(T('cfg.missing'), { n: 1 })]); openStep(1); showErrs(1, errsZip); return; }
-    const errsRx = validateRx();
-    if (errsRx.length) { showErrs(4, [fill(T('cfg.missing'), { n: 3 })]); openStep(3); showErrs(3, errsRx); return; }
+    const errsRx = validateRx();                    // 12/20: the ZIP is checked here too, and only with a prescription
+    if (errsRx.length) { showErrs(4, [fill(T('cfg.missing'), { n: VIS(3) })]); openStep(3); showErrs(3, errsRx); return; }
     showErrs(4, []);
-    if (window.hoeCart.setShip) window.hoeCart.setShip({ zip: state.zip, state: state.st });
+    if (!noRx() && window.hoeCart.setShip) window.hoeCart.setShip({ zip: state.zip, state: state.st });
     state.done[1] = state.done[3] = state.done[4] = true;
     const pkg = {
       sku: frame.id, ...(CAT.hasPages() ? { u: CAT.slug(frame.b, frame.n, frame.cc, frame.id) } : {}), name, colorName: { en: (frame.colRaw && frame.colRaw.en) || frame.col, es: (frame.colRaw && frame.colRaw.es) || (frame.colRaw && frame.colRaw.en) || frame.col },
