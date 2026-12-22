@@ -1,11 +1,11 @@
 {
- "version": 1,
+ "version": 2,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
  "cambios": [
   {
    "id": "c1",
-   "activo": true,
+   "activo": false,
    "alcance": "fichas",
    "tipo": "atributo",
    "selector": "body",
