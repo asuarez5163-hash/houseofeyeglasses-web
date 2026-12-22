@@ -139,6 +139,7 @@
 /mens-black-glasses-8.html /mens-black-glasses.html 301
 /mens-black-glasses-9.html /mens-black-glasses.html 301
 /mens-clear-glasses-2.html /mens-clear-glasses.html 301
+/mens-half-rim-glasses-2.html /mens-half-rim-glasses.html 301
 /mens-oval-glasses-2.html /mens-oval-glasses.html 301
 /mens-rectangle-glasses-10.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-11.html /mens-rectangle-glasses.html 301
@@ -189,6 +190,7 @@
 /round-metal-glasses-2.html /round-metal-glasses.html 301
 /round-sunglasses-3.html /round-sunglasses.html 301
 /silver-glasses-2.html /silver-glasses.html 301
+/small-glasses-5.html /small-glasses.html 301
 /small-glasses-6.html /small-glasses.html 301
 /square-glasses-11.html /square-glasses.html 301
 /square-glasses-12.html /square-glasses.html 301
@@ -261,6 +263,7 @@
 /womens-square-glasses-14.html /womens-square-glasses.html 301
 /womens-square-glasses-8.html /womens-square-glasses.html 301
 /womens-square-glasses-9.html /womens-square-glasses.html 301
+/womens-sunglasses-24.html /womens-sunglasses.html 301
 /womens-tr90-glasses-10.html /womens-tr90-glasses.html 301
 /womens-tr90-glasses-5.html /womens-tr90-glasses.html 301
 /womens-tr90-glasses-6.html /womens-tr90-glasses.html 301
