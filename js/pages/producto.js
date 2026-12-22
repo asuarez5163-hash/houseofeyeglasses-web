@@ -313,6 +313,12 @@
     if (!el) { el = document.createElement('p'); el.className = 'pdp-lx'; el.id = 'pdp-lx'; $('.pdp-price').insertAdjacentElement('afterend', el); }
     el.innerHTML = fill(esc(T(isSun ? 'prod.lx.sunTint' : 'prod.lx.opt')), { single: `<b>${CAT.price(base + single)}</b>`, prog: `<b>${CAT.price(base + prog)}</b>` });
   }
+  // 12/22: a frame whose material key is «other» shows the supplier's own word («Plastic», «SPX+») when the Central wrote it in the
+  // page's data; read once, before anything is repainted. lib/optica/paginas.py writes the same row.
+  const madeOf = (() => {
+    if (frame.mat !== 'other') return '';
+    try { const d = JSON.parse(document.getElementById('pdp-jsonld').textContent), o = d.hasVariant ? d.hasVariant[0] : d; return o.sku === frame.id && typeof o.material === 'string' ? o.material : ''; } catch (e) { return ''; }
+  })();
   const h1Color = !!document.querySelector('#pdp-name .pdp-name__color');   // PASO 17: read once, before the first render
   function renderBuy() {
     // 12/19 PASO 17: the frame's colour inside the H1, on its own line, when the Central wrote it there ({{ssr:namecolor}}):
@@ -346,7 +352,7 @@
     cta.disabled = !inStock; $('#cfg-add').disabled = !inStock;
     $('#pdp-details').innerHTML = [
       ['prod.d.brand', frame.b], ['prod.d.model', model], ['prod.d.colorCode', cc], ['prod.d.color', CAT.colorName(frame)], ['prod.d.lens', CAT.lensName(frame)],
-      ['prod.d.material', T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
+      ['prod.d.material', madeOf || T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
       ['prod.d.size', `${sizeLine()} · ${frame.size.total} mm`], ['prod.d.incl', T('prod.d.inclText')],
       ...(T('prod.d.prepText') === 'prod.d.prepText' ? [] : [['prod.d.prep', fill(T('prod.d.prepText'), prepDays(frame))]]),   // 12/19 PASO 12: when THIS frame ships
       ...(onePiece || T('prod.d.rxText') === 'prod.d.rxText' ? [] : [['prod.d.rx', T('prod.d.rxText')]]),   // 12/19 PASO 12b: with prescription, 10–15 in the lab + 2–7 transit
