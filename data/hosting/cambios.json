@@ -1,6 +1,17 @@
 {
- "version": 5,
+ "version": 6,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
- "cambios": []
+ "cambios": [
+  {
+   "id": "c1",
+   "activo": true,
+   "alcance": "fichas",
+   "tipo": "css",
+   "selector": "head",
+   "valor": "#pdp-lx{display:none!important}",
+   "nota": "12/22 Armando: la ficha no muestra ningún precio con lentes ni con receta (With single-vision lenses… / With prescription lenses…); la persona configura sus lentes. Quitar también del molde (C-cine producto.js paintLx) en la próxima renovación.",
+   "creado": "2026-12-22 15:17"
+  }
+ ]
 }
