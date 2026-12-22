@@ -45,10 +45,19 @@
     }
 
     var css = [
-      '.wp-row{display:flex;justify-content:center;gap:56px;padding:2px 0 14px}',
-      '.wp-row a{font:400 13px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:7px;border-bottom:1px solid transparent}',
+      // 12/22 (2): the two doors must be seen at once — a drawing of each kind of lens (clear rims · tinted lenses) in the gold of the
+      // logo, the word under it, a gold hairline under both and a gold hairline between them; the page you are on, gold and thicker.
+      '.wp-row{display:flex;justify-content:center;padding:4px 0 0;border-bottom:1px solid rgba(201,163,90,.28)}',
+      '.wp-row a{flex:0 1 50%;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 11px;font:500 14px/1 var(--font-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;text-shadow:0 1px 10px rgba(0,0,0,.55)}',
+      '.wp-row a + a{border-left:1px solid rgba(201,163,90,.35)}',
       '.wp-row a.on{color:var(--gold);border-bottom-color:var(--gold)}',
+      '.wp-ico{width:52px;height:20px;overflow:visible}',
+      '.wp-ico .r{fill:none;stroke:var(--gold);stroke-width:1.6}',
+      '.wp-ico .t{fill:#7d6a48;fill-opacity:.9;stroke:var(--gold);stroke-width:1.6}',
       '@media (min-width:861px){.wp-row{display:none}}',
+      // the header box is 72px (56 once glass) and the hero slides under it by that much: on the phone the row lives INSIDE the box,
+      // so the glass covers it, «hidden» (-110%) hides all of it and the heads move down by the same height
+      '@media (max-width:860px){:root{--hdr-h:140px;--hdr-glass:124px}.site-header .header-bar{height:72px}.site-header.is-glass .header-bar{height:56px}}',
       '.main-nav a.on{color:var(--gold)}',
       'html.wp-list .catp-hero__media,html.wp-list .catp-hero__veil,html.wp-list #cat-head .kicker,html.wp-list .catp-count,html.wp-list .catp-sort,html.wp-list #cat-h1,html.wp-list .catp-sub,html.wp-list #cat-cats{display:none!important}',
       'html.wp-list .catp-hero{min-height:0!important;padding-top:28px!important;padding-bottom:6px!important;background:none!important}',
@@ -70,6 +79,16 @@
     var link = function (href, txt, on) {
       return '<a href="' + href + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + txt + '</a>';
     };
+    // a pair of glasses: clear rims (eyeglasses) or tinted lenses (sunglasses)
+    var ico = function (sun) {
+      var c = sun ? 't' : 'r';
+      return '<svg class="wp-ico" viewBox="0 0 52 20" aria-hidden="true">' +
+        '<rect class="' + c + '" x="3" y="3" width="19" height="14" rx="6"/><rect class="' + c + '" x="30" y="3" width="19" height="14" rx="6"/>' +
+        '<path class="r" d="M22 8c1.6-2 6.4-2 8 0M3 6 0.8 4.5M49 6l2.2-1.5"/></svg>';
+    };
+    var puerta = function (href, txt, on, sun) {
+      return '<a href="' + href + '"' + (on ? ' class="on" aria-current="page"' : '') + '>' + ico(sun) + '<span>' + txt + '</span></a>';
+    };
 
     function fila() {
       var bar = document.querySelector('.site-header .header-bar');
@@ -77,7 +96,7 @@
         var n = document.createElement('nav');
         n.className = 'wp-row';
         n.setAttribute('aria-label', 'Shop');
-        n.innerHTML = link(EYE, 'Eyeglasses', actual === 'eye') + link(SUN, 'Sunglasses', actual === 'sun');
+        n.innerHTML = puerta(EYE, 'Eyeglasses', actual === 'eye', false) + puerta(SUN, 'Sunglasses', actual === 'sun', true);
         bar.insertAdjacentElement('afterend', n);
       }
       var mn = document.querySelector('.main-nav ul');
@@ -111,7 +130,9 @@
       // the page head sits under the see-through header: push the title below the header and the row, whatever their height
       var hero = document.getElementById('cat-head'), hdr = document.querySelector('.site-header');
       if (hero && hdr && window.scrollY < 5) {
-        var over = hdr.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+        var row = document.querySelector('.wp-row');
+        var bottom = Math.max(hdr.getBoundingClientRect().bottom, row ? row.getBoundingClientRect().bottom : 0);
+        var over = bottom - hero.getBoundingClientRect().top;
         hero.style.setProperty('padding-top', Math.max(28, Math.round(over) + 26) + 'px', 'important');
       }
       var txt = document.querySelector('#cat-head .catp-hero__text');
