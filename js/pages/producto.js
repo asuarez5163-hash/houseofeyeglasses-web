@@ -111,6 +111,9 @@
 
   const isKids = frame.g === 'kids' || frame.cats.includes('kids');
   const isSun = frame.cats.includes('sun');
+  // 12/22 (Armando: «los que son un cristal enterizo no se pueden hacer»): the Central marks a sunglass with ONE lens across both eyes
+  // with rx: 0 (lib/optica/receta.py): it is sold as it comes, with no prescription; the cashier refuses one too. It is still a sunglass.
+  const onePiece = frame.rx === 0;
   const editId = q.get('edit');
   const editing = editId && window.hoeCart ? window.hoeCart.get().items.find(i => i.id === editId && i.sku === frame.id) : null;
   const LOCKED = [];   // no coating is automatic any more: the frame's sample lenses have anti-reflective + scratch, but the prescription lens is new, so they are chosen (and priced) in step 4
@@ -139,9 +142,9 @@
   const ship0 = window.hoeCart && window.hoeCart.ship ? window.hoeCart.ship() : null;   // the ZIP the visitor already gave (one per cart)
   const state = {
     zip: ship0 ? ship0.zip : '', st: ship0 ? ship0.state : '',
-    use: editing ? editing.use : 'single',
+    use: onePiece ? 'non-rx' : editing ? editing.use : 'single',
     material: editing ? editing.material : null,
-    extras: new Set(editing ? (editing.coatings || []).filter(id => !LOCKED.includes(id) && !OFFERED_NOT.includes(id)) : []),
+    extras: new Set(editing ? (editing.coatings || []).filter(id => !LOCKED.includes(id) && !OFFERED_NOT.includes(id)) : isSun && !onePiece ? ['tint'] : []),   // 12/22 (Armando): a sunglass with a prescription starts with its sun tint on (and in the price); it can be taken off
     tier: editing && editing.tier ? editing.tier : 'estandar',          // nivel del progresivo (Estándar · Premium · Ultimate)
     rx: loadRx(editing && editing.rx),
     done: { 1: !!(editing && ship0), 2: !!editing, 3: !!editing, 4: !!editing },
@@ -159,7 +162,7 @@
     if (d && d.sku === frame.id && !editing && Date.now() - Number(d.t) < 3 * 3600e3) draft = d;
   } catch (e) { draft = null; }
   if (draft) {
-    if (OPTS.uses.some(u => u.id === draft.use) && !(isSun && draft.use === 'office')) state.use = draft.use;
+    if (!onePiece && OPTS.uses.some(u => u.id === draft.use) && !(isSun && draft.use === 'office')) state.use = draft.use;
     state.rx = loadRx(draft.rx);
     if (typeof draft.material === 'string') state.material = draft.material;            // renderLens() checks it against the list
     if (typeof draft.tier === 'string') state.tier = draft.tier;                         // idem
@@ -297,18 +300,18 @@
   }
   // 12/20 (Armando, fix 4: «Gucci $234 se vuelve $293 sin explicar»): under the price, what the frame costs WITH lenses, before
   // choosing anything: optical = with single-vision lenses (frame + manifest.lentes.piezas.single) · no-line progressives from (frame +
-  // the Standard tier); sunglasses = they come with their sun lenses, with prescription lenses from (frame + single). The same sums the
+  // the Standard tier); sunglasses = they come with their sun lenses, with prescription lenses from (frame + single + sun tint, 12/22: the tint starts on). The same sums the
   // configurator charges (lensPrice: use + tier); without the manifest's numbers the line is not shown. Sunglasses also say «with its
   // sun lenses» next to the price instead of «frame».
   let lxNums = null;
   function paintLx() {
-    const tag = document.querySelector('.pdp-price [data-i18n="prod.lensesIncluded"], .pdp-price [data-i18n="prod.sunIncluded"]');
-    if (tag && isSun) { tag.dataset.i18n = 'prod.sunIncluded'; tag.textContent = T('prod.sunIncluded'); }
-    const base = Number(frame.p) || 0, single = lxNums && Number(lxNums.single), prog = lxNums && Number(lxNums.estandar);
+    const tag = document.querySelector('.pdp-price [data-i18n="prod.lensesIncluded"], .pdp-price [data-i18n="prod.sunIncluded"], .pdp-price [data-i18n="prod.onePiece"]');
+    if (tag && isSun) { tag.dataset.i18n = onePiece ? 'prod.onePiece' : 'prod.sunIncluded'; tag.textContent = T(tag.dataset.i18n); }
+    const base = Number(frame.p) || 0, single = lxNums && Number(isSun ? lxNums.sun : lxNums.single), prog = lxNums && Number(lxNums.estandar);
     let el = $('#pdp-lx');
-    if (!base || !(single > 0) || (!isSun && !(prog > 0))) { if (el) el.remove(); return; }
+    if (!base || onePiece || !(single > 0) || (!isSun && !(prog > 0))) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('p'); el.className = 'pdp-lx'; el.id = 'pdp-lx'; $('.pdp-price').insertAdjacentElement('afterend', el); }
-    el.innerHTML = fill(esc(T(isSun ? 'prod.lx.sun' : 'prod.lx.opt')), { single: `<b>${CAT.price(base + single)}</b>`, prog: `<b>${CAT.price(base + prog)}</b>` });
+    el.innerHTML = fill(esc(T(isSun ? 'prod.lx.sunTint' : 'prod.lx.opt')), { single: `<b>${CAT.price(base + single)}</b>`, prog: `<b>${CAT.price(base + prog)}</b>` });
   }
   const h1Color = !!document.querySelector('#pdp-name .pdp-name__color');   // PASO 17: read once, before the first render
   function renderBuy() {
@@ -346,7 +349,7 @@
       ['prod.d.material', T('mat.' + frame.mat)], ['prod.d.shape', T(window.HOE_SHAPE_LABEL[frame.sh] || 'shape.rect')], ['prod.d.rim', T('rim.' + frame.rim)],
       ['prod.d.size', `${sizeLine()} · ${frame.size.total} mm`], ['prod.d.incl', T('prod.d.inclText')],
       ...(T('prod.d.prepText') === 'prod.d.prepText' ? [] : [['prod.d.prep', fill(T('prod.d.prepText'), prepDays(frame))]]),   // 12/19 PASO 12: when THIS frame ships
-      ...(T('prod.d.rxText') === 'prod.d.rxText' ? [] : [['prod.d.rx', T('prod.d.rxText')]]),   // 12/19 PASO 12b: with prescription, 10–15 in the lab + 2–7 transit
+      ...(onePiece || T('prod.d.rxText') === 'prod.d.rxText' ? [] : [['prod.d.rx', T('prod.d.rxText')]]),   // 12/19 PASO 12b: with prescription, 10–15 in the lab + 2–7 transit
       ...(T('prod.d.ship') === 'prod.d.ship' ? [] : [['prod.d.ship', T('prod.d.shipText')]]),   // a dictionary from before 12/17 does not have it
     // the brand links to its page (<brand>-eyeglasses.html) and the shape, material, rim and colour to their style pages
     // (round-glasses.html…) when this static page says which ones exist (own.brand, own.styles: the Central decides)
@@ -572,7 +575,7 @@
   const piezaPrecio = id => (Number(piezaPrices[id]) > 0 ? Number(piezaPrices[id]) : null);   // null = included (no "+ $" label)
 
   // ---- step 2: use (picking one moves on to the prescription) ----
-  const USES = () => OPTS.uses.filter(u => !(isSun && u.id === 'office'));   // each use explains itself (what it is, who it is for); non-prescription needs no explanation
+  const USES = () => OPTS.uses.filter(u => (onePiece ? u.id === 'non-rx' : !(isSun && u.id === 'office')));   // each use explains itself (what it is, who it is for); non-prescription needs no explanation
   function renderUse() {
     bodyEl(2).innerHTML = `<div class="cfg-body-in"><div class="cfg-opts">${USES().map(u => opt('radio', 'use', u.id === 'non-rx' ? u : Object.assign({}, u, { desc: true, withFor: true, price: piezaPrecio(u.id) }), u.id === state.use)).join('')}</div></div>`;
   }
@@ -900,7 +903,7 @@
   const opts4 = $('#cfg-opts4');
   // progressive tiers: their price comes from the Central (manifest.lentes.progressive); without it the group is not shown
   let tierPrices = null;
-  CAT.manifest().then(m => { tierPrices = (m && m.lentes && m.lentes.progressive) || null; piezaPrices = (m && m.lentes && (m.lentes.piezas || m.lentes.extras)) || {}; lxNums = { single: piezaPrecio('single'), estandar: tierPrices && Number(tierPrices.estandar) }; renderUse(); renderLens(); renderBar(); paintLx(); });
+  CAT.manifest().then(m => { tierPrices = (m && m.lentes && m.lentes.progressive) || null; piezaPrices = (m && m.lentes && (m.lentes.piezas || m.lentes.extras)) || {}; lxNums = { single: piezaPrecio('single'), sun: piezaPrecio('single') && piezaPrecio('tint') ? piezaPrecio('single') + piezaPrecio('tint') : 0, estandar: tierPrices && Number(tierPrices.estandar) }; renderUse(); renderLens(); renderBar(); paintLx(); });
   const showTiers = () => state.use === 'progressive' && !!tierPrices && (OPTS.tiers || []).some(t => Number(tierPrices[t.id]) > 0);
   const noRx = () => state.use === 'non-rx';       // «Sin graduación» = el armazón tal cual, con sus lentes de muestra: todo incluido, nada que elegir ni cobrar
   const extrasPrice = () => noRx() ? 0 : [state.use, state.material, ...state.extras].reduce((s, id) => s + (piezaPrecio(id) || 0), 0);
@@ -909,7 +912,7 @@
   const tierName = () => { const t = (OPTS.tiers || []).find(x => x.id === state.tier); return t ? loc(t).name : ''; };
   function renderLens() {
     if (noRx()) {
-      opts4.innerHTML = `<p class="cfg-incl">${T('cfg.nonrx')}</p>`;
+      opts4.innerHTML = `<p class="cfg-incl">${T(isSun ? 'cfg.nonrxSun' : 'cfg.nonrx')}</p>`;
       $('#cfg-add > span').textContent = T('cfg.addToCart');
       demoRest();
       return;
@@ -1096,7 +1099,12 @@
     openStep(step || 1, false);
     setTimeout(() => { cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); stepEl(step || 1).querySelector('summary').focus({ preventScroll: true }); }, 40);
   }
-  cta.addEventListener('click', () => { if (!openStepN()) openCfg(2); else cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); });
+  if (onePiece) {                                 // nothing to choose: the button adds the sunglass as it comes and there is no lens section
+    cfg.hidden = true; cfg.style.display = 'none';
+    cta.removeAttribute('aria-controls'); cta.removeAttribute('aria-expanded');
+    const lbl = cta.querySelector('span'); lbl.dataset.i18n = 'cfg.addToCart'; lbl.textContent = T('cfg.addToCart');
+  }
+  cta.addEventListener('click', () => { if (onePiece) { $('#cfg-add').click(); return; } if (!openStepN()) openCfg(2); else cfg.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' }); });
 
   // ---- add to cart (from step 4): the button says "Added ✓" for 1.2 s and the cart drawer opens ----
   const addBtn = $('#cfg-add');

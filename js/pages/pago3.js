@@ -195,7 +195,7 @@
         const gone = new Set(data.items.filter(p => p.motivo !== 'precio').map(p => p.sku));
         C.get().items.filter(it => gone.has(it.sku)).forEach(it => C.remove(it.id));
         data.items.filter(p => p.motivo === 'precio').forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price })));
-        backToCart('cart.unavailable'); return;
+        backToCart(data.items.some(p => p.motivo === 'sin_receta') ? 'cart.noRx' : 'cart.unavailable'); return;
       }
       showFail(status === 503 && data.error === 'apagado');
     } finally { starting = false; }

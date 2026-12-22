@@ -26,7 +26,7 @@ Object.assign(window.HOE_I18N.en, {
   "cart.shipTo": "Ships to ZIP {zip} · {state}", "cart.shipChange": "Change", "cart.docIs": "Doctor: {name}",
   "cart.needZip": "Add the ZIP code where we ship. Prescription rules depend on the state.",
   "cart.needDoc": "{state} asks us to verify your prescription with your eye doctor. Add their details to continue.", "cart.fixIt": "Fix it", "cart.needFile": "Your uploaded prescription is no longer with us (files are kept 30 days). Upload it again to continue.", "cart.needPd": "Add your PD (pupillary distance) to continue. You can measure it yourself.",
-  "cart.unavailable": "A frame in your cart is no longer available and was removed.",
+  "cart.noRx": "A sunglass in your cart has one single lens and cannot be made with a prescription, so it was removed. You can add it again without one.", "cart.unavailable": "A frame in your cart is no longer available and was removed.",
   "cart.payDownTitle": "Online payment is unavailable right now",
   "cart.payDownLead": "Reserve your frames on WhatsApp at these prices and we send you a secure payment link.",
 });
@@ -55,7 +55,7 @@ Object.assign(window.HOE_I18N.es, {
   "cart.shipTo": "Envío al ZIP {zip} · {state}", "cart.shipChange": "Cambiar", "cart.docIs": "Doctor: {name}",
   "cart.needZip": "Agrega el código postal donde enviamos. Las reglas de la receta dependen del estado.",
   "cart.needDoc": "{state} nos pide verificar tu receta con tu doctor de los ojos. Agrega sus datos para continuar.", "cart.fixIt": "Corregir", "cart.needFile": "Tu receta subida ya no está (guardamos los archivos 30 días). Súbela otra vez para continuar.", "cart.needPd": "Agrega tu DP (distancia pupilar) para continuar. Puedes medirla tú misma o tú mismo.",
-  "cart.unavailable": "Un armazón de tu carrito ya no está disponible y se quitó.",
+  "cart.noRx": "Unas gafas de sol de tu carrito son de un solo cristal y no se pueden hacer con receta, así que se quitaron. Puedes agregarlas otra vez sin receta.", "cart.unavailable": "Un armazón de tu carrito ya no está disponible y se quitó.",
   "cart.payDownTitle": "El pago en línea no está disponible ahora mismo",
   "cart.payDownLead": "Aparta tus armazones por WhatsApp a estos precios y te mandamos un enlace de pago seguro.",
 });

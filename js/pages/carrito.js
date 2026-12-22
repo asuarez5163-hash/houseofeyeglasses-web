@@ -202,7 +202,7 @@
         const gone = new Set(data.items.filter(p => p.motivo !== 'precio').map(p => p.sku));
         C.get().items.filter(it => gone.has(it.sku)).forEach(it => C.remove(it.id));
         data.items.filter(p => p.motivo === 'precio').forEach(p => C.get().items.filter(it => it.sku === p.sku).forEach(it => C.update(it.id, { price: Number(p.precio) || it.price, listPrice: 0 })));
-        say(T('cart.unavailable')); render(); return;
+        say(T(data.items.some(p => p.motivo === 'sin_receta') ? 'cart.noRx' : 'cart.unavailable')); render(); return;   // 12/22: one-lens sunglasses take no prescription
       }
       if (err && err.status === 503 && data.error === 'apagado') { cfg = Object.assign({}, cfg, { pagos: false }); render(); showProto(false); return; }
       showProto(true);
