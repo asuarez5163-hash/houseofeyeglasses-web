@@ -24,6 +24,13 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <!-- 12/22 (velocidad en el teléfono, medición de las 4:35: lo principal tardaba 3,5 s; máximo 2,5): la foto de arriba empieza a bajar
+       con la página, antes que las hojas de estilo. Misma lista y mismo tamaño que su <source> AVIF (build.py lo comprueba): el
+       navegador elige el mismo archivo y no baja dos. Las tarjetas que escribe el Central en #cat-grid las vacía el script de debajo de
+       la lista (las pinta js/pages/catalogo.js): con JS sus fotos no se ven nunca, así que no se piden mientras baja la de arriba
+       (sin JS, todo igual). -->
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/foto-sol-retrato-640w.avif 640w, assets/img/foto-sol-retrato-960w.avif 960w, assets/img/foto-sol-retrato.avif 1200w, assets/img/foto-sol-retrato-1920w.avif 1920w, assets/img/foto-sol-retrato@2x.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <style>.js #cat-grid > .fcard[data-g] img { display: none; }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
@@ -171,28 +178,28 @@
         <div class="catp-results">
           <ul class="catp-grid" id="cat-grid" data-n="240" data-reveal="stagger" style="--rv-step:40ms"><li class="fcard" data-id="HOE-S-5278" data-g="women" data-sh="rect" data-mat="acetate" data-p="197">
       <a href="burberry-be4440u-411487-hoe-s-5278.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img src="assets/p/burberry-be4440u-check-blue-hoe-s-5278.webp" alt="Burberry BE4440U · Check Blue" width="800" height="800" decoding="async"></div></figure>
+        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img loading="lazy" src="assets/p/burberry-be4440u-check-blue-hoe-s-5278.webp" alt="Burberry BE4440U · Check Blue" width="800" height="800" decoding="async"></div></figure>
         <div class="fcard-meta"><span class="fcard-name">Burberry BE4440U</span><span class="fcard-price">$197</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-S-5278" class="is-on" style="--c:#2b4a7a"></li><li data-sku="HOE-S-6787" style="--c:#8a8a8a"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-S-7315" data-g="men" data-sh="aviator" data-mat="metal" data-p="185">
       <a href="tom-ford-ft0883-01e-hoe-s-7315.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img src="assets/p/tom-ford-ft0883-shiny-black-hoe-s-7315-hd.webp" alt="Tom Ford FT0883 · Shiny Black" width="1200" height="1200" decoding="async"></div></figure>
+        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img loading="lazy" src="assets/p/tom-ford-ft0883-shiny-black-hoe-s-7315-hd.webp" alt="Tom Ford FT0883 · Shiny Black" width="1200" height="1200" decoding="async"></div></figure>
         <div class="fcard-meta"><span class="fcard-name">Tom Ford FT0883</span><span class="fcard-price">$185</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-S-7315" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-S-7316" style="--c:#5c5e63"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-S-6468" data-g="kids" data-sh="oval" data-mat="metal" data-p="86">
       <a href="bolon-bk7001-b30-hoe-s-6468.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img src="assets/p/bolon-bk7001-gold-hoe-s-6468-hd.webp" alt="Bolon BK7001 · Gold" width="1200" height="1200" decoding="async"></div></figure>
+        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img loading="lazy" src="assets/p/bolon-bk7001-gold-hoe-s-6468-hd.webp" alt="Bolon BK7001 · Gold" width="1200" height="1200" decoding="async"></div></figure>
         <div class="fcard-meta"><span class="fcard-name">Bolon BK7001</span><span class="fcard-price">$86</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-S-6468" class="is-on" style="--c:#b8903f"></li><li data-sku="HOE-S-719" style="--c:#b8903f"></li></ul>
       </a>
     </li>
     <li class="fcard" data-id="HOE-S-1079" data-g="unisex" data-sh="square" data-mat="tr90" data-p="80">
       <a href="carrera-carrera-259-s-080770-hoe-s-1079.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img src="assets/p/carrera-carrera-259-s-black-hoe-s-1079.webp" alt="Carrera 259/S · Black" width="800" height="800" decoding="async"></div></figure>
+        <figure class="fcard-tile paper"><div class="fcard-img" data-ph="2" style="--ph:2"><img loading="lazy" src="assets/p/carrera-carrera-259-s-black-hoe-s-1079.webp" alt="Carrera 259/S · Black" width="800" height="800" decoding="async"></div></figure>
         <div class="fcard-meta"><span class="fcard-name">Carrera 259/S</span><span class="fcard-price">$80</span></div>
         <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-S-1079" class="is-on" style="--c:#1b1917"></li></ul>
       </a>
@@ -2273,7 +2280,7 @@
   <aside class="drawer" id="drawer" aria-label="Menu" data-i18n-aria="menu" tabindex="-1" inert>
     <div class="drawer-head">
       <a class="drawer-brand" href="index.html" aria-label="House of Eyeglasses — Home">
-        <img src="assets/brand/logo-light-360.webp" width="900" height="702" alt="House of Eyeglasses" decoding="async">
+        <img loading="lazy" src="assets/brand/logo-light-360.webp" width="900" height="702" alt="House of Eyeglasses" decoding="async">
       </a>
       <button class="icon-btn close-btn" type="button" data-close="drawer" data-i18n-aria="closeMenu" aria-label="Close menu">
         <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>

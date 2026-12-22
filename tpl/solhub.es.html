@@ -24,6 +24,13 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
+  <!-- 12/22 (velocidad en el teléfono, medición de las 4:35: lo principal tardaba 3,5 s; máximo 2,5): la foto de arriba empieza a bajar
+       con la página, antes que las hojas de estilo. Misma lista y mismo tamaño que su <source> AVIF (build.py lo comprueba): el
+       navegador elige el mismo archivo y no baja dos. Las tarjetas que escribe el Central en #cat-grid las vacía el script de debajo de
+       la lista (las pinta js/pages/catalogo.js): con JS sus fotos no se ven nunca, así que no se piden mientras baja la de arriba
+       (sin JS, todo igual). -->
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/foto-sol-retrato-640w.avif 640w, assets/img/foto-sol-retrato-960w.avif 960w, assets/img/foto-sol-retrato.avif 1200w, assets/img/foto-sol-retrato-1920w.avif 1920w, assets/img/foto-sol-retrato@2x.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <style>.js #cat-grid > .fcard[data-g] img { display: none; }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
@@ -420,7 +427,7 @@
   <aside class="drawer" id="drawer" aria-label="Menú" data-i18n-aria="menu" tabindex="-1" inert>
     <div class="drawer-head">
       <a class="drawer-brand" href="index.es.html" aria-label="House of Eyeglasses — Home">
-        <img src="assets/brand/logo-light-360.webp" width="900" height="702" alt="House of Eyeglasses" decoding="async">
+        <img loading="lazy" src="assets/brand/logo-light-360.webp" width="900" height="702" alt="House of Eyeglasses" decoding="async">
       </a>
       <button class="icon-btn close-btn" type="button" data-close="drawer" data-i18n-aria="closeMenu" aria-label="Cerrar menú">
         <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m5 5 18 18M23 5 5 23"/></svg>
