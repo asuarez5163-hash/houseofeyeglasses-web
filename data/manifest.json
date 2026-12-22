@@ -1,11 +1,11 @@
 {
- "v": "2026-12-22T07:55:55Z",
+ "v": "2026-12-22T13:56:12Z",
  "total": 12400,
  "chunks": {
-  "men": "data/c/men.79c6d8dc.json",
-  "women": "data/c/women.789e66c4.json",
-  "kids": "data/c/kids.0755a057.json",
-  "sun": "data/c/sun.6f24ae93.json"
+  "men": "data/c/men.b9accb7f.json",
+  "women": "data/c/women.f9393ed7.json",
+  "kids": "data/c/kids.5bda6e67.json",
+  "sun": "data/c/sun.6aadc4e4.json"
  },
  "search": "data/s/index.bdcb9222.json",
  "featured": [
