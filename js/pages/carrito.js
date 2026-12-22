@@ -118,6 +118,8 @@
   let cfg;
   const canPay = () => !!(cfg && cfg.pagos);
   const shipping = () => (canPay() ? Number(cfg.envio) || 0 : 0);
+  let why = '';
+  function paintEmptyNote() { const n = $('#cart-empty-cleaned'); if (n) { n.hidden = !(why || C.dropped()); n.textContent = why || T('cart.cleaned'); } }
   function render() {
     const d = C.get();
     const n = d.items.length;
@@ -136,7 +138,7 @@
     $('#cart-pay-note').hidden = !canPay();
     paintShip();
     const cleaned = $('#cart-cleaned'); if (cleaned) { cleaned.hidden = !C.dropped(); cleaned.textContent = T('cart.cleaned'); }
-    const emptyNote = $('#cart-empty-cleaned'); if (emptyNote) { emptyNote.hidden = !C.dropped(); emptyNote.textContent = T('cart.cleaned'); }
+    paintEmptyNote();
     document.title = T('cart.meta');
   }
 
@@ -169,7 +171,8 @@
   }
   const btn = $('#cart-checkout');
   const msgEl = $('#cart-pay-msg');
-  const say = txt => { msgEl.hidden = !txt; msgEl.textContent = txt || ''; };
+  // 12/22: when what was removed was the only thing in the cart, the summary is gone and nobody could read why: the empty cart says it too
+  const say = txt => { why = txt || ''; msgEl.hidden = !why; msgEl.textContent = why; paintEmptyNote(); };
   function busy(on) {
     btn.setAttribute('aria-busy', on ? 'true' : 'false');
     btn.disabled = !!on;
