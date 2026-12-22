@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
  "cambios": [
@@ -12,6 +12,16 @@
    "valor": "#pdp-lx{display:none!important}",
    "nota": "12/22 Armando: la ficha no muestra ningún precio con lentes ni con receta (With single-vision lenses… / With prescription lenses…); la persona configura sus lentes. Quitar también del molde (C-cine producto.js paintLx) en la próxima renovación.",
    "creado": "2026-12-22 15:17"
+  },
+  {
+   "id": "c2",
+   "activo": true,
+   "alcance": "fichas",
+   "tipo": "css",
+   "selector": "head",
+   "valor": ".pdp-price [data-i18n=\"prod.sunIncluded\"],.pdp-price:has([data-i18n=\"prod.sunIncluded\"]) .pdp-price__sep{display:none!important}",
+   "nota": "12/22 Armando: la ficha no ofrece receta. En las de sol se oculta «with its sun lenses · or add your prescription below» (prod.sunIncluded): queda solo el precio. Quitar también del molde (producto.js paintLx / i18n) en la próxima renovación; hasta entonces c2 no se quita.",
+   "creado": "2026-12-22 15:44"
   }
  ]
 }
