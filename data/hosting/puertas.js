@@ -3,7 +3,8 @@
    ?prueba=warby (v1–v5). Pendiente pasarlo al molde de C-cine (catalogo.js, cabecera, portada) en una renovación de noche.
    Arriba, bajo el logo, una fila: Eyeglasses · Sunglasses. En la portada, las dos puertas dentro de la primera pantalla, con los
    dibujos de armazón de la propia web. En la lista: sin la foto grande, el título, una línea y Filters + Women · Men · Kids.
-   12/23: los números de páginas del catálogo → ‹ Page N of 64 › + la rueda del teléfono + «All 64 pages» plegado. */
+   12/23: los números de páginas del catálogo → ‹ Page N of 64 › + la rueda del teléfono (sin «All 64 pages»).
+   12/23: los textos largos de las listas (catálogo, marcas, estilos) plegados bajo su título; el H1 real vuelve a verse. */
 (function () {
   'use strict';
   try {
@@ -87,18 +88,34 @@
       '#drawer .wp-dart{display:block;width:54px;margin:0 0 8px}',
       '#drawer .wp-dart .frame{width:100%;height:auto;--glass:rgba(239,233,223,.14)}',
       '.main-nav a.on{color:var(--gold)}',
-      'html.wp-list .catp-hero__media,html.wp-list .catp-hero__veil,html.wp-list #cat-head .kicker,html.wp-list .catp-count,html.wp-list .catp-sort,html.wp-list #cat-h1,html.wp-list .catp-sub,html.wp-list #cat-cats{display:none!important}',
+      'html.wp-list .catp-hero__media,html.wp-list .catp-hero__veil,html.wp-list #cat-head .kicker,html.wp-list .catp-count,html.wp-list .catp-sort,html.wp-list .catp-sub,html.wp-list #cat-cats{display:none!important}',
       'html.wp-list .catp-hero{min-height:0!important;padding-top:28px!important;padding-bottom:6px!important;background:none!important}',
       'html.wp-list .catp-hero__copy{min-height:0!important;padding-top:0!important;padding-bottom:0!important}',
       '.wp-title{font:300 34px/1.1 var(--font-ui);color:var(--ink);margin:0 0 10px;letter-spacing:0}',
+      // 12/23: the page's real H1 is the visible title again (Google reads it); it was hidden behind a look-alike
+      'html.wp-list #cat-h1{display:block!important;font:300 34px/1.1 var(--font-ui)!important;color:var(--ink)!important;margin:0 0 10px!important;letter-spacing:0!important;text-transform:none!important}',
+      // 12/23: the long texts under the frames (keywords + links for Google) fold under their own title, closed: same words, calmer page
+      'main.catp .tp-row.wp-pleg,main.brandp .tp-row.wp-pleg{display:block!important;padding:0!important;margin:0!important;border:0!important}',
+      '.wp-mas{border-bottom:1px solid rgba(201,163,90,.28)}',
+      '.wp-mas summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}',
+      '.wp-mas summary::-webkit-details-marker{display:none}',
+      '.wp-mas summary h2,.wp-mas summary h3{margin:0!important;padding:0!important;font:300 19px/1.3 var(--font-ui)!important;color:var(--ink)!important;letter-spacing:0!important;text-transform:none!important;max-width:none!important}',
+      '.wp-mas summary svg{flex:none;width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.6;transition:transform .2s ease-out}',
+      '.wp-mas[open] summary svg{transform:rotate(180deg)}',
+      '.wp-mas summary:active h2,.wp-mas summary:active h3{color:var(--gold)!important}',
+      '.wp-mas .tp-txt{padding:0 0 20px;font-size:15.5px!important;line-height:1.65!important;color:var(--ink-2)}',
+      '.wp-mas .tp-txt p{margin:0 0 10px}',
+      '.wp-mas .tp-txt a{background:none!important;border:0!important;color:var(--ink)!important;text-decoration:underline!important;text-decoration-color:rgba(201,163,90,.45)!important;text-decoration-thickness:1px!important;text-underline-offset:3px}',
+      '.wp-mas .tp-txt a::after,.wp-mas .tp-txt a::before{display:none!important}',
+      '.wp-mas summary:focus-visible{outline:1px solid var(--gold);outline-offset:4px}',
       '.wp-sub{font:300 16px/1.5 var(--font-ui);color:var(--ink-2,#cfc9bf);margin:0}',
       'html.wp-list .catp-bar__in{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 18px}',
       '.wp-tabs{display:flex;gap:26px;align-items:center;margin-left:auto}',
       '.wp-tabs a{font:400 13px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2,#cfc9bf);text-decoration:none;padding-bottom:7px;border-bottom:1px solid transparent}',
       '.wp-tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}',
       'html.wp-list .catp-chips{flex-basis:100%;order:3}',
-      // 12/23 (2): the page numbers, compact on the phone — ONE line: ‹ Page 30 of 64 › (tap the middle: the phone's own wheel to jump
-      // to any page), and the 64 numbers folded under «All 64 pages» (closed; still links in the page, so Google keeps finding them).
+      // 12/23 (3): the page numbers, compact on the phone — ONE line: ‹ Page 30 of 64 › (tap the middle: the phone's own wheel to jump
+      // to any page). «All 64 pages» removed; the 64 links stay in the page, unseen, for screen readers and Google.
       '#style-pages.wp-pag{display:block!important;margin-top:30px}',
       '.wp-pag__barra{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,163,90,.32);border-bottom:1px solid rgba(201,163,90,.32)}',
       '.wp-pag__flecha{flex:0 0 auto;width:52px;height:56px;display:inline-flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .12s ease-out}',
@@ -110,19 +127,9 @@
       '.wp-pag__sel svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.6}',
       '.wp-pag__sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none}',
       '.wp-pag__sel:active{opacity:.7}',
-      '.wp-pag__todas{margin-top:2px}',
-      '.wp-pag__todas summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;font:400 12px/1 var(--font-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}',
-      '.wp-pag__todas summary::-webkit-details-marker{display:none}',
-      '.wp-pag__todas summary svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:1.6;transition:transform .2s ease-out}',
-      '.wp-pag__todas[open] summary svg{transform:rotate(180deg)}',
-      '.wp-pag__grid{display:grid;grid-template-columns:repeat(8,1fr);padding:4px 0 10px}',
-      '.wp-pag__grid > a,.wp-pag__grid > span{height:42px;display:flex;align-items:center;justify-content:center;font:300 15px/1 var(--font-ui);color:var(--ink-2);text-decoration:none!important;background:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
-      '.wp-pag__grid > a::after,.wp-pag__grid > a::before{display:none!important}',
-      '.wp-pag__grid > a:active{color:var(--gold)}',
-      '.wp-pag__grid > [aria-current]{color:var(--gold)!important;font-weight:400}',
-      '@media (hover:hover) and (pointer:fine){.wp-pag__flecha:hover{opacity:.7}.wp-pag__sel:hover{color:var(--ink)}.wp-pag__todas summary:hover{color:var(--ink-2)}.wp-pag__grid > a:hover{color:var(--ink)}}',
-      '@media (min-width:861px){.wp-pag__grid{grid-template-columns:repeat(16,1fr)}}',
-      '.wp-pag a:focus-visible,.wp-pag summary:focus-visible,.wp-pag__sel:focus-within{outline:1px solid var(--gold);outline-offset:-4px}'
+      '.wp-pag__ocultas{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
+      '@media (hover:hover) and (pointer:fine){.wp-pag__flecha:hover{opacity:.7}.wp-pag__sel:hover{color:var(--ink)}}',
+      '.wp-pag a:focus-visible,.wp-pag__sel:focus-within{outline:1px solid var(--gold);outline-offset:-4px}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'wp-prueba';
@@ -215,12 +222,12 @@
         hero.style.setProperty('padding-top', Math.max(28, Math.round(over) + 26) + 'px', 'important');
       }
       var txt = document.querySelector('#cat-head .catp-hero__text');
-      if (txt && !document.querySelector('.wp-title')) {
+      if (txt && !document.querySelector('.wp-head')) {
         var h = document.createElement('div');
         h.className = 'wp-head';
-        h.innerHTML = '<p class="wp-title" role="heading" aria-level="2">' + (sunList ? 'Sunglasses' : 'Eyeglasses') + '</p>' +
-          '<p class="wp-sub">' + (sunList ? 'Wear them as they come, or with your prescription.' : 'Frame prices shown. Choose your lenses on each frame.') + '</p>';
-        txt.insertBefore(h, txt.firstChild);
+        h.innerHTML = '<p class="wp-sub">' + (sunList ? 'Wear them as they come, or with your prescription.' : 'Frame prices shown. Choose your lenses on each frame.') + '</p>';
+        var h1 = document.getElementById('cat-h1');
+        if (h1 && h1.parentNode) h1.insertAdjacentElement('afterend', h); else txt.insertBefore(h, txt.firstChild);
       }
       var fil = document.getElementById('cat-filters-btn');
       if (fil && !document.querySelector('.wp-tabs')) {
@@ -260,11 +267,9 @@
         + '<label class="wp-pag__sel"><span>Page <b>' + (i + 1) + '</b> of ' + total + '</span>' + ico('M6 9l6 6 6-6')
         + '<select aria-label="Go to page">' + opciones + '</select></label>'
         + flecha(nums[i + 1], 1);
-      var todas = document.createElement('details'); todas.className = 'wp-pag__todas';
-      todas.innerHTML = '<summary>All ' + total + ' pages' + ico('M6 9l6 6 6-6') + '</summary>';
-      var grid = document.createElement('div'); grid.className = 'wp-pag__grid';
-      nums.forEach(function (e) { grid.appendChild(e); });
-      todas.appendChild(grid);
+      // 12/23: «All 64 pages» quitado (Armando). Los 64 enlaces quedan en la página para lectores de pantalla y para Google, sin verse.
+      var todas = document.createElement('div'); todas.className = 'wp-pag__ocultas';
+      nums.forEach(function (e) { todas.appendChild(e); });
       nav.innerHTML = ''; nav.appendChild(barra); nav.appendChild(todas); nav.classList.add('wp-pag');
       var sel = barra.querySelector('select');
       sel.addEventListener('change', function () { if (sel.value && sel.value !== aqui) location.href = '/' + sel.value.replace(/^\//, ''); });
@@ -278,13 +283,28 @@
         sel.setAttribute('aria-label', t.ir);
         var fl = barra.querySelectorAll('a.wp-pag__flecha');
         [].forEach.call(fl, function (a) { a.setAttribute('aria-label', /M15/.test(a.innerHTML) ? t.ant : t.sig); });
-        todas.querySelector('summary').firstChild.textContent = t.todas.replace('{n}', total);
       };
       rotular();
       document.addEventListener('hoe:lang', rotular);
     }
 
-    function todo() { try { fila(); puertas(); lista(); paginas(); } catch (e) { /* la prueba nunca rompe la página */ } }
+    // 12/23: the long texts of the listing pages (catalog, brands, styles) → closed, under their own title (guides stay as they are)
+    function plegar() {
+      [].forEach.call(document.querySelectorAll('main.catp .tp-row, main.brandp .tp-row'), function (row) {
+        if (row.classList.contains('wp-pleg')) return;
+        var hd = row.querySelector('h2, h3'), tx = row.querySelector('.tp-txt');
+        if (!hd || !tx) return;
+        var d = document.createElement('details'); d.className = 'wp-mas';
+        var sm = document.createElement('summary');
+        sm.appendChild(hd);
+        sm.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+        d.appendChild(sm); d.appendChild(tx);
+        row.insertBefore(d, row.firstChild);
+        row.classList.add('wp-pleg');
+      });
+    }
+
+    function todo() { try { fila(); puertas(); lista(); paginas(); plegar(); } catch (e) { /* la prueba nunca rompe la página */ } }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', todo); else todo();
     window.addEventListener('load', todo);
     // the catalog script may repaint its bar: put the row and the tabs back if they go
