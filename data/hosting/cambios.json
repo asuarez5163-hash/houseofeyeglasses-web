@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
  "cambios": [
@@ -29,9 +29,9 @@
    "alcance": "todas",
    "tipo": "html_final",
    "selector": "head",
-   "valor": "<script src=\"/data/hosting/puertas.js?v=1fe98b74\"></script>",
+   "valor": "<script src=\"/data/hosting/puertas.js?v=de978053\"></script>",
    "nota": "12/23 PUERTAS Eyeglasses · Sunglasses, APROBADAS por Armando («publica la parte que hicimos ayer»): carga data/hosting/puertas.js en todas las páginas (fila bajo el logo, puertas en la portada, listas sin foto grande, números de páginas compactos). Sustituye al cargador de la prueba con cookie. Al p",
-   "creado": "2026-12-23 13:30"
+   "creado": "2026-12-23 13:41"
   }
  ]
 }
