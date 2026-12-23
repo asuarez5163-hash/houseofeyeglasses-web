@@ -37,6 +37,7 @@
 /calvin-klein-ck22538-240-hoe-w-4239.html /calvin-klein-ck22538-317-hoe-m-811.html 301
 /calvin-klein-ck23541-263-hoe-w-790.html /calvin-klein-ck23541-460-hoe-w-791.html 301
 /calvin-klein-ck23547-001-hoe-m-1844.html /calvin-klein-ck23547-240-hoe-m-2328.html 301
+/calvin-klein-ck24503s-059-hoe-s-6996.html /calvin-klein-ck24503s-278-hoe-s-6997.html 301
 /calvin-klein-ck24528lb-001-hoe-m-63.html /calvin-klein-ck24528lb-033-hoe-m-2409.html 301
 /calvin-klein-ck24536s-n-235-hoe-s-1318.html /calvin-klein-ck24536s-n-434-hoe-s-848.html 301
 /calvin-klein-ck25100s-n-071-hoe-s-1320.html /calvin-klein-ck25100s-n-716-hoe-s-1321.html 301
@@ -115,10 +116,8 @@
 /carrera-carrera-8865-0pjp00-hoe-m-2813.html /carrera-carrera-8865-080700-hoe-m-968.html 301
 /carrera-carrera-8887-0r8000-hoe-m-2332.html /carrera-carrera-8887-080700-hoe-m-999.html 301
 /carrera-carrera-8890-0r6000-hoe-m-3460.html /carrera-carrera-8890-0hve00-hoe-m-3244.html 301
-/carrera-carrera-8892-0blx00-hoe-m-164.html /carrera-carrera-8892-0n9p00-hoe-m-951.html 301
 /carrera-carrera-8894-009v00-hoe-m-1908.html /carrera-carrera-8894-00ox00-hoe-m-1828.html 301
 /carrera-carrera-8894-0o6w00-hoe-m-1571.html /carrera-carrera-8894-00ox00-hoe-m-1828.html 301
-/carrera-carrera-8897-0kb700-hoe-m-3080.html /carrera-carrera-8897-008600-hoe-m-1006.html 301
 /celine-cl40197u-39a-hoe-s-6015.html /celine-cl40197u-92a-hoe-s-6004.html 301
 /charriol-pc71044-c01-hoe-w-852.html /charriol-pc71044-c02-hoe-m-2870.html 301
 /charriol-pc71044-c03-hoe-m-2869.html /charriol-pc71044-c02-hoe-m-2870.html 301
@@ -149,7 +148,6 @@
 /dior-diorsignature-m1u-20b0-hoe-s-6035.html /dior-diorsignature-m1u-40f1-hoe-s-15.html 301
 /dior-missdior-s1f-55a0-hoe-s-569.html /dior-missdior-s1f-35a0-hoe-s-5571.html 301
 /draper-james-dj7022-001-hoe-s-4161.html /draper-james-dj7022-272-hoe-s-3653.html 301
-/elasta-e-3127-0r0z00-hoe-m-3361.html /elasta-e-3127-0hwj00-hoe-m-3360.html 301
 /elasta-e-3132-0cbl00-hoe-m-2977.html /elasta-e-3132-07c500-hoe-m-404.html 301
 /elasta-e-7249-04in00-hoe-m-3358.html /elasta-e-7249-0284-00-hoe-m-1730.html 301
 /emilio-pucci-ep0211-66v-hoe-s-2936.html /emilio-pucci-ep0211-01b-hoe-s-2935.html 301
@@ -197,6 +195,7 @@
 /gucci-gg0859oj-001-hoe-w-2883.html /gucci-gg0859oj-002-hoe-w-2812.html 301
 /gucci-gg0923o-002-hoe-w-2886.html /gucci-gg0923o-001-hoe-w-2803.html 301
 /gucci-gg0926s-001-hoe-s-931.html /gucci-gg0926s-002-hoe-s-4850.html 301
+/gucci-gg0956s-001-hoe-s-932.html /gucci-gg0956s-003-hoe-s-485.html 301
 /gucci-gg0956s-010-hoe-s-990.html /gucci-gg0956s-003-hoe-s-485.html 301
 /gucci-gg1075o-002-hoe-w-2714.html /gucci-gg1075o-003-hoe-w-560.html 301
 /gucci-gg1084s-005-hoe-s-2438.html /gucci-gg1084s-001-hoe-s-941.html 301
@@ -208,8 +207,6 @@
 /gucci-gg1332o-004-hoe-m-192.html /gucci-gg1332o-005-hoe-m-231.html 301
 /gucci-gg1340o-002-hoe-w-1723.html /gucci-gg1340o-008-hoe-w-1726.html 301
 /gucci-gg1424o-011-hoe-w-253.html /gucci-gg1424o-007-hoe-w-1992.html 301
-/gucci-gg1504o-003-hoe-m-236.html /gucci-gg1504o-001-hoe-m-235.html 301
-/gucci-gg1504o-004-hoe-m-237.html /gucci-gg1504o-001-hoe-m-235.html 301
 /gucci-gg1650s-005-hoe-s-6344.html /gucci-gg1650s-007-hoe-s-4929.html 301
 /gucci-gg1677s-002-hoe-s-5478.html /gucci-gg1677s-005-hoe-s-2480.html 301
 /gucci-gg1677s-003-hoe-s-4937.html /gucci-gg1677s-005-hoe-s-2480.html 301
@@ -218,6 +215,7 @@
 /gucci-gg1981s-004-hoe-s-5989.html /gucci-gg1981s-007-hoe-s-989.html 301
 /gucci-gg1987o-001-hoe-m-2372.html /gucci-gg1987o-002-hoe-m-2391.html 301
 /gucci-gg2002oj-002-hoe-w-2124.html /gucci-gg2002oj-001-hoe-w-2207.html 301
+/gucci-gg2025s-004-hoe-s-994.html /gucci-gg2025s-001-hoe-s-495.html 301
 /gucci-gg2050s-002-hoe-s-985.html /gucci-gg2050s-003-hoe-s-986.html 301
 /gucci-gg2052s-002-hoe-s-6684.html /gucci-gg2052s-011-hoe-s-5495.html 301
 /gucci-gg2052s-010-hoe-s-3995.html /gucci-gg2052s-011-hoe-s-5495.html 301
@@ -315,7 +313,6 @@
 /hugo-boss-boss-1531-s-0ddbpr-hoe-s-3160.html /hugo-boss-boss-1531-s-00009o-hoe-s-659.html 301
 /hugo-boss-boss-1532-s-0000uq-hoe-s-2056.html /hugo-boss-boss-1532-s-0ddbpr-hoe-s-660.html 301
 /hugo-boss-boss-1536-f-s-0r80m9-hoe-s-1579.html /hugo-boss-boss-1536-f-s-0v81ir-hoe-s-3616.html 301
-/hugo-boss-boss-1546-058100-hoe-k-66.html /hugo-boss-boss-1546-08yw00-hoe-k-12.html 301
 /hugo-boss-boss-1577-009v00-hoe-m-2982.html /hugo-boss-boss-1577-0pjp00-hoe-m-974.html 301
 /hugo-boss-boss-1578-080700-hoe-m-3020.html /hugo-boss-boss-1578-0pjp00-hoe-m-2113.html 301
 /hugo-boss-boss-1602-us-080700-hoe-m-2978.html /hugo-boss-boss-1602-us-0pjp00-hoe-m-1642.html 301
@@ -353,7 +350,6 @@
 /karl-lagerfeld-kl6143s-662-hoe-s-6807.html /karl-lagerfeld-kl6143s-246-hoe-s-6630.html 301
 /karl-lagerfeld-kl6196-212-hoe-m-2925.html /karl-lagerfeld-kl6196-422-hoe-m-2926.html 301
 /kate-spade-adelle-008600-hoe-w-3790.html /kate-spade-adelle-0kb700-hoe-m-1375.html 301
-/kate-spade-alessandria-080700-hoe-w-3717.html /kate-spade-alessandria-0kb700-hoe-w-2584.html 301
 /kate-spade-aubriella-g-s-0hwj9o-hoe-s-140.html /kate-spade-aubriella-g-s-01ed9o-hoe-s-682.html 301
 /kate-spade-bexley-g-s-0807wj-hoe-s-38.html /kate-spade-bexley-g-s-0s379o-hoe-s-39.html 301
 /kate-spade-brieana-009q00-hoe-w-3778.html /kate-spade-brieana-009q00-hoe-w-2516.html 301
@@ -482,9 +478,6 @@
 /max-mara-mm5111-052-hoe-w-1711.html /max-mara-mm5111-001-hoe-w-2129.html 301
 /max-mara-mm5111-066-hoe-w-1747.html /max-mara-mm5111-001-hoe-w-2129.html 301
 /max-mara-mm5112-081-hoe-w-3423.html /max-mara-mm5112-053-hoe-w-375.html 301
-/max-mara-mm5117-001-hoe-m-1600.html /max-mara-mm5117-066-hoe-w-1712.html 301
-/max-mara-mm5117-098-hoe-w-4657.html /max-mara-mm5117-066-hoe-w-1712.html 301
-/max-mara-mm5128-052-hoe-w-16.html /max-mara-mm5128-001-hoe-w-2375.html 301
 /max-mara-mm5129-052-hoe-w-17.html /max-mara-mm5129-001-hoe-w-2468.html 301
 /max-mara-mm5132-066-hoe-w-1796.html /max-mara-mm5132-001-hoe-w-387.html 301
 /max-mara-mm5134-052-hoe-w-22.html /max-mara-mm5134-001-hoe-w-20.html 301
@@ -500,8 +493,9 @@
 /mcm-mw0011-45f-hoe-s-7040.html /mcm-mw0011-20v-hoe-s-7224.html 301
 /mcm-mw0029-48n-hoe-s-437.html /mcm-mw0029-92v-hoe-s-438.html 301
 /mcm-mw0042-57e-hoe-s-471.html /mcm-mw0042-20v-hoe-s-470.html 301
+/mcm-mw5005-069-hoe-w-2068.html /mcm-mw5005-001-hoe-w-31.html 301
 /mcm-mw5006-056-hoe-m-3403.html /mcm-mw5006-045-hoe-m-1662.html 301
-/mcm-mw5007-032-hoe-m-1394.html /mcm-mw5007-005-hoe-m-450.html 301
+/mcm-mw5007-032-hoe-m-1394.html /mcm-mw5007-014-hoe-m-556.html 301
 /mcm-mw5008-d-072-hoe-w-145.html /mcm-mw5008-d-001-hoe-w-32.html 301
 /mcm-mw5009-d-020-hoe-w-2058.html /mcm-mw5009-d-001-hoe-w-518.html 301
 /mcm-mw5021-h-001-hoe-m-1784.html /mcm-mw5021-h-032-hoe-m-1775.html 301
@@ -542,6 +536,7 @@
 /off-white-oeri016-arthur-6455-hoe-s-4182.html /off-white-oeri016-arthur-5907-hoe-s-3321.html 301
 /off-white-oeri13m-miami-7652-hoe-s-6178.html /off-white-oeri13m-miami-7662-hoe-s-6143.html 301
 /off-white-oerj054-style-54-6000-hoe-m-3650.html /off-white-oerj054-style-54-4500-hoe-m-529.html 301
+/palm-angels-palm-1407-hoe-s-4582.html /palm-angels-palm-6407-hoe-s-4581.html 301
 /palm-angels-peri048-auberry-0107-hoe-s-4583.html /palm-angels-peri048-auberry-2007-hoe-s-3659.html 301
 /palm-angels-peri062s-tockton-1764-hoe-s-4594.html /palm-angels-peri062s-tockton-1007-hoe-s-3663.html 301
 /polaroid-core-pld-4159-g-s-x-06lbm9-hoe-s-4135.html /polaroid-core-pld-4159-g-s-x-0003uc-hoe-s-4134.html 301
@@ -551,7 +546,6 @@
 /polaroid-core-pld-d511-008600-hoe-w-4007.html /polaroid-core-pld-d511-08cq00-hoe-w-783.html 301
 /police-vplm07-0ag9-hoe-w-2579.html /police-vplm07-0p82-hoe-w-2485.html 301
 /prada-pr-26zs-20d50q-hoe-s-261.html /prada-pr-26zs-20f80q-hoe-s-260.html 301
-/prada-prb01v-19z1o1-hoe-w-3235.html /prada-prb01v-16k1o1-hoe-w-3224.html 301
 /prive-revaux-call-back-s-0086sp-hoe-s-3763.html /prive-revaux-call-back-s-0807m9-hoe-s-3764.html 301
 /prive-revaux-purr-s-02bsm9-hoe-s-4647.html /prive-revaux-purr-s-0s910f-hoe-s-3760.html 301
 /pure-p-5024-n-719-hoe-w-2612.html /pure-p-5024-n-040-hoe-w-2658.html 301
@@ -637,6 +631,7 @@
 /salvatore-ferragamo-sf2795ra-780-hoe-w-3695.html /salvatore-ferragamo-sf2795ra-274-hoe-w-3694.html 301
 /salvatore-ferragamo-sf2846scp-219-hoe-s-5413.html /salvatore-ferragamo-sf2846scp-001-hoe-s-3414.html 301
 /salvatore-ferragamo-sf2870s-214-hoe-s-3375.html /salvatore-ferragamo-sf2870s-001-hoe-s-4226.html 301
+/salvatore-ferragamo-sf2970-001-hoe-w-3577.html /salvatore-ferragamo-sf2970-414-hoe-w-1325.html 301
 /salvatore-ferragamo-sf2972-601-hoe-w-308.html /salvatore-ferragamo-sf2972-414-hoe-w-9.html 301
 /salvatore-ferragamo-sf2973-414-hoe-w-3700.html /salvatore-ferragamo-sf2973-001-hoe-w-306.html 301
 /salvatore-ferragamo-sf2973-600-hoe-w-3575.html /salvatore-ferragamo-sf2973-001-hoe-w-306.html 301
@@ -648,6 +643,7 @@
 /salvatore-ferragamo-sf2991-240-hoe-w-1068.html /salvatore-ferragamo-sf2991-600-hoe-w-3701.html 301
 /salvatore-ferragamo-sf2991-414-hoe-w-3586.html /salvatore-ferragamo-sf2991-600-hoe-w-3701.html 301
 /salvatore-ferragamo-sf299s-041-hoe-s-1878.html /salvatore-ferragamo-sf299s-688-hoe-s-3384.html 301
+/salvatore-ferragamo-sf3007-001-hoe-m-907.html /salvatore-ferragamo-sf3007-001-hoe-m-3563.html 301
 /salvatore-ferragamo-sf3007-242-hoe-m-926.html /salvatore-ferragamo-sf3007-242-hoe-m-2172.html 301
 /salvatore-ferragamo-sf3007-317-hoe-m-137.html /salvatore-ferragamo-sf3007-317-hoe-m-1429.html 301
 /salvatore-ferragamo-sf3007-432-hoe-m-908.html /salvatore-ferragamo-sf3007-432-hoe-m-1746.html 301
@@ -680,7 +676,6 @@
 /tom-ford-ft0779-52n-hoe-s-3873.html /tom-ford-ft0779-48b-hoe-s-3872.html 301
 /tom-ford-ft0839-52f-hoe-s-3882.html /tom-ford-ft0839-01b-hoe-s-3881.html 301
 /tom-ford-ft1008-52f-hoe-s-4329.html /tom-ford-ft1008-01b-hoe-s-897.html 301
-/tom-ford-ft1066-02l-hoe-s-3924.html /tom-ford-ft1066-01b-hoe-s-3923.html 301
 /tom-ford-ft1111-92p-hoe-s-4390.html /tom-ford-ft1111-01c-hoe-s-7304.html 301
 /tom-ford-ft1319-30f-hoe-s-4819.html /tom-ford-ft1319-28b-hoe-s-4439.html 301
 /tom-ford-ft5040-b-001-hoe-m-2890.html /tom-ford-ft5040-b-052-hoe-m-594.html 301
@@ -916,7 +911,6 @@
 /mens-black-glasses-8.html /mens-black-glasses.html 301
 /mens-black-glasses-9.html /mens-black-glasses.html 301
 /mens-clear-glasses-2.html /mens-clear-glasses.html 301
-/mens-half-rim-glasses-2.html /mens-half-rim-glasses.html 301
 /mens-oval-glasses-2.html /mens-oval-glasses.html 301
 /mens-rectangle-glasses-10.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-11.html /mens-rectangle-glasses.html 301
