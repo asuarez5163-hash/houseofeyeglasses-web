@@ -268,6 +268,20 @@
       nav.innerHTML = ''; nav.appendChild(barra); nav.appendChild(todas); nav.classList.add('wp-pag');
       var sel = barra.querySelector('select');
       sel.addEventListener('change', function () { if (sel.value && sel.value !== aqui) location.href = '/' + sel.value.replace(/^\//, ''); });
+      // 12/23: in the language the page is in (the site switches EN/ES on the same page and says so with «hoe:lang»)
+      var TX = { en: { p: 'Page', de: 'of', todas: 'All {n} pages', ant: 'Previous page', sig: 'Next page', ir: 'Go to page' },
+                 es: { p: 'Página', de: 'de', todas: 'Las {n} páginas', ant: 'Página anterior', sig: 'Página siguiente', ir: 'Ir a la página' } };
+      var rotular = function () {
+        var l = (window.hoeLang ? window.hoeLang() : document.documentElement.lang) === 'es' ? 'es' : 'en', t = TX[l];
+        barra.querySelector('.wp-pag__sel span').innerHTML = t.p + ' <b>' + (i + 1) + '</b> ' + t.de + ' ' + total;
+        [].forEach.call(sel.options, function (o, k) { o.textContent = t.p + ' ' + (k + 1) + ' ' + t.de + ' ' + total; });
+        sel.setAttribute('aria-label', t.ir);
+        var fl = barra.querySelectorAll('a.wp-pag__flecha');
+        [].forEach.call(fl, function (a) { a.setAttribute('aria-label', /M15/.test(a.innerHTML) ? t.ant : t.sig); });
+        todas.querySelector('summary').firstChild.textContent = t.todas.replace('{n}', total);
+      };
+      rotular();
+      document.addEventListener('hoe:lang', rotular);
     }
 
     function todo() { try { fila(); puertas(); lista(); paginas(); } catch (e) { /* la prueba nunca rompe la página */ } }
