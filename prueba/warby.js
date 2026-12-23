@@ -1,8 +1,9 @@
-/* Prueba «como Warby Parker» (12/22, Mando). SOLO se carga en el teléfono de quien abrió houseofeyeglasses.com/?prueba=warby
-   (cookie hoe_prueba, 30 días); los clientes no la ven. Se apaga con ?prueba=no. No está aprobada: es para que Armando la pruebe.
-   Arriba, bajo el logo, una fila fija: Eyeglasses · Sunglasses. En la lista: sin la foto grande, el título, una línea y
-   Filters + Women · Men · Kids en una fila. La ficha queda como está.
-   12/22 (3): en la portada, las dos puertas DENTRO de la primera pantalla, bajo el título, con los dibujos de armazón de la propia web. */
+/* Puertas Eyeglasses · Sunglasses (12/23, Mando — APROBADO por Armando: «publica la parte que hicimos ayer… me gustó cómo se ve»).
+   Lo carga en TODAS las páginas la regla de cambios comunes (lib/optica/cambios_comunes, «head» al final). Probado antes como
+   ?prueba=warby (v1–v5). Pendiente pasarlo al molde de C-cine (catalogo.js, cabecera, portada) en una renovación de noche.
+   Arriba, bajo el logo, una fila: Eyeglasses · Sunglasses. En la portada, las dos puertas dentro de la primera pantalla, con los
+   dibujos de armazón de la propia web. En la lista: sin la foto grande, el título, una línea y Filters + Women · Men · Kids.
+   12/23: los números de páginas del catálogo → ‹ Page N of 64 › + la rueda del teléfono + «All 64 pages» plegado. */
 (function () {
   'use strict';
   try {
@@ -96,22 +97,32 @@
       '.wp-tabs a{font:400 13px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2,#cfc9bf);text-decoration:none;padding-bottom:7px;border-bottom:1px solid transparent}',
       '.wp-tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}',
       'html.wp-list .catp-chips{flex-basis:100%;order:3}',
-      // 12/23: the 64 page numbers were a pile of 8 rows on the phone — now ONE row you slide with the finger, the page you are on in
-      // the middle and in gold, an arrow at each end to go one back / one forward. Every link stays in the page (Google still sees all 64).
-      '#style-pages.wp-pag{display:block!important;margin-top:34px}',
-      '.wp-pag__top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 10px}',
-      '.wp-pag__n{font:300 14px/1 var(--font-ui);letter-spacing:.04em;color:var(--ink-2)}',
-      '.wp-pag__fila{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(201,163,90,.28);border-bottom:1px solid rgba(201,163,90,.28)}',
-      '.wp-pag__rio{position:relative;flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}',
-      '.wp-pag__rio::-webkit-scrollbar{display:none}',
-      '.wp-pag__rio > a,.wp-pag__rio > span{flex:0 0 auto;min-width:46px;height:52px;display:inline-flex;align-items:center;justify-content:center;scroll-snap-align:center;font:400 17px/1 var(--font-ui);color:var(--ink-2);text-decoration:none!important;background:none!important;border:0;-webkit-tap-highlight-color:transparent}',
-      '.wp-pag__rio > a::after,.wp-pag__rio > a::before{display:none!important}',
-      '.wp-pag__rio > a:hover,.wp-pag__rio > a:active{color:var(--ink)}',
-      '.wp-pag__rio > [aria-current]{color:var(--gold)!important;font-size:20px;box-shadow:inset 0 -2px 0 var(--gold)}',
-      '.wp-pag__flecha{flex:0 0 auto;width:46px;height:52px;display:inline-flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;-webkit-tap-highlight-color:transparent}',
-      '.wp-pag__flecha svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}',
-      'span.wp-pag__flecha{opacity:.28}',
-      '.wp-pag a:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}'
+      // 12/23 (2): the page numbers, compact on the phone — ONE line: ‹ Page 30 of 64 › (tap the middle: the phone's own wheel to jump
+      // to any page), and the 64 numbers folded under «All 64 pages» (closed; still links in the page, so Google keeps finding them).
+      '#style-pages.wp-pag{display:block!important;margin-top:30px}',
+      '.wp-pag__barra{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,163,90,.32);border-bottom:1px solid rgba(201,163,90,.32)}',
+      '.wp-pag__flecha{flex:0 0 auto;width:52px;height:56px;display:inline-flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .12s ease-out}',
+      '.wp-pag__flecha svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}',
+      'a.wp-pag__flecha:active{opacity:.55}',
+      'span.wp-pag__flecha{opacity:.25}',
+      '.wp-pag__sel{position:relative;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 6px;font:300 17px/1 var(--font-ui);letter-spacing:.02em;color:var(--ink-2);-webkit-tap-highlight-color:transparent}',
+      '.wp-pag__sel b{font-weight:400;color:var(--gold)}',
+      '.wp-pag__sel svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.6}',
+      '.wp-pag__sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;background:none}',
+      '.wp-pag__sel:active{opacity:.7}',
+      '.wp-pag__todas{margin-top:2px}',
+      '.wp-pag__todas summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;font:400 12px/1 var(--font-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}',
+      '.wp-pag__todas summary::-webkit-details-marker{display:none}',
+      '.wp-pag__todas summary svg{width:12px;height:12px;stroke:var(--gold);fill:none;stroke-width:1.6;transition:transform .2s ease-out}',
+      '.wp-pag__todas[open] summary svg{transform:rotate(180deg)}',
+      '.wp-pag__grid{display:grid;grid-template-columns:repeat(8,1fr);padding:4px 0 10px}',
+      '.wp-pag__grid > a,.wp-pag__grid > span{height:42px;display:flex;align-items:center;justify-content:center;font:300 15px/1 var(--font-ui);color:var(--ink-2);text-decoration:none!important;background:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
+      '.wp-pag__grid > a::after,.wp-pag__grid > a::before{display:none!important}',
+      '.wp-pag__grid > a:active{color:var(--gold)}',
+      '.wp-pag__grid > [aria-current]{color:var(--gold)!important;font-weight:400}',
+      '@media (hover:hover) and (pointer:fine){.wp-pag__flecha:hover{opacity:.7}.wp-pag__sel:hover{color:var(--ink)}.wp-pag__todas summary:hover{color:var(--ink-2)}.wp-pag__grid > a:hover{color:var(--ink)}}',
+      '@media (min-width:861px){.wp-pag__grid{grid-template-columns:repeat(16,1fr)}}',
+      '.wp-pag a:focus-visible,.wp-pag summary:focus-visible,.wp-pag__sel:focus-within{outline:1px solid var(--gold);outline-offset:-4px}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'wp-prueba';
@@ -226,33 +237,51 @@
       }
     }
 
-    // 12/23: the page numbers at the end of the catalog → one row that slides, with the page you are on centered
+    // 12/23 (2): the page numbers at the end of the catalog → ‹ Page N of 64 › + the phone's wheel + «All 64 pages» folded
     function paginas() {
       var nav = document.getElementById('style-pages');
       if (!nav || nav.classList.contains('wp-pag')) return;
       var nums = [].slice.call(nav.children).filter(function (e) { return /^\d+$/.test((e.textContent || '').trim()); });
       if (nums.length < 3) return;
       var cur = nums.filter(function (e) { return e.hasAttribute('aria-current'); })[0] || nums[0];
-      var i = nums.indexOf(cur), total = nums.length;
+      var i = nums.indexOf(cur), total = nums.length, aqui = location.pathname.replace(/^\//, '') || 'catalogo.html';
+      var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
       var flecha = function (el, dir) {
-        var svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
-        var lbl = dir < 0 ? 'Previous page' : 'Next page';
+        var svg = ico(dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'), lbl = dir < 0 ? 'Previous page' : 'Next page';
         return el && el.getAttribute('href') ? '<a class="wp-pag__flecha" href="' + el.getAttribute('href') + '" aria-label="' + lbl + '">' + svg + '</a>'
                                                : '<span class="wp-pag__flecha" aria-hidden="true">' + svg + '</span>';
       };
-      var kicker = nav.querySelector('.kicker');
-      var top = document.createElement('div'); top.className = 'wp-pag__top';
-      if (kicker) top.appendChild(kicker);
-      var n = document.createElement('span'); n.className = 'wp-pag__n'; n.textContent = 'Page ' + (i + 1) + ' of ' + total; top.appendChild(n);
-      var fila = document.createElement('div'); fila.className = 'wp-pag__fila';
-      var rio = document.createElement('div'); rio.className = 'wp-pag__rio';
-      nums.forEach(function (e) { rio.appendChild(e); });
-      fila.insertAdjacentHTML('beforeend', flecha(nums[i - 1], -1));
-      fila.appendChild(rio);
-      fila.insertAdjacentHTML('beforeend', flecha(nums[i + 1], 1));
-      nav.innerHTML = ''; nav.appendChild(top); nav.appendChild(fila); nav.classList.add('wp-pag');
-      var centrar = function () { rio.style.scrollBehavior = 'auto'; rio.scrollLeft = cur.offsetLeft - rio.clientWidth / 2 + cur.offsetWidth / 2; rio.style.scrollBehavior = ''; };
-      centrar(); requestAnimationFrame(centrar);
+      var opciones = nums.map(function (e, k) {
+        var href = e.getAttribute('href') || aqui;
+        return '<option value="' + href + '"' + (k === i ? ' selected' : '') + '>Page ' + (k + 1) + ' of ' + total + '</option>';
+      }).join('');
+      var barra = document.createElement('div'); barra.className = 'wp-pag__barra';
+      barra.innerHTML = flecha(nums[i - 1], -1)
+        + '<label class="wp-pag__sel"><span>Page <b>' + (i + 1) + '</b> of ' + total + '</span>' + ico('M6 9l6 6 6-6')
+        + '<select aria-label="Go to page">' + opciones + '</select></label>'
+        + flecha(nums[i + 1], 1);
+      var todas = document.createElement('details'); todas.className = 'wp-pag__todas';
+      todas.innerHTML = '<summary>All ' + total + ' pages' + ico('M6 9l6 6 6-6') + '</summary>';
+      var grid = document.createElement('div'); grid.className = 'wp-pag__grid';
+      nums.forEach(function (e) { grid.appendChild(e); });
+      todas.appendChild(grid);
+      nav.innerHTML = ''; nav.appendChild(barra); nav.appendChild(todas); nav.classList.add('wp-pag');
+      var sel = barra.querySelector('select');
+      sel.addEventListener('change', function () { if (sel.value && sel.value !== aqui) location.href = '/' + sel.value.replace(/^\//, ''); });
+      // 12/23: in the language the page is in (the site switches EN/ES on the same page and says so with «hoe:lang»)
+      var TX = { en: { p: 'Page', de: 'of', todas: 'All {n} pages', ant: 'Previous page', sig: 'Next page', ir: 'Go to page' },
+                 es: { p: 'Página', de: 'de', todas: 'Las {n} páginas', ant: 'Página anterior', sig: 'Página siguiente', ir: 'Ir a la página' } };
+      var rotular = function () {
+        var l = (window.hoeLang ? window.hoeLang() : document.documentElement.lang) === 'es' ? 'es' : 'en', t = TX[l];
+        barra.querySelector('.wp-pag__sel span').innerHTML = t.p + ' <b>' + (i + 1) + '</b> ' + t.de + ' ' + total;
+        [].forEach.call(sel.options, function (o, k) { o.textContent = t.p + ' ' + (k + 1) + ' ' + t.de + ' ' + total; });
+        sel.setAttribute('aria-label', t.ir);
+        var fl = barra.querySelectorAll('a.wp-pag__flecha');
+        [].forEach.call(fl, function (a) { a.setAttribute('aria-label', /M15/.test(a.innerHTML) ? t.ant : t.sig); });
+        todas.querySelector('summary').firstChild.textContent = t.todas.replace('{n}', total);
+      };
+      rotular();
+      document.addEventListener('hoe:lang', rotular);
     }
 
     function todo() { try { fila(); puertas(); lista(); paginas(); } catch (e) { /* la prueba nunca rompe la página */ } }
