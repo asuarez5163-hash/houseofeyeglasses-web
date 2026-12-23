@@ -95,7 +95,23 @@
       '.wp-tabs{display:flex;gap:26px;align-items:center;margin-left:auto}',
       '.wp-tabs a{font:400 13px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2,#cfc9bf);text-decoration:none;padding-bottom:7px;border-bottom:1px solid transparent}',
       '.wp-tabs a.on{color:var(--gold);border-bottom-color:var(--gold)}',
-      'html.wp-list .catp-chips{flex-basis:100%;order:3}'
+      'html.wp-list .catp-chips{flex-basis:100%;order:3}',
+      // 12/23: the 64 page numbers were a pile of 8 rows on the phone — now ONE row you slide with the finger, the page you are on in
+      // the middle and in gold, an arrow at each end to go one back / one forward. Every link stays in the page (Google still sees all 64).
+      '#style-pages.wp-pag{display:block!important;margin-top:34px}',
+      '.wp-pag__top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 10px}',
+      '.wp-pag__n{font:300 14px/1 var(--font-ui);letter-spacing:.04em;color:var(--ink-2)}',
+      '.wp-pag__fila{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(201,163,90,.28);border-bottom:1px solid rgba(201,163,90,.28)}',
+      '.wp-pag__rio{position:relative;flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}',
+      '.wp-pag__rio::-webkit-scrollbar{display:none}',
+      '.wp-pag__rio > a,.wp-pag__rio > span{flex:0 0 auto;min-width:46px;height:52px;display:inline-flex;align-items:center;justify-content:center;scroll-snap-align:center;font:400 17px/1 var(--font-ui);color:var(--ink-2);text-decoration:none!important;background:none!important;border:0;-webkit-tap-highlight-color:transparent}',
+      '.wp-pag__rio > a::after,.wp-pag__rio > a::before{display:none!important}',
+      '.wp-pag__rio > a:hover,.wp-pag__rio > a:active{color:var(--ink)}',
+      '.wp-pag__rio > [aria-current]{color:var(--gold)!important;font-size:20px;box-shadow:inset 0 -2px 0 var(--gold)}',
+      '.wp-pag__flecha{flex:0 0 auto;width:46px;height:52px;display:inline-flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;-webkit-tap-highlight-color:transparent}',
+      '.wp-pag__flecha svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}',
+      'span.wp-pag__flecha{opacity:.28}',
+      '.wp-pag a:focus-visible{outline:1px solid var(--gold);outline-offset:-4px}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'wp-prueba';
@@ -210,7 +226,36 @@
       }
     }
 
-    function todo() { try { fila(); puertas(); lista(); } catch (e) { /* la prueba nunca rompe la página */ } }
+    // 12/23: the page numbers at the end of the catalog → one row that slides, with the page you are on centered
+    function paginas() {
+      var nav = document.getElementById('style-pages');
+      if (!nav || nav.classList.contains('wp-pag')) return;
+      var nums = [].slice.call(nav.children).filter(function (e) { return /^\d+$/.test((e.textContent || '').trim()); });
+      if (nums.length < 3) return;
+      var cur = nums.filter(function (e) { return e.hasAttribute('aria-current'); })[0] || nums[0];
+      var i = nums.indexOf(cur), total = nums.length;
+      var flecha = function (el, dir) {
+        var svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+        var lbl = dir < 0 ? 'Previous page' : 'Next page';
+        return el && el.getAttribute('href') ? '<a class="wp-pag__flecha" href="' + el.getAttribute('href') + '" aria-label="' + lbl + '">' + svg + '</a>'
+                                               : '<span class="wp-pag__flecha" aria-hidden="true">' + svg + '</span>';
+      };
+      var kicker = nav.querySelector('.kicker');
+      var top = document.createElement('div'); top.className = 'wp-pag__top';
+      if (kicker) top.appendChild(kicker);
+      var n = document.createElement('span'); n.className = 'wp-pag__n'; n.textContent = 'Page ' + (i + 1) + ' of ' + total; top.appendChild(n);
+      var fila = document.createElement('div'); fila.className = 'wp-pag__fila';
+      var rio = document.createElement('div'); rio.className = 'wp-pag__rio';
+      nums.forEach(function (e) { rio.appendChild(e); });
+      fila.insertAdjacentHTML('beforeend', flecha(nums[i - 1], -1));
+      fila.appendChild(rio);
+      fila.insertAdjacentHTML('beforeend', flecha(nums[i + 1], 1));
+      nav.innerHTML = ''; nav.appendChild(top); nav.appendChild(fila); nav.classList.add('wp-pag');
+      var centrar = function () { rio.style.scrollBehavior = 'auto'; rio.scrollLeft = cur.offsetLeft - rio.clientWidth / 2 + cur.offsetWidth / 2; rio.style.scrollBehavior = ''; };
+      centrar(); requestAnimationFrame(centrar);
+    }
+
+    function todo() { try { fila(); puertas(); lista(); paginas(); } catch (e) { /* la prueba nunca rompe la página */ } }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', todo); else todo();
     window.addEventListener('load', todo);
     // the catalog script may repaint its bar: put the row and the tabs back if they go
