@@ -1,6 +1,7 @@
 {
- "version": 12,
+ "version": 13,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
+ "publicado": "2026-12-23T21:52:19Z",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
  "cambios": [
   {
