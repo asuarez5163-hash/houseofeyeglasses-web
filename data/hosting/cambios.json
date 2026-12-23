@@ -1,7 +1,7 @@
 {
- "version": 13,
+ "version": 14,
  "fichas": "^/(?:[a-z0-9]+-)*hoe-([mwks])-(\\d+)\\.html$",
- "publicado": "2026-12-23T21:52:19Z",
+ "publicado": "2026-12-23T23:20:41Z",
  "nota": "Lo escribe el Central (lib/optica/cambios_comunes) al publicar: NO editar a mano.",
  "cambios": [
   {
@@ -30,8 +30,8 @@
    "alcance": "todas",
    "tipo": "html_final",
    "selector": "head",
-   "valor": "<script src=\"/data/hosting/puertas.js?v=de978053\"></script>",
-   "nota": "12/23 PUERTAS Eyeglasses · Sunglasses, APROBADAS por Armando («publica la parte que hicimos ayer»): carga data/hosting/puertas.js en todas las páginas (fila bajo el logo, puertas en la portada, listas sin foto grande, números de páginas compactos). Sustituye al cargador de la prueba con cookie. Al p",
+   "valor": "<script src=\"/data/hosting/puertas.js\"></script>",
+   "nota": "12/23 PUERTAS Eyeglasses · Sunglasses en todas las páginas. DIRECCIÓN FIJA desde la noche del 12/23 («sí»): retocarlas = subir solo data/hosting/puertas.js (~/mando/prueba-warby/publicar_puertas.py); llega en ≤5 min y NO cambia las fichas. Al pasarlas al molde de C-cine, quitar esta regla.",
    "creado": "2026-12-23 13:41"
   }
  ]
