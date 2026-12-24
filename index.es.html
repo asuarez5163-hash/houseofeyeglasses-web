@@ -146,6 +146,37 @@
       .wp-draw .frame .glare,.wp-draw .frame .glass{opacity:0;animation:wpGlare .7s ease-out 1.4s forwards}
       @media (prefers-reduced-motion:reduce){.wp-draw .frame *{animation:none!important;stroke-dashoffset:0!important;fill-opacity:1!important;opacity:revert!important}}
       @media (max-width:860px){.hero-lead{max-width:22.04em}}   /* 12/24: = 38ch of Jost; «ch» is narrower while the waiting letter shows and the text took one more line */
+      /* 12/24 (Armando: «sueltos, chiquiticos, como un río hacia el lado»): Best sellers without boxes, on one light strip; the links at the end */
+      .vt { background: var(--paper); color: var(--ink-paper); padding-block: clamp(48px, 6vw, 88px); }
+      .vt { margin-bottom: clamp(72px, 9vw, 128px); }   /* Armando: apart from the photo of the woman below, so the frames do not look like hers */
+      .vt h2 { margin: 0; text-align: center; font: 300 clamp(30px, 1.4rem + 1.6vw, 46px)/1.1 var(--font-ui); color: inherit; letter-spacing: 0; }
+      .vt-row { list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px clamp(20px, 2.4vw, 40px); }
+      .vt-row a { display: grid; justify-items: center; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+      .vt-ph { display: grid; place-items: center; width: 100%; height: clamp(58px, 5.6vw, 84px); }
+      .vt-ph img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease-out); }
+      .vt-n { margin-top: 14px; font: 400 16px/1.25 var(--font-ui); }
+      .vt-p { margin-top: 3px; font: 300 14px/1.3 var(--font-ui); color: #5f584c; }
+      .vt-all { display: flex; width: fit-content; margin: clamp(30px, 4vw, 52px) auto 0; align-items: center; gap: 10px; min-height: 44px; font: 400 16px/1 var(--font-ui); color: inherit; text-decoration: none; }
+      .vt-all svg { width: 18px; height: 18px; fill: none; stroke: #8a6a2f; stroke-width: 1.6; transition: transform .3s var(--ease-out); }
+      .vt a:active .vt-ph img { transform: scale(.97); }
+      @media (hover: hover) and (pointer: fine) { .vt-row a:hover .vt-ph img { transform: translateY(-4px); } .vt-all:hover svg { transform: translateX(4px); } }
+      .vt a:focus-visible { outline: 1px solid #8a6a2f; outline-offset: 6px; }
+      @media (max-width: 860px) {
+        .vt { padding-block: 40px 30px; }
+        .vt-row { display: flex; gap: 30px; margin: 26px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .vt-row::-webkit-scrollbar { display: none; }
+        .vt-row > li { flex: 0 0 124px; scroll-snap-align: start; }
+        .vt-ph { height: 46px; } .vt-n { font-size: 15px; margin-top: 12px; } .vt-p { font-size: 13.5px; white-space: nowrap; } .vt-all { margin-top: 20px; font-size: 15px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .vt-ph img, .vt-all svg { transition: none; } }
+      .bs-links { padding: 8px 0 40px; background: var(--bg); }
+      .bs-links .kw-more { margin: 0; }
+      .bs-links .kw-more__row { border: 0; justify-content: center; gap: 10px; min-height: 48px; font: 300 14px/1 var(--font-ui); letter-spacing: .02em; text-transform: none; color: var(--ink-2); }
+      .bs-links .home-lens { display: block; columns: 2; column-gap: 24px; border: 0 !important; margin: 0; padding: 14px 0; }
+      .bs-links .home-lens .kicker { column-span: all; margin: 0 0 6px; padding: 0; }
+      .bs-links .home-lens a { display: block; padding: 7px 0; background: none; border: 0; font: 300 15px/1.35 var(--font-ui); color: var(--ink-2); text-decoration: none; break-inside: avoid; }
+      .bs-links .home-lens a::after, .bs-links .home-lens a::before { display: none; }
+      @media (min-width: 861px) { .bs-links .home-lens { columns: 4; } }
       @keyframes ent-velo { from { opacity: 0; } }
       @keyframes ent-sube { from { opacity: 0; transform: translateY(var(--y, 16px)); } }
       @keyframes ent-titular { from { transform: translateY(100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -12% 0); } }
@@ -225,114 +256,20 @@
       </div>
     </section>
 
-    <!-- 4 · BEST SELLERS: up to twelve real frames on paper tiles, 3 × 4 (manifest.featured → js/main.js hoeFrameCard) -->
-    <section class="sec sec--alt look" id="samples" aria-labelledby="samples-title">
+    <!-- 4 · BEST SELLERS (12/24): the frames customers really bought and are still for sale, without a box (assets/tryon), chosen on each
+         load by the Central (lib/optica/servicios.vendidos). Not #home-samples: js/main.js would repaint it with the most stocked ones -->
+    <section class="vt" id="samples" aria-labelledby="samples-title">
       <div class="wrap">
-        <div class="sec-head" data-reveal-self>
-          <div class="page-head">
-            <p class="kicker" data-i18n="look.kicker">La colección</p>
-            <h2 id="samples-title" data-i18n="home.samples">Más vendidos</h2>
-            <p class="lead" data-i18n="home.samplesLead">Los armazones que más se llevan, listos para tus lentes graduados.</p>
-          </div>
-          <p class="sec-links"><a class="link-u" href="catalogo.es.html" data-i18n="home.samplesAll">Ver todos los armazones</a><a class="link-u" href="brands.html" data-i18n="nav.brands">Comprar por marca</a></p>
-        </div>
-        <ul class="look-grid" id="home-samples" data-reveal="stagger" style="--rv-step:60ms"><li class="fcard" data-id="HOE-K-58">
-      <a href="skechers-se1164-1-020-hoe-k-58.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Skechers SE1164-1 · Marrón" data-ph="2" data-bg="assets/frames/skechers-se1164-1-brown-hoe-k-58.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Skechers SE1164-1</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$57</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-K-58" class="is-on" style="--c:#5a3a22"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-3648">
-      <a href="lacoste-l2692g-002-hoe-m-3648.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Lacoste L2692G · Negro/Azul" data-ph="2" data-bg="assets/frames/lacoste-l2692g-black-blue-hoe-m-3648.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Lacoste L2692G</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$79</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-3648" class="is-on" style="--c:#1b1917"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-W-4026">
-      <a href="kenneth-cole-kc0848-1-001-hoe-w-4026.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Kenneth Cole KC0848-1 · Negro" data-ph="2" data-bg="assets/frames/kenneth-cole-kc0848-1-black-hoe-w-4026.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Kenneth Cole KC0848-1</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$64</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4026" class="is-on" style="--c:#1b1917"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-W-4598">
-      <a href="m-missoni-mmi-0016-sam-0e3h00-hoe-w-4598.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="M Missoni MMI 0016/SAM · Rosa" data-ph="2" data-bg="assets/frames/m-missoni-mmi-0016-sam-pink-hoe-w-4598.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">M Missoni MMI 0016/SAM</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-4598" class="is-on" style="--c:#d58aa0"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-72">
-      <a href="adidas-original-or5036-005-hoe-m-72.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Adidas Original OR5036 · Negro/Dorado" data-ph="2" data-bg="assets/frames/adidas-original-or5036-black-gold-hoe-m-72.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Adidas Original OR5036</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$74</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-72" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-M-145" style="--c:#f2f0ea"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-W-155">
-      <a href="moschino-love-mol535-f-sam-078900-hoe-w-155.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Moschino Love MOL535/F/SAM · Dorado" data-ph="2" data-bg="assets/frames/moschino-love-mol535-f-sam-lila-gold-hoe-w-155.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Moschino Love MOL535/F/SAM</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$69</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-155" class="is-on" style="--c:#b8903f"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-896">
-      <a href="guess-gu50048-052-hoe-m-896.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Guess GU50048 · Habana oscuro" data-ph="2" data-bg="assets/frames/guess-gu50048-dark-havana-hoe-m-896.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Guess GU50048</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$67</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-896" class="is-on" style="--c:#7a4a1e"></li><li data-sku="HOE-M-1629" style="--c:#8a8a8a"></li><li data-sku="HOE-M-865" style="--c:#7a4a1e"></li><li data-sku="HOE-M-2852" style="--c:#7a4a1e"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-W-928">
-      <a href="carolina-herrera-her-0284-084800-hoe-w-928.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Carolina Herrera HER 0284 · Lila violeta" data-ph="2" data-bg="assets/frames/carolina-herrera-her-0284-lilac-violet-hoe-w-928.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Carolina Herrera HER 0284</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$89</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-928" class="is-on" style="--c:#5e3a7a"></li><li data-sku="HOE-W-926" style="--c:#8a8a8a"></li><li data-sku="HOE-W-994" style="--c:#d58aa0"></li><li data-sku="HOE-W-1001" style="--c:#6b4a9a"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-924">
-      <a href="nike-nike-7056sc-001-hoe-m-924.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Nike 7056SC · Negro" data-ph="2" data-bg="assets/frames/nike-nike-7056sc-black-hoe-m-924.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Nike 7056SC</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-924" class="is-on" style="--c:#1b1917"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-3370">
-      <a href="converse-cv5008g-001-hoe-m-3370.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Converse CV5008G · Negro mate" data-ph="2" data-bg="assets/frames/converse-cv5008g-matte-black-hoe-m-3370.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Converse CV5008G</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$65</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-3370" class="is-on" style="--c:#1b1917"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-M-752">
-      <a href="david-beckham-db7097-080700-hoe-m-752.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="David Beckham DB7097 · Negro" data-ph="2" data-bg="assets/frames/david-beckham-db7097-black-hoe-m-752.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">David Beckham DB7097</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$83</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-M-752" class="is-on" style="--c:#1b1917"></li><li data-sku="HOE-M-750" style="--c:#7a4a1e"></li></ul>
-      </a>
-    </li>
-    <li class="fcard" data-id="HOE-W-723">
-      <a href="tommy-hilfiger-th-2008-0wa600-hoe-w-723.html" data-press>
-        <figure class="fcard-tile paper"><div class="fcard-img" role="img" aria-label="Tommy Hilfiger TH 2008 · Rojo" data-ph="2" data-bg="assets/frames/tommy-hilfiger-th-2008-burgundy-pattern-red-hoe-w-723.webp" style="--ph:2"></div></figure>
-        <div class="fcard-meta"><span class="fcard-name">Tommy Hilfiger TH 2008</span><span class="fcard-price"><span data-i18n="card.frame">Armazón</span>&nbsp;$78</span></div>
-        <ul class="fcard-swatches" aria-hidden="true"><li data-sku="HOE-W-723" class="is-on" style="--c:#8a2a2a"></li><li data-sku="HOE-W-4611" style="--c:#7a4a1e"></li><li data-sku="HOE-W-2091" style="--c:#e8e4dc"></li><li data-sku="HOE-W-2011" style="--c:#1b1917"></li><li data-sku="HOE-W-2025" style="--c:#8a2a2a"></li></ul>
-      </a>
-    </li></ul>
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://houseofeyeglasses.com/skechers-se1164-1-020-hoe-k-58.html","name":"Skechers SE1164-1 Marrón 020"},{"@type":"ListItem","position":2,"url":"https://houseofeyeglasses.com/lacoste-l2692g-002-hoe-m-3648.html","name":"Lacoste L2692G Negro/Azul 002"},{"@type":"ListItem","position":3,"url":"https://houseofeyeglasses.com/kenneth-cole-kc0848-1-001-hoe-w-4026.html","name":"Kenneth Cole KC0848-1 Negro 001"},{"@type":"ListItem","position":4,"url":"https://houseofeyeglasses.com/m-missoni-mmi-0016-sam-0e3h00-hoe-w-4598.html","name":"M Missoni MMI 0016/SAM Rosa E3H"},{"@type":"ListItem","position":5,"url":"https://houseofeyeglasses.com/adidas-original-or5036-005-hoe-m-72.html","name":"Adidas Original OR5036 Negro/Dorado 005"},{"@type":"ListItem","position":6,"url":"https://houseofeyeglasses.com/moschino-love-mol535-f-sam-078900-hoe-w-155.html","name":"Moschino Love MOL535/F/SAM Dorado 789"},{"@type":"ListItem","position":7,"url":"https://houseofeyeglasses.com/guess-gu50048-052-hoe-m-896.html","name":"Guess GU50048 Habana oscuro 052"},{"@type":"ListItem","position":8,"url":"https://houseofeyeglasses.com/carolina-herrera-her-0284-084800-hoe-w-928.html","name":"Carolina Herrera HER 0284 Lila violeta 848"},{"@type":"ListItem","position":9,"url":"https://houseofeyeglasses.com/nike-nike-7056sc-001-hoe-m-924.html","name":"Nike 7056SC Negro 001"},{"@type":"ListItem","position":10,"url":"https://houseofeyeglasses.com/converse-cv5008g-001-hoe-m-3370.html","name":"Converse CV5008G Negro mate 001"},{"@type":"ListItem","position":11,"url":"https://houseofeyeglasses.com/david-beckham-db7097-080700-hoe-m-752.html","name":"David Beckham DB7097 Negro 807"},{"@type":"ListItem","position":12,"url":"https://houseofeyeglasses.com/tommy-hilfiger-th-2008-0wa600-hoe-w-723.html","name":"Tommy Hilfiger TH 2008 Rojo WA6"}]}</script>
-        <!-- 12/20 (Armando, fix 2): the 65 links to lenses, brands and guides live in ONE closed dropdown (still in the HTML for Google) -->
-        <details class="kw-more home-more">
-          <summary class="kw-more__sum"><span class="kw-more__row"><span data-i18n="kw.home">Lentes, marcas y guías</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></summary>
-          <!-- the pages by lens type (11/13): what we make, one quiet link each -->
-          <p class="sec-links home-lens"><a class="link-u home-lens__hub" href="prescription-glasses.es.html" data-i18n="nav.rx">Espejuelos con receta</a><a class="link-u" href="single-vision-glasses.es.html" data-i18n="tp.n.single">Espejuelos monofocales</a><a class="link-u" href="progressive-glasses.es.html" data-i18n="tp.n.prog">Espejuelos progresivos</a><a class="link-u" href="computer-glasses.es.html" data-i18n="tp.n.computer">Espejuelos para computadora</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="tp.n.blue">Espejuelos con filtro de luz azul</a><a class="link-u" href="photochromic-glasses.es.html" data-i18n="tp.n.photo">Espejuelos fotocromáticos</a><a class="link-u" href="reading-glasses.es.html" data-i18n="tp.n.reading">Reading glasses</a><a class="link-u" href="sunglasses.es.html" data-i18n="tp.n.sun">Lentes de sol con receta</a></p>
-          <!-- 11/17: the lens options we make (each has its page) and what people look at now: same quiet rows, a label in front -->
-          <nav class="sec-links home-lens" aria-labelledby="home-lx-h"><h3 class="kicker" id="home-lx-h" data-i18n="nav.lensOptions">Opciones de lentes</h3><a class="link-u" href="computer-glasses.es.html" data-i18n="home.lx.office">Lentes de oficina</a><a class="link-u" href="anti-glare-glasses.es.html" data-i18n="tp.n.ar">Espejuelos antirreflejo</a><a class="link-u" href="high-index-lenses.es.html" data-i18n="tp.n.hi">Lentes de alto índice</a><a class="link-u" href="polycarbonate-lenses.es.html" data-i18n="tp.n.poly">Lentes de policarbonato</a></nav>
-          <nav class="sec-links home-lens" aria-labelledby="home-pop-h"><h3 class="kicker" id="home-pop-h" data-i18n="pop.kicker">Lo más popular ahora</h3><a class="link-u" href="popular-frames.es.html" data-i18n="pop.n">Armazones populares</a><a class="link-u" href="adensco-eyeglasses.html" data-i18n="home.pop.adensco">Espejuelos Adensco</a><a class="link-u" href="emporio-armani-eyeglasses.html" data-i18n="home.pop.ea">Armazones Emporio Armani</a><a class="link-u" href="montblanc-eyeglasses.html" data-i18n="home.pop.mb">Espejuelos Montblanc</a><a class="link-u" href="italia-independent-eyeglasses.html" data-i18n="home.pop.ii">Espejuelos Italia Independent</a><a class="link-u" href="mens-browline-glasses.html" data-i18n="home.pop.browm">Armazones browline para hombre</a><a class="link-u" href="gucci-eyeglasses.html" data-i18n="home.pop.gucci">Espejuelos Gucci</a><a class="link-u" href="tom-ford-eyeglasses.html" data-i18n="home.pop.tom-ford">Espejuelos Tom Ford</a><a class="link-u" href="dior-eyeglasses.html" data-i18n="home.pop.dior">Espejuelos Dior</a><a class="link-u" href="celine-eyeglasses.html" data-i18n="home.pop.celine">Espejuelos Celine</a><a class="link-u" href="longchamp-eyeglasses.html" data-i18n="home.pop.longchamp">Espejuelos Longchamp</a><a class="link-u" href="burberry-eyeglasses.html" data-i18n="home.pop.burberry">Espejuelos Burberry</a></nav>
-          <nav class="sec-links home-lens" aria-labelledby="home-s7-h"><h3 class="kicker" id="home-s7-h" data-i18n="s7.links.k">House of Eyeglasses</h3><a class="link-u" href="progressive-glasses.es.html" data-i18n="s7.links.prog">Espejuelos progresivos de House of Eyeglasses</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="s7.links.blue">Espejuelos de luz azul de House of Eyeglasses</a><a class="link-u" href="sunglasses.es.html" data-i18n="s7.links.sun">Lentes de sol de House of Eyeglasses</a><a class="link-u" href="prescription-glasses.es.html" data-i18n="s8.links.rx">Espejuelos con receta de House of Eyeglasses</a><a class="link-u" href="reading-glasses.es.html" data-i18n="s8.links.reading">Espejuelos de lectura de House of Eyeglasses</a><a class="link-u" href="computer-glasses.es.html" data-i18n="s10.links.computer">Espejuelos para computadora con receta</a><a class="link-u" href="glasses-for-astigmatism.es.html" data-i18n="s10.links.astig">Espejuelos para el astigmatismo</a><a class="link-u" href="single-vision-glasses.es.html" data-i18n="s10.links.single">Espejuelos monofocales por internet</a><a class="link-u" href="women.es.html" data-i18n="s11.links.women">Armazones para mujer</a><a class="link-u" href="kids.es.html" data-i18n="s11.links.kids">Armazones para niños</a><a class="link-u" href="mens-titanium-glasses.html" data-i18n="s11.links.mtit">Espejuelos de titanio para hombre</a><a class="link-u" href="brands.html" data-i18n="s12.links.brands">Armazones de diseñador por marca</a><a class="link-u" href="womens-black-glasses.html" data-i18n="s12.links.wblack">Espejuelos negros para mujer</a><a class="link-u" href="about.es.html" data-i18n="s12.links.about">Sobre House of Eyeglasses</a><a class="link-u" href="photochromic-glasses.es.html" data-i18n="s13.links.photo">Lentes que se oscurecen con el sol</a><a class="link-u" href="womens-white-glasses.html" data-i18n="s13.links.wwhite">Espejuelos blancos para mujer</a><a class="link-u" href="mens-cat-eye-glasses.html" data-i18n="s13.links.mcat">Espejuelos ojo de gato para hombre</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="s15.links.blue">Espejuelos de luz azul con receta</a><a class="link-u" href="clear-glasses.html" data-i18n="s15.links.clear">Espejuelos de armazón transparente</a><a class="link-u" href="black-aviator-glasses.html" data-i18n="s15.links.bav">Espejuelos de aviador negros</a><a class="link-u" href="progressive-glasses.es.html" data-i18n="s16.links.prog">Espejuelos progresivos por internet</a><a class="link-u" href="kate-spade-sunglasses.html" data-i18n="s16.links.kssun">Lentes de sol Kate Spade</a><a class="link-u" href="roxy-eyeglasses.html" data-i18n="s16.links.roxy">Armazones Roxy</a><a class="link-u" href="reading-glasses.es.html" data-i18n="s17.links.reading">Espejuelos de lectura por internet</a><a class="link-u" href="sunglasses.es.html" data-i18n="s17.links.sun">Lentes de sol con receta por internet</a><a class="link-u" href="rimless-glasses.html" data-i18n="s17.links.rimless">Espejuelos sin aro</a><a class="link-u" href="womens-rimless-glasses.html" data-i18n="s17.links.wrimless">Espejuelos sin aro para mujer</a></nav>
-          <nav class="sec-links home-lens" aria-labelledby="home-gd-h"><h3 class="kicker" id="home-gd-h" data-i18n="popular">Guías y herramientas</h3><a class="link-u" href="pd.es.html" data-i18n="lens.pd">Mide tu distancia pupilar</a><a class="link-u" href="receta.es.html" data-i18n="lens.rx">Cómo leer tu receta</a><a class="link-u" href="talla.es.html" data-i18n="fit.title">Encuentra tu medida</a><a class="link-u" href="prescription-glasses-cost.es.html" data-i18n="home.gd.cost">Cuánto cuestan los espejuelos</a><a class="link-u" href="lentes.es.html" data-i18n="home.gd.lenses">Grosor y tratamientos</a></nav>
-          <nav class="sec-links home-lens" aria-labelledby="home-ec-h"><h3 class="kicker" id="home-ec-h" data-i18n="gd.more.title">Guías de salud visual</h3><a class="link-u" href="signs-you-need-glasses.es.html" data-i18n="gd.n.signs">Señales de que necesitas espejuelos</a><a class="link-u" href="how-often-eye-exam.es.html" data-i18n="gd.n.exam">Cada cuánto hacerte un examen de la vista</a><a class="link-u" href="how-long-is-a-prescription-valid.es.html" data-i18n="gd.n.rx-valid">Cuánto tiempo vale una receta</a><a class="link-u" href="nearsighted-vs-farsighted.es.html" data-i18n="gd.n.near-far">Miopía o hipermetropía</a><a class="link-u" href="contacts-vs-glasses.es.html" data-i18n="gd.n.contacts-vs">Lentes de contacto o espejuelos</a><a class="link-u" href="glasses-after-lasik.es.html" data-i18n="gd.n.lasik">Espejuelos después del LASIK</a><a class="link-u" href="glasses-for-presbyopia.es.html" data-i18n="gd.n.presby">Espejuelos para la presbicia</a><a class="link-u" href="glasses-after-cataract-surgery.es.html" data-i18n="gd.n.cataract">Espejuelos después de la operación de cataratas</a><a class="link-u" href="face-shape-guide.es.html" data-i18n="face.hub.h1">Espejuelos según la forma de tu cara</a></nav>
-        </details>
+        <div class="vt-head"><h2 id="samples-title" data-i18n="home.samples">Más vendidos</h2></div>
+        <ul class="vt-row"><li class="fcard" data-id="HOE-W-2738"><a href="marc-jacobs-marc-725-0aio00-hoe-w-2738.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-2738.webp" width="681" height="256" alt="Marc Jacobs MARC 725" loading="lazy" decoding="async"></span><span class="vt-n">Marc Jacobs</span><span class="vt-p">MARC 725 · $82</span></a></li>
+    <li class="fcard" data-id="HOE-M-990"><a href="carrera-carduc-009-05mo00-hoe-m-990.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-990.webp" width="717" height="174" alt="Carrera CARDUC 009" loading="lazy" decoding="async"></span><span class="vt-n">Carrera</span><span class="vt-p">CARDUC 009 · $67</span></a></li>
+    <li class="fcard" data-id="HOE-M-2110"><a href="lacoste-l2707-035-hoe-m-2110.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-2110.webp" width="696" height="187" alt="Lacoste L2707" loading="lazy" decoding="async"></span><span class="vt-n">Lacoste</span><span class="vt-p">L2707 · $69</span></a></li>
+    <li class="fcard" data-id="HOE-M-1677"><a href="gucci-gg1746oa-003-hoe-m-1677.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-1677.webp" width="671" height="213" alt="Gucci GG1746OA" loading="lazy" decoding="async"></span><span class="vt-n">Gucci</span><span class="vt-p">GG1746OA · $238</span></a></li>
+    <li class="fcard" data-id="HOE-S-1357"><a href="longchamp-lo761s-602-hoe-s-1357.html"><span class="vt-ph"><img src="assets/tryon/HOE-S-1357.webp" width="614" height="157" alt="Longchamp LO761S" loading="lazy" decoding="async"></span><span class="vt-n">Longchamp</span><span class="vt-p">LO761S · $78</span></a></li>
+    <li class="fcard" data-id="HOE-W-1985"><a href="montblanc-mb0193o-002-hoe-w-1985.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-1985.webp" width="659" height="196" alt="Montblanc MB0193O" loading="lazy" decoding="async"></span><span class="vt-n">Montblanc</span><span class="vt-p">MB0193O · $158</span></a></li>
+    <li class="fcard" data-id="HOE-W-3942"><a href="celine-cl50147i-052-hoe-w-3942.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-3942.webp" width="671" height="225" alt="Celine CL50147I" loading="lazy" decoding="async"></span><span class="vt-n">Celine</span><span class="vt-p">CL50147I · $158</span></a></li></ul>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","numberOfItems":7,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://houseofeyeglasses.com/marc-jacobs-marc-725-0aio00-hoe-w-2738.html","name":"Marc Jacobs MARC 725 Transparente/Habana AIO"},{"@type":"ListItem","position":2,"url":"https://houseofeyeglasses.com/carrera-carduc-009-05mo00-hoe-m-990.html","name":"Carrera CARDUC 009 Rutenio oscuro negro 5MO"},{"@type":"ListItem","position":3,"url":"https://houseofeyeglasses.com/lacoste-l2707-035-hoe-m-2110.html","name":"Lacoste L2707 Gris 035"},{"@type":"ListItem","position":4,"url":"https://houseofeyeglasses.com/gucci-gg1746oa-003-hoe-m-1677.html","name":"Gucci GG1746OA Gris transparente 003"},{"@type":"ListItem","position":5,"url":"https://houseofeyeglasses.com/longchamp-lo761s-602-hoe-s-1357.html","name":"Longchamp LO761S Burdeos mate 602"},{"@type":"ListItem","position":6,"url":"https://houseofeyeglasses.com/montblanc-mb0193o-002-hoe-w-1985.html","name":"Montblanc MB0193O Negro/Dorado 002"},{"@type":"ListItem","position":7,"url":"https://houseofeyeglasses.com/celine-cl50147i-052-hoe-w-3942.html","name":"Celine CL50147I Habana oscuro 052"}]}</script>
+        <a class="vt-all" href="catalogo.es.html"><span data-i18n="home.samplesAll">Ver todos los armazones</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
     </section>
 
@@ -402,6 +339,21 @@
         <a class="btn" href="ayuda.es.html#contacto"><span data-i18n="close.cta">Contáctanos</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
     </section>
+
+    <div class="bs-links"><div class="wrap">
+        <!-- 12/20 (Armando, fix 2): the 65 links to lenses, brands and guides live in ONE closed dropdown (still in the HTML for Google) -->
+        <details class="kw-more home-more">
+          <summary class="kw-more__sum"><span class="kw-more__row"><span data-i18n="kw.home">Lentes, marcas y guías</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></summary>
+          <!-- the pages by lens type (11/13): what we make, one quiet link each -->
+          <p class="sec-links home-lens"><a class="link-u home-lens__hub" href="prescription-glasses.es.html" data-i18n="nav.rx">Espejuelos con receta</a><a class="link-u" href="single-vision-glasses.es.html" data-i18n="tp.n.single">Espejuelos monofocales</a><a class="link-u" href="progressive-glasses.es.html" data-i18n="tp.n.prog">Espejuelos progresivos</a><a class="link-u" href="computer-glasses.es.html" data-i18n="tp.n.computer">Espejuelos para computadora</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="tp.n.blue">Espejuelos con filtro de luz azul</a><a class="link-u" href="photochromic-glasses.es.html" data-i18n="tp.n.photo">Espejuelos fotocromáticos</a><a class="link-u" href="reading-glasses.es.html" data-i18n="tp.n.reading">Reading glasses</a><a class="link-u" href="sunglasses.es.html" data-i18n="tp.n.sun">Lentes de sol con receta</a></p>
+          <!-- 11/17: the lens options we make (each has its page) and what people look at now: same quiet rows, a label in front -->
+          <nav class="sec-links home-lens" aria-labelledby="home-lx-h"><h3 class="kicker" id="home-lx-h" data-i18n="nav.lensOptions">Opciones de lentes</h3><a class="link-u" href="computer-glasses.es.html" data-i18n="home.lx.office">Lentes de oficina</a><a class="link-u" href="anti-glare-glasses.es.html" data-i18n="tp.n.ar">Espejuelos antirreflejo</a><a class="link-u" href="high-index-lenses.es.html" data-i18n="tp.n.hi">Lentes de alto índice</a><a class="link-u" href="polycarbonate-lenses.es.html" data-i18n="tp.n.poly">Lentes de policarbonato</a></nav>
+          <nav class="sec-links home-lens" aria-labelledby="home-pop-h"><h3 class="kicker" id="home-pop-h" data-i18n="pop.kicker">Lo más popular ahora</h3><a class="link-u" href="popular-frames.es.html" data-i18n="pop.n">Armazones populares</a><a class="link-u" href="adensco-eyeglasses.html" data-i18n="home.pop.adensco">Espejuelos Adensco</a><a class="link-u" href="emporio-armani-eyeglasses.html" data-i18n="home.pop.ea">Armazones Emporio Armani</a><a class="link-u" href="montblanc-eyeglasses.html" data-i18n="home.pop.mb">Espejuelos Montblanc</a><a class="link-u" href="italia-independent-eyeglasses.html" data-i18n="home.pop.ii">Espejuelos Italia Independent</a><a class="link-u" href="mens-browline-glasses.html" data-i18n="home.pop.browm">Armazones browline para hombre</a><a class="link-u" href="gucci-eyeglasses.html" data-i18n="home.pop.gucci">Espejuelos Gucci</a><a class="link-u" href="tom-ford-eyeglasses.html" data-i18n="home.pop.tom-ford">Espejuelos Tom Ford</a><a class="link-u" href="dior-eyeglasses.html" data-i18n="home.pop.dior">Espejuelos Dior</a><a class="link-u" href="celine-eyeglasses.html" data-i18n="home.pop.celine">Espejuelos Celine</a><a class="link-u" href="longchamp-eyeglasses.html" data-i18n="home.pop.longchamp">Espejuelos Longchamp</a><a class="link-u" href="burberry-eyeglasses.html" data-i18n="home.pop.burberry">Espejuelos Burberry</a></nav>
+          <nav class="sec-links home-lens" aria-labelledby="home-s7-h"><h3 class="kicker" id="home-s7-h" data-i18n="s7.links.k">House of Eyeglasses</h3><a class="link-u" href="progressive-glasses.es.html" data-i18n="s7.links.prog">Espejuelos progresivos de House of Eyeglasses</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="s7.links.blue">Espejuelos de luz azul de House of Eyeglasses</a><a class="link-u" href="sunglasses.es.html" data-i18n="s7.links.sun">Lentes de sol de House of Eyeglasses</a><a class="link-u" href="prescription-glasses.es.html" data-i18n="s8.links.rx">Espejuelos con receta de House of Eyeglasses</a><a class="link-u" href="reading-glasses.es.html" data-i18n="s8.links.reading">Espejuelos de lectura de House of Eyeglasses</a><a class="link-u" href="computer-glasses.es.html" data-i18n="s10.links.computer">Espejuelos para computadora con receta</a><a class="link-u" href="glasses-for-astigmatism.es.html" data-i18n="s10.links.astig">Espejuelos para el astigmatismo</a><a class="link-u" href="single-vision-glasses.es.html" data-i18n="s10.links.single">Espejuelos monofocales por internet</a><a class="link-u" href="women.es.html" data-i18n="s11.links.women">Armazones para mujer</a><a class="link-u" href="kids.es.html" data-i18n="s11.links.kids">Armazones para niños</a><a class="link-u" href="mens-titanium-glasses.html" data-i18n="s11.links.mtit">Espejuelos de titanio para hombre</a><a class="link-u" href="brands.html" data-i18n="s12.links.brands">Armazones de diseñador por marca</a><a class="link-u" href="womens-black-glasses.html" data-i18n="s12.links.wblack">Espejuelos negros para mujer</a><a class="link-u" href="about.es.html" data-i18n="s12.links.about">Sobre House of Eyeglasses</a><a class="link-u" href="photochromic-glasses.es.html" data-i18n="s13.links.photo">Lentes que se oscurecen con el sol</a><a class="link-u" href="womens-white-glasses.html" data-i18n="s13.links.wwhite">Espejuelos blancos para mujer</a><a class="link-u" href="mens-cat-eye-glasses.html" data-i18n="s13.links.mcat">Espejuelos ojo de gato para hombre</a><a class="link-u" href="blue-light-glasses.es.html" data-i18n="s15.links.blue">Espejuelos de luz azul con receta</a><a class="link-u" href="clear-glasses.html" data-i18n="s15.links.clear">Espejuelos de armazón transparente</a><a class="link-u" href="black-aviator-glasses.html" data-i18n="s15.links.bav">Espejuelos de aviador negros</a><a class="link-u" href="progressive-glasses.es.html" data-i18n="s16.links.prog">Espejuelos progresivos por internet</a><a class="link-u" href="kate-spade-sunglasses.html" data-i18n="s16.links.kssun">Lentes de sol Kate Spade</a><a class="link-u" href="roxy-eyeglasses.html" data-i18n="s16.links.roxy">Armazones Roxy</a><a class="link-u" href="reading-glasses.es.html" data-i18n="s17.links.reading">Espejuelos de lectura por internet</a><a class="link-u" href="sunglasses.es.html" data-i18n="s17.links.sun">Lentes de sol con receta por internet</a><a class="link-u" href="rimless-glasses.html" data-i18n="s17.links.rimless">Espejuelos sin aro</a><a class="link-u" href="womens-rimless-glasses.html" data-i18n="s17.links.wrimless">Espejuelos sin aro para mujer</a></nav>
+          <nav class="sec-links home-lens" aria-labelledby="home-gd-h"><h3 class="kicker" id="home-gd-h" data-i18n="popular">Guías y herramientas</h3><a class="link-u" href="pd.es.html" data-i18n="lens.pd">Mide tu distancia pupilar</a><a class="link-u" href="receta.es.html" data-i18n="lens.rx">Cómo leer tu receta</a><a class="link-u" href="talla.es.html" data-i18n="fit.title">Encuentra tu medida</a><a class="link-u" href="prescription-glasses-cost.es.html" data-i18n="home.gd.cost">Cuánto cuestan los espejuelos</a><a class="link-u" href="lentes.es.html" data-i18n="home.gd.lenses">Grosor y tratamientos</a></nav>
+          <nav class="sec-links home-lens" aria-labelledby="home-ec-h"><h3 class="kicker" id="home-ec-h" data-i18n="gd.more.title">Guías de salud visual</h3><a class="link-u" href="signs-you-need-glasses.es.html" data-i18n="gd.n.signs">Señales de que necesitas espejuelos</a><a class="link-u" href="how-often-eye-exam.es.html" data-i18n="gd.n.exam">Cada cuánto hacerte un examen de la vista</a><a class="link-u" href="how-long-is-a-prescription-valid.es.html" data-i18n="gd.n.rx-valid">Cuánto tiempo vale una receta</a><a class="link-u" href="nearsighted-vs-farsighted.es.html" data-i18n="gd.n.near-far">Miopía o hipermetropía</a><a class="link-u" href="contacts-vs-glasses.es.html" data-i18n="gd.n.contacts-vs">Lentes de contacto o espejuelos</a><a class="link-u" href="glasses-after-lasik.es.html" data-i18n="gd.n.lasik">Espejuelos después del LASIK</a><a class="link-u" href="glasses-for-presbyopia.es.html" data-i18n="gd.n.presby">Espejuelos para la presbicia</a><a class="link-u" href="glasses-after-cataract-surgery.es.html" data-i18n="gd.n.cataract">Espejuelos después de la operación de cataratas</a><a class="link-u" href="face-shape-guide.es.html" data-i18n="face.hub.h1">Espejuelos según la forma de tu cara</a></nav>
+        </details>
+    </div></div>
   </main>
 
   <!-- ============ FOOTER ============ -->
