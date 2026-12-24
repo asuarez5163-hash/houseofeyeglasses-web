@@ -146,28 +146,25 @@
       .wp-draw .frame .glare,.wp-draw .frame .glass{opacity:0;animation:wpGlare .7s ease-out 1.4s forwards}
       @media (prefers-reduced-motion:reduce){.wp-draw .frame *{animation:none!important;stroke-dashoffset:0!important;fill-opacity:1!important;opacity:revert!important}}
       @media (max-width:860px){.hero-lead{max-width:22.04em}}   /* 12/24: = 38ch of Jost; «ch» is narrower while the waiting letter shows and the text took one more line */
-      /* 12/24 (Armando: «sueltos, chiquiticos, como un río hacia el lado»): Best sellers without boxes, on one light strip; the links at the end */
-      .vt { background: var(--paper); color: var(--ink-paper); padding-block: clamp(48px, 6vw, 88px); }
-      .vt { margin-bottom: clamp(72px, 9vw, 128px); }   /* Armando: apart from the photo of the woman below, so the frames do not look like hers */
-      .vt h2 { margin: 0; text-align: center; font: 300 clamp(30px, 1.4rem + 1.6vw, 46px)/1.1 var(--font-ui); color: inherit; letter-spacing: 0; }
-      .vt-row { list-style: none; margin: clamp(30px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 40px clamp(20px, 2.4vw, 40px); }
+      /* 12/24 (Armando: «más chiquito, como un carrusel, con el fondo negro de la página»): Best sellers, a small dark rail of loose frames.
+         The hairline of light around each one (drop-shadow) is what keeps the black frames readable on black */
+      .vt { background: var(--bg); color: var(--ink); padding-block: 34px 30px; margin-bottom: clamp(36px, 5vw, 72px); }
+      .vt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+      .vt h2 { margin: 0; font: 300 24px/1.15 var(--font-ui); color: inherit; letter-spacing: 0; }
+      .vt-all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 300 14px/1 var(--font-ui); color: var(--ink-2); text-decoration: none; }
+      .vt-all svg { width: 15px; height: 15px; fill: none; stroke: var(--gold); stroke-width: 1.6; transition: transform .3s var(--ease-out); }
+      .vt-row { list-style: none; margin: 10px calc(-1 * var(--gutter)) 0; padding: 4px var(--gutter); display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .vt-row::-webkit-scrollbar { display: none; }
+      .vt-row > li { flex: 0 0 84px; scroll-snap-align: start; }
       .vt-row a { display: grid; justify-items: center; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-      .vt-ph { display: grid; place-items: center; width: 100%; height: clamp(58px, 5.6vw, 84px); }
-      .vt-ph img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease-out); }
-      .vt-n { margin-top: 14px; font: 400 16px/1.25 var(--font-ui); }
-      .vt-p { margin-top: 3px; font: 300 14px/1.3 var(--font-ui); color: #5f584c; }
-      .vt-all { display: flex; width: fit-content; margin: clamp(30px, 4vw, 52px) auto 0; align-items: center; gap: 10px; min-height: 44px; font: 400 16px/1 var(--font-ui); color: inherit; text-decoration: none; }
-      .vt-all svg { width: 18px; height: 18px; fill: none; stroke: #8a6a2f; stroke-width: 1.6; transition: transform .3s var(--ease-out); }
+      .vt-ph { display: grid; place-items: center; width: 100%; height: 34px; }
+      .vt-ph img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 .5px rgba(239, 233, 223, .85)) drop-shadow(0 0 .5px rgba(239, 233, 223, .5)); transition: transform .4s var(--ease-out); }
+      .vt-n { margin-top: 9px; font: 400 13px/1.2 var(--font-ui); white-space: nowrap; }
+      .vt-p { margin-top: 2px; font: 300 12.5px/1.2 var(--font-ui); color: var(--ink-2); white-space: nowrap; }
       .vt a:active .vt-ph img { transform: scale(.97); }
-      @media (hover: hover) and (pointer: fine) { .vt-row a:hover .vt-ph img { transform: translateY(-4px); } .vt-all:hover svg { transform: translateX(4px); } }
-      .vt a:focus-visible { outline: 1px solid #8a6a2f; outline-offset: 6px; }
-      @media (max-width: 860px) {
-        .vt { padding-block: 40px 30px; }
-        .vt-row { display: flex; gap: 30px; margin: 26px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-        .vt-row::-webkit-scrollbar { display: none; }
-        .vt-row > li { flex: 0 0 124px; scroll-snap-align: start; }
-        .vt-ph { height: 46px; } .vt-n { font-size: 15px; margin-top: 12px; } .vt-p { font-size: 13.5px; white-space: nowrap; } .vt-all { margin-top: 20px; font-size: 15px; }
-      }
+      @media (hover: hover) and (pointer: fine) { .vt-row a:hover .vt-ph img { transform: translateY(-3px); } .vt-all:hover { color: var(--gold); } .vt-all:hover svg { transform: translateX(3px); } }
+      .vt a:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+      @media (min-width: 861px) { .vt { padding-block: 44px 40px; } .vt h2 { font-size: 28px; } .vt-row { justify-content: space-between; margin-top: 18px; } .vt-row > li { flex-basis: 116px; } .vt-ph { height: 46px; } .vt-n { font-size: 14px; } .vt-p { font-size: 13px; } }
       @media (prefers-reduced-motion: reduce) { .vt-ph img, .vt-all svg { transition: none; } }
       .bs-links { padding: 8px 0 40px; background: var(--bg); }
       .bs-links .kw-more { margin: 0; }
@@ -260,16 +257,15 @@
          load by the Central (lib/optica/servicios.vendidos). Not #home-samples: js/main.js would repaint it with the most stocked ones -->
     <section class="vt" id="samples" aria-labelledby="samples-title">
       <div class="wrap">
-        <div class="vt-head"><h2 id="samples-title" data-i18n="home.samples">Best sellers</h2></div>
-        <ul class="vt-row"><li class="fcard" data-id="HOE-W-2738"><a href="marc-jacobs-marc-725-0aio00-hoe-w-2738.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-2738.webp" width="681" height="256" alt="Marc Jacobs MARC 725" loading="lazy" decoding="async"></span><span class="vt-n">Marc Jacobs</span><span class="vt-p">MARC 725 · $82</span></a></li>
-    <li class="fcard" data-id="HOE-M-990"><a href="carrera-carduc-009-05mo00-hoe-m-990.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-990.webp" width="717" height="174" alt="Carrera CARDUC 009" loading="lazy" decoding="async"></span><span class="vt-n">Carrera</span><span class="vt-p">CARDUC 009 · $67</span></a></li>
-    <li class="fcard" data-id="HOE-M-2110"><a href="lacoste-l2707-035-hoe-m-2110.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-2110.webp" width="696" height="187" alt="Lacoste L2707" loading="lazy" decoding="async"></span><span class="vt-n">Lacoste</span><span class="vt-p">L2707 · $69</span></a></li>
-    <li class="fcard" data-id="HOE-M-1677"><a href="gucci-gg1746oa-003-hoe-m-1677.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-1677.webp" width="671" height="213" alt="Gucci GG1746OA" loading="lazy" decoding="async"></span><span class="vt-n">Gucci</span><span class="vt-p">GG1746OA · $238</span></a></li>
-    <li class="fcard" data-id="HOE-S-1357"><a href="longchamp-lo761s-602-hoe-s-1357.html"><span class="vt-ph"><img src="assets/tryon/HOE-S-1357.webp" width="614" height="157" alt="Longchamp LO761S" loading="lazy" decoding="async"></span><span class="vt-n">Longchamp</span><span class="vt-p">LO761S · $78</span></a></li>
-    <li class="fcard" data-id="HOE-W-1985"><a href="montblanc-mb0193o-002-hoe-w-1985.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-1985.webp" width="659" height="196" alt="Montblanc MB0193O" loading="lazy" decoding="async"></span><span class="vt-n">Montblanc</span><span class="vt-p">MB0193O · $158</span></a></li>
-    <li class="fcard" data-id="HOE-W-3942"><a href="celine-cl50147i-052-hoe-w-3942.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-3942.webp" width="671" height="225" alt="Celine CL50147I" loading="lazy" decoding="async"></span><span class="vt-n">Celine</span><span class="vt-p">CL50147I · $158</span></a></li></ul>
+        <div class="vt-head"><h2 id="samples-title" data-i18n="home.samples">Best sellers</h2><a class="vt-all" href="catalogo.html"><span data-i18n="home.samplesAll">See all frames</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a></div>
+        <ul class="vt-row"><li class="fcard" data-id="HOE-W-2738"><a href="marc-jacobs-marc-725-0aio00-hoe-w-2738.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-2738.webp" width="681" height="256" alt="Marc Jacobs MARC 725" loading="lazy" decoding="async"></span><span class="vt-n">Marc Jacobs</span><span class="vt-p">$82</span></a></li>
+    <li class="fcard" data-id="HOE-M-990"><a href="carrera-carduc-009-05mo00-hoe-m-990.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-990.webp" width="717" height="174" alt="Carrera CARDUC 009" loading="lazy" decoding="async"></span><span class="vt-n">Carrera</span><span class="vt-p">$67</span></a></li>
+    <li class="fcard" data-id="HOE-M-2110"><a href="lacoste-l2707-035-hoe-m-2110.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-2110.webp" width="696" height="187" alt="Lacoste L2707" loading="lazy" decoding="async"></span><span class="vt-n">Lacoste</span><span class="vt-p">$69</span></a></li>
+    <li class="fcard" data-id="HOE-M-1677"><a href="gucci-gg1746oa-003-hoe-m-1677.html"><span class="vt-ph"><img src="assets/tryon/HOE-M-1677.webp" width="671" height="213" alt="Gucci GG1746OA" loading="lazy" decoding="async"></span><span class="vt-n">Gucci</span><span class="vt-p">$238</span></a></li>
+    <li class="fcard" data-id="HOE-S-1357"><a href="longchamp-lo761s-602-hoe-s-1357.html"><span class="vt-ph"><img src="assets/tryon/HOE-S-1357.webp" width="614" height="157" alt="Longchamp LO761S" loading="lazy" decoding="async"></span><span class="vt-n">Longchamp</span><span class="vt-p">$78</span></a></li>
+    <li class="fcard" data-id="HOE-W-1985"><a href="montblanc-mb0193o-002-hoe-w-1985.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-1985.webp" width="659" height="196" alt="Montblanc MB0193O" loading="lazy" decoding="async"></span><span class="vt-n">Montblanc</span><span class="vt-p">$158</span></a></li>
+    <li class="fcard" data-id="HOE-W-3942"><a href="celine-cl50147i-052-hoe-w-3942.html"><span class="vt-ph"><img src="assets/tryon/HOE-W-3942.webp" width="671" height="225" alt="Celine CL50147I" loading="lazy" decoding="async"></span><span class="vt-n">Celine</span><span class="vt-p">$158</span></a></li></ul>
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","numberOfItems":7,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://houseofeyeglasses.com/marc-jacobs-marc-725-0aio00-hoe-w-2738.html","name":"Marc Jacobs MARC 725 Transparent/Havana AIO"},{"@type":"ListItem","position":2,"url":"https://houseofeyeglasses.com/carrera-carduc-009-05mo00-hoe-m-990.html","name":"Carrera CARDUC 009 Dark Ruthenium Black 5MO"},{"@type":"ListItem","position":3,"url":"https://houseofeyeglasses.com/lacoste-l2707-035-hoe-m-2110.html","name":"Lacoste L2707 Grey 035"},{"@type":"ListItem","position":4,"url":"https://houseofeyeglasses.com/gucci-gg1746oa-003-hoe-m-1677.html","name":"Gucci GG1746OA Transparent Grey 003"},{"@type":"ListItem","position":5,"url":"https://houseofeyeglasses.com/longchamp-lo761s-602-hoe-s-1357.html","name":"Longchamp LO761S Matte Burgundy 602"},{"@type":"ListItem","position":6,"url":"https://houseofeyeglasses.com/montblanc-mb0193o-002-hoe-w-1985.html","name":"Montblanc MB0193O Black/Gold 002"},{"@type":"ListItem","position":7,"url":"https://houseofeyeglasses.com/celine-cl50147i-052-hoe-w-3942.html","name":"Celine CL50147I Dark Havana 052"}]}</script>
-        <a class="vt-all" href="catalogo.html"><span data-i18n="home.samplesAll">See all frames</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11.5 5.5 16 10l-4.5 4.5"/></svg></a>
       </div>
     </section>
 
