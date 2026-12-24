@@ -139,6 +139,7 @@
 /mens-black-glasses-8.html /mens-black-glasses.html 301
 /mens-black-glasses-9.html /mens-black-glasses.html 301
 /mens-clear-glasses-2.html /mens-clear-glasses.html 301
+/mens-half-rim-glasses-2.html /mens-half-rim-glasses.html 301
 /mens-oval-glasses-2.html /mens-oval-glasses.html 301
 /mens-rectangle-glasses-10.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-11.html /mens-rectangle-glasses.html 301
