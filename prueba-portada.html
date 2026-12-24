@@ -244,7 +244,15 @@
       @media (max-width: 860px) {
         .bs-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 20px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); scrollbar-width: none; }
         .bs-row::-webkit-scrollbar { display: none; }
-        .bs-row > li { flex: 0 0 62%; max-width: 270px; scroll-snap-align: start; }
+        .bs { padding-block: 44px; }
+        .bs-head h2 { font-size: 30px; }
+        .bs-all { font-size: 15px; }
+        .bs-row { gap: 12px; margin-top: 14px; }
+        .bs-row > li { flex: 0 0 41%; max-width: 190px; scroll-snap-align: start; }
+        .bs .fcard-tile { aspect-ratio: 5 / 4; }
+        .bs .fcard-meta { padding-top: 10px; gap: 2px; }
+        .bs .fcard-name { font-size: 15px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+        .bs .fcard-price { font-size: 14px; }
       }
       /* the links to lenses, brands and guides: last thing of the page, closed, plain words */
       .bs-links { padding: 8px 0 40px; background: var(--bg); }
