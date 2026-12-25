@@ -1,13 +1,13 @@
 {
- "v": "2026-12-25T17:57:41Z",
- "total": 12351,
+ "v": "2026-12-25T23:03:59Z",
+ "total": 12317,
  "chunks": {
-  "men": "data/c/men.6a6a29e8.json",
-  "women": "data/c/women.84cf2ee7.json",
-  "kids": "data/c/kids.06819a20.json",
-  "sun": "data/c/sun.8ba72603.json"
+  "men": "data/c/men.777ce393.json",
+  "women": "data/c/women.7a527a87.json",
+  "kids": "data/c/kids.9845d442.json",
+  "sun": "data/c/sun.c9948ed2.json"
  },
- "search": "data/s/index.6442b477.json",
+ "search": "data/s/index.8ea4e32b.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -135,6 +135,7 @@
    "Loewe",
    "Longchamp",
    "Lotto",
+   "Love Moschino",
    "Lucky Brand",
    "M Missoni",
    "MCM",
@@ -325,9 +326,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.40a2c7b1.json",
-  "men": "data/t/men.479c1df4.json",
+  "men": "data/t/men.a94554c5.json",
   "sun": "data/t/sun.d3c8dd9d.json",
-  "women": "data/t/women.82183ba5.json"
+  "women": "data/t/women.2747d1d0.json"
  },
  "fr": 1,
  "pages": 1
