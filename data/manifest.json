@@ -1,13 +1,13 @@
 {
- "v": "2026-12-28T07:50:04Z",
- "total": 12192,
+ "v": "2026-12-28T23:05:21Z",
+ "total": 12215,
  "chunks": {
-  "men": "data/c/men.c229949a.json",
-  "women": "data/c/women.4459a2e0.json",
-  "kids": "data/c/kids.400de737.json",
-  "sun": "data/c/sun.b5c3c2ef.json"
+  "men": "data/c/men.d2e6f9f3.json",
+  "women": "data/c/women.caa939e0.json",
+  "kids": "data/c/kids.2ca4d64b.json",
+  "sun": "data/c/sun.67c350f4.json"
  },
- "search": "data/s/index.9b621f74.json",
+ "search": "data/s/index.7085265b.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -71,7 +71,6 @@
    "Dior",
    "Dita",
    "Dolce & Gabbana",
-   "Donna Karan",
    "Donna Karan New York",
    "Draper James",
    "Dries Van Noten by Linda Farrow",
@@ -121,7 +120,6 @@
    "KARL LAGERFELD",
    "Kartell",
    "Kate Spade",
-   "Kenneth Cole",
    "Kenneth Cole New York",
    "Kenneth Cole Reaction",
    "Kenzo",
@@ -129,7 +127,6 @@
    "L.G.R.",
    "Lacoste",
    "Lanvin",
-   "Levi's",
    "Levis",
    "Liz Claiborne",
    "Loewe",
@@ -178,7 +175,6 @@
    "Prada",
    "Prada Sport",
    "Prive Revaux",
-   "Pucci",
    "Pure",
    "Quay",
    "Quiksilver",
@@ -199,7 +195,6 @@
    "Scotch & Soda",
    "Silhouette",
    "Skechers",
-   "Smith",
    "Smith Optics",
    "Spyder",
    "Stella McCartney",
@@ -325,9 +320,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.40a2c7b1.json",
-  "men": "data/t/men.e081d839.json",
+  "men": "data/t/men.45655b9c.json",
   "sun": "data/t/sun.d3c8dd9d.json",
-  "women": "data/t/women.850ae357.json"
+  "women": "data/t/women.bde56ef5.json"
  },
  "fr": 1,
  "pages": 1
