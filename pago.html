@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="css/styles.dd5f8add68.css">
   <link rel="stylesheet" href="css/pages/receta.93ea8936f9.css">
   <link rel="stylesheet" href="css/pages/carrito.3eb4c85829.css">
-  <link rel="stylesheet" href="css/pages/pago.edc3bf5ef5.css">
+  <link rel="stylesheet" href="css/pages/pago.5490e29db8.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V0LM7KG67S"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-V0LM7KG67S");</script>
   <script>
@@ -111,6 +111,11 @@
       </header>
 
       <div class="pay-layout" id="pay-layout">
+        <!-- 12/28 (Armando: «arregla la página de pago en el teléfono»): en una sola columna el formulario va PRIMERO y el resumen entero
+             debajo; arriba queda solo esta línea con el total (la pinta paintSummary de pago3.js). En dos columnas no se ve. -->
+        <dl class="cart-sum pay-mini" id="pay-mini">
+          <div class="cart-sum-total"><dt data-i18n="cart.total">Total</dt><dd id="pay-mini-total"></dd></div>
+        </dl>
         <form class="pay-form" id="pay-form" novalidate aria-busy="true">
           <p class="pay-wait" id="pay-wait" role="status" data-i18n="pay.preparing">Preparing your secure payment…</p>
 
@@ -341,6 +346,6 @@
   <script src="js/cart.dd14919f61.js"></script>
   <script src="https://js.stripe.com/endive/stripe.js"></script>
   <script src="js/data/rx-states.3f02b8b820.js"></script>
-  <script src="js/pages/pago3.6a1ae9761e.js"></script>
+  <script src="js/pages/pago3.6705a33690.js"></script>
 </body>
 </html>

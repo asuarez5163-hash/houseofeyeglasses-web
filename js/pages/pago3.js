@@ -100,6 +100,7 @@
     $('#pay-sum-tax').textContent = taxed ? tax.amount : '';
     $('#pay-sum-tax-row').style.display = taxed ? '' : 'none';
     $('#pay-sum-total').textContent = session && session.total && session.total.total && session.total.total.amount ? session.total.total.amount : C.price(C.total() + shipping());
+    const mini = $('#pay-mini-total'); if (mini) mini.textContent = $('#pay-sum-total').textContent;   // 12/28: the same total on top of the form (one column)
     paintSubmit();
     document.title = T('pay.meta');
   }

@@ -68,8 +68,12 @@ main.pay-page { position: relative; padding-bottom: 0; }
   .pay-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(32px, 4vw, 64px); }
   .pay-aside { position: sticky; top: calc(var(--header-h) + 32px); }
 }
+/* 12/28: one column = the form first (the first field shows on the first screen of a phone), the whole summary after it;
+   on top only the total, as one hairline row (.pay-mini). Before, the summary went first (order: -1) and pushed the form a screen down. */
+.pay-mini { display: none; }
 @media (max-width: 1099px) {
-  .pay-aside { order: -1; }
+  .pay-mini { display: grid; margin-bottom: -8px; }
+  .pay-mini > .cart-sum-total { margin-top: 0; padding: 16px 0 0; }
 }
 @media (max-width: 600px) {
   .pay-form, .pay-aside { padding: 20px 18px; }
