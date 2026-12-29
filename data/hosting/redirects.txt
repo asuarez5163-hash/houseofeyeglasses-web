@@ -36,7 +36,6 @@
 /black-glasses-16.html /black-glasses.html 301
 /black-glasses-17.html /black-glasses.html 301
 /black-glasses-18.html /black-glasses.html 301
-/black-glasses-8.html /black-glasses.html 301
 /black-glasses-9.html /black-glasses.html 301
 /black-rectangle-glasses-4.html /black-rectangle-glasses.html 301
 /black-rectangle-glasses-5.html /black-rectangle-glasses.html 301
