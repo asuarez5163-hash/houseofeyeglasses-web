@@ -41,7 +41,7 @@
   const remove = id => { const d = get(); d.items = d.items.filter(i => i.id !== id); write(d); };
   const update = (id, patch) => { const d = get(); const it = d.items.find(i => i.id === id); if (it) Object.assign(it, patch); write(d); };
   const clear = () => write({ items: [], ship: get().ship || null });   // the ZIP stays for the next purchase
-  const ship = () => get().ship || null;
+  const ship = () => null;   // 12/28 (Armando: «quita el zip code»): the ZIP code is no longer asked in the lens steps, so the cart has none to show, to require or to send (an older cart may still carry one: it is ignored)
   const setShip = o => { const s = cleanShip(o); if (!s) return; const d = get(); d.ship = s; write(d); };
   // PD as the cart shows it: "31.5/32" (one per eye), "63" (one number) or '' (not given: the store measures it)
   const pdText = pd => (pd && pd.mode === 'own' ? (pd.kind === 'one' || !(pd.od && pd.os) ? (pd.total || '') : `${pd.od}/${pd.os}`) : '');
@@ -50,7 +50,7 @@
   // the ZIP, and only where one of them is in the cart is the ZIP asked before paying. Non-prescription glasses never ask for it.
   const RX_USES = ['single', 'progressive', 'office'];
   const needsRx = it => RX_USES.includes(it.use);
-  const needsShip = () => get().items.some(needsRx);
+  const needsShip = () => false;   // 12/28: no ZIP code is required any more (see ship)
   const needsDoc = it => { const sh = ship(), R = window.hoeRxStates; return !!(sh && R && R.strict(sh.state) && needsRx(it)); };
   const hasDoc = it => { const d = it.rx && it.rx.doc; return !!(d && String(d.name || '').trim().length >= 2 && String(d.phone || '').replace(/\D/g, '').length >= 10); };
   // 12/20 (fix 5: «mensajes falsos de prescription uploaded»): the Worker keeps an uploaded file 30 days, so a file older than 29 days is

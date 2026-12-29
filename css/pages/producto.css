@@ -183,6 +183,13 @@ details.cfg-step[open]:not(.is-closing) .cfg-body { opacity: 1; transition-delay
 .cfg-group { margin: 18px 0 6px; font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--gold); }
 .cfg-opts > .cfg-group:first-child { margin-top: 10px; }
 .cfg-incl { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+/* 12/28: under a marked extra that asks for more (a polarized lens: its colour; a sun tint: its colour and solid or gradient). It belongs to
+   the row above it: that row loses its line and this block carries it. Words with a gold dot, no boxes. */
+.cfg-sub { display: grid; gap: 2px; padding: 0 0 12px 38px; border-bottom: 1px solid var(--line); }
+.cfg-opt:has(+ .cfg-sub:not([hidden])) { border-bottom-color: transparent; }
+.cfg-sub-g { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
+.cfg-sub-one { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); }
+.cfg-sub-l { flex: none; min-width: 56px; font: 500 var(--fs-caps)/1.2 var(--font-ui); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-3); }
 .cfg-opt.is-locked { cursor: default; }
 .cfg-opt.is-locked .price { color: var(--gold); }
 
@@ -205,6 +212,8 @@ details.cfg-step[open]:not(.is-closing) .cfg-body { opacity: 1; transition-delay
 .cfg-opt .price { font-size: 13px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
 @media (hover: hover) and (pointer: fine) { .cfg-opt:hover { background: var(--bg-2); } }
 .cfg-opt.is-pressed { background: var(--bg-3); transition-duration: 0ms; }
+/* 12/28: an option that cannot go with what is marked (polarized · sun tint · light-responsive: one of the three): off, not clickable */
+.cfg-opt.is-off { opacity: .32; pointer-events: none; cursor: default; }
 
 /* step 3: the sample lens first, the options under it (it reacts to the option marked or under the pointer) */
 .cfg-body-in--lenses { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 48px; }
@@ -215,6 +224,12 @@ details.cfg-step[open]:not(.is-closing) .cfg-body { opacity: 1; transition-delay
 .cfg-demo .demo-hint-touch { display: none; }
 @media (hover: none) { .cfg-demo .demo-hint-touch { display: inline; } .cfg-demo .demo-hint-mouse { display: none; } }
 .cfg-add { grid-column: 1; }
+.cfg-body-in--lenses > .cfg-next { grid-column: 1; justify-self: start; }
+/* 12/28: under the steps, «Add to cart»: it shows when nothing is left to choose (with no prescription, with the line saying everything
+   is included). The prescription and the PD are the last step, so this button closes the purchase of the lens. */
+.cfg-foot { padding: 28px 0 8px 58px; }
+.cfg-foot .cfg-incl { margin: 0 0 20px; max-width: 52ch; }
+.cfg-foot .cfg-add { margin-top: 0; width: 100%; max-width: 420px; }
 .cfg-body-in--lenses #cfg-errs4 { grid-column: 1; }
 
 /* step 2: the prescription (same fields as receta.html), on --bg-3 with a --line rule, gold on focus */
@@ -350,6 +365,8 @@ details.cfg-step[open]:not(.is-closing) .cfg-body { opacity: 1; transition-delay
   .cfg-step summary { grid-template-columns: 36px minmax(0, 1fr) auto; column-gap: 12px; min-height: 68px; }
   .cfg-n { font-size: 28px; }
   .cfg-body-in { padding-left: 0; }
+  .cfg-foot { padding-left: 0; }
+  .cfg-foot .cfg-add { max-width: none; }
   .cfg-demo .lens-demo { max-width: 250px; }
   .rxf-eye { grid-template-columns: 1fr; row-gap: 6px; }
   .rxf-eye-h { margin-bottom: 0; }

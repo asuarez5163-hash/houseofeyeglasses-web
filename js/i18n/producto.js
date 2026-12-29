@@ -37,8 +37,8 @@ Object.assign(window.HOE_I18N.en, {
   "prod.kickerSun": "Sunglasses",
 
   "cfg.title": "Choose your lenses",
-  "cfg.lead": "Three short steps. A licensed optician checks everything before the lab starts.",
-  "cfg.stepZip": "ZIP code", "cfg.step1": "Use", "cfg.step2": "Prescription", "cfg.step3": "Lenses",
+  "cfg.lead": "A few short steps. A licensed optician checks every prescription before the lab starts.",
+  "cfg.stepZip": "ZIP code", "cfg.step1": "Prescription type", "cfg.stepType": "Lens type", "cfg.stepMat": "Lens material", "prod.lensesBuy": "Select lenses and buy", "cfg.step2": "Prescription", "cfg.step3": "Lenses",
   "cfg.tierTitle": "Progressive design", "cfg.nonrxSun": "Included: the sunglasses come with their own sun lenses, just as they arrive. There is nothing to add.", "prod.onePiece": "with its sun lens · one single lens across both eyes, so it cannot be made with a prescription", "prod.lx.sunTint": "With prescription lenses and sun tint from {single}",
   "cfg.nonrx": "Included: the frame comes with its own clear lenses and their coatings, just as it arrives. There is nothing to add.", "cfg.matTitle": "Lens material", "cfg.extraTitle": "Treatments", "cfg.excl": "Light-responsive and sun tint don’t go on the same lens (one darkens by itself in the sun, the other stays dark), so we took off {x}.", "cfg.edit": "Edit", "cfg.next": "Continue", "cfg.addToCart": "Add to cart", "cfg.rec": "Recommended",
   "cfg.missing": "Finish step {n} first", "cfg.added": "Added ✓",
@@ -49,7 +49,7 @@ Object.assign(window.HOE_I18N.en, {
   "cfg.zipStrict": "{state}. The law here asks us to verify your prescription: upload a copy, or type it and add your eye doctor below.",
   "cfg.errZip": "Type the 5-digit ZIP code where we ship.", "cfg.errZipState": "Choose your state.",
   "cfg.demo.single": "The same power across the whole lens.", "cfg.demo.progressive": "Three zones, no line: far at the top, reading at the bottom.",
-  "cfg.demo.blue": "A faint tint that filters part of the blue light.", "cfg.demo.sun": "In sunlight it darkens; back indoors it clears.",
+  "cfg.demo.blue": "A faint tint that filters part of the blue light.", "cfg.demo.sun": "In sunlight it darkens; back indoors it clears.", "cfg.demo.tint": "A sun tint keeps its color all the time, indoors and out.", "cfg.demo.polarized": "A polarized lens cuts the glare off water, roads and glass.", "cfg.subColor": "Color", "cfg.subStyle": "Tint", "cfg.subErrColor": "Choose the color for {x}.", "cfg.subErrStyle": "Choose solid or gradient for {x}.", "cfg.exclSun": "A lens takes only one of these three: polarized, sun tint or light-responsive, so we took off {x}.", "cfg.exclBlue": "A polarized or tinted sun lens does not take the blue-light filter, so we took it off.",
   "cfg.demo.ar": "The reflection is gone. That is the anti-reflective coating at work.",
 
   "rx.none": "No prescription needed for this choice.",
@@ -113,8 +113,8 @@ Object.assign(window.HOE_I18N.es, {
   "prod.kickerSun": "Lentes de sol",
 
   "cfg.title": "Elige tus lentes",
-  "cfg.lead": "Tres pasos cortos. Un óptico con licencia revisa todo antes de que el laboratorio empiece.",
-  "cfg.stepZip": "Código postal", "cfg.step1": "Uso", "cfg.step2": "Receta", "cfg.step3": "Lentes",
+  "cfg.lead": "Unos pasos cortos. Un óptico con licencia revisa cada receta antes de que el laboratorio empiece.",
+  "cfg.stepZip": "Código postal", "cfg.step1": "Tipo de receta", "cfg.stepType": "Tipo de lente", "cfg.stepMat": "Material del lente", "prod.lensesBuy": "Elegir lentes y comprar", "cfg.step2": "Receta", "cfg.step3": "Lentes",
   "cfg.tierTitle": "Diseño del progresivo", "cfg.nonrxSun": "Incluido: las gafas vienen con sus propios lentes de sol, tal como llegan. No hay nada que agregar.", "prod.onePiece": "con su lente de sol · es un solo cristal para los dos ojos: no se puede hacer con receta", "prod.lx.sunTint": "Con lentes graduados y tinte solar desde {single}",
   "cfg.nonrx": "Incluido: el armazón viene con sus lentes transparentes y sus tratamientos, tal como llega. No hay nada que agregar.", "cfg.matTitle": "Material del lente", "cfg.extraTitle": "Tratamientos", "cfg.excl": "El fotocromático y el tinte de sol no van en el mismo lente (uno se oscurece solo al sol, el otro queda siempre oscuro), así que quitamos {x}.", "cfg.edit": "Editar", "cfg.next": "Continuar", "cfg.addToCart": "Agregar al carrito", "cfg.rec": "Recomendado",
   "cfg.missing": "Termina primero el paso {n}", "cfg.added": "Añadido ✓",
@@ -125,7 +125,7 @@ Object.assign(window.HOE_I18N.es, {
   "cfg.zipStrict": "{state}. La ley aquí nos pide verificar tu receta: sube una copia, o escríbela y agrega a tu doctor de los ojos abajo.",
   "cfg.errZip": "Escribe el código postal (5 dígitos) donde enviamos.", "cfg.errZipState": "Elige tu estado.",
   "cfg.demo.single": "La misma graduación en todo el lente.", "cfg.demo.progressive": "Tres zonas sin línea: lejos arriba, lectura abajo.",
-  "cfg.demo.blue": "Un tinte apenas visible que filtra parte de la luz azul.", "cfg.demo.sun": "Con el sol se oscurece; adentro vuelve a aclararse.",
+  "cfg.demo.blue": "Un tinte apenas visible que filtra parte de la luz azul.", "cfg.demo.sun": "Con el sol se oscurece; adentro vuelve a aclararse.", "cfg.demo.tint": "El tinte de sol mantiene su color todo el tiempo, adentro y afuera.", "cfg.demo.polarized": "El polarizado quita el reflejo del agua, de la calle y de los cristales.", "cfg.subColor": "Color", "cfg.subStyle": "Tinte", "cfg.subErrColor": "Elige el color de {x}.", "cfg.subErrStyle": "Elige sólido o degradado para {x}.", "cfg.exclSun": "Un lente lleva solo una de estas tres: polarizado, tinte de sol o fotocromático, así que quitamos {x}.", "cfg.exclBlue": "Un lente de sol polarizado o con tinte no lleva el filtro de luz azul, así que lo quitamos.",
   "cfg.demo.ar": "El reflejo desapareció. Eso hace el antirreflejo.",
 
   "rx.none": "Esta opción no necesita receta.",

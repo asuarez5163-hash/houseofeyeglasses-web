@@ -58,11 +58,23 @@ window.HOE_LENS_OPTIONS = {
       en: { name: 'Light-responsive', text: 'Clear indoors and darkens in sunlight, so one pair works everywhere.', for: 'Going in and out all day with one pair.' },
       es: { name: 'Fotocromáticos', text: 'Transparentes adentro y se oscurecen al sol: un solo par para todo.', for: 'Entrar y salir todo el día con un solo par.' } },
     { id: 'polarized', price: null,
-      en: { name: 'Polarized sun lenses', text: 'Cuts the glare off the Bay, the beach and wet roads after an afternoon storm. Prescription available.', for: 'Driving and fishing.' },
-      es: { name: 'Solares polarizados', text: 'Quita el reflejo de la bahía, de la playa y de la calle mojada después del aguacero. También con graduación.', for: 'Manejar y pescar.' } },
+      en: { name: 'Polarized', text: 'Cuts the glare off water, wet roads and windshields, so you see clearly in bright sun.', for: 'Driving, the beach and fishing.' },
+      es: { name: 'Polarizados', text: 'Quitan el reflejo del agua, de la calle mojada y de los cristales, para ver claro a pleno sol.', for: 'Manejar, la playa y pescar.' } },
     { id: 'tint', price: null,
       en: { name: 'Sun tint', text: 'A solid or gradient color tint for everyday sunglasses.', for: 'Everyday sunglasses and a fashion look.' },
       es: { name: 'Tinte solar', text: 'Tinte de color sólido o degradado para lentes de sol del día a día.', for: 'Lentes de sol del día a día y un look de moda.' } },
+  ],
+  // 12/28 (Armando): what a polarized lens and a sun tint ask next (its colour; solid or gradient). Each choice travels as one more id in
+  // the line's coatings and has no price of its own. They live HERE, not in `coatings`: the pages that list every coating (lentes.html)
+  // must not show them as lens options.
+  choices: [
+    { id: 'polarized-blue', en: { name: 'Blue' }, es: { name: 'Azul' } },
+    { id: 'polarized-grey', en: { name: 'Grey' }, es: { name: 'Gris' } },
+    { id: 'polarized-brown', en: { name: 'Brown' }, es: { name: 'Marrón' } },
+    { id: 'tint-grey', en: { name: 'Grey' }, es: { name: 'Gris' } },
+    { id: 'tint-brown', en: { name: 'Brown' }, es: { name: 'Marrón' } },
+    { id: 'tint-solid', en: { name: 'Solid' }, es: { name: 'Sólido' } },
+    { id: 'tint-gradient', en: { name: 'Gradient' }, es: { name: 'Degradado' } },
   ],
 };
 

@@ -69,7 +69,7 @@
     const use = find('uses', it.use), mat = find('materials', it.material);
     // every coating in the line is one the customer chose and pays for (since 11/04 none is included: js/pages/producto.js
     // LOCKED = []), so all of them are listed; before 11/18 anti-reflective and scratch were hidden here as if included
-    const extras = (it.coatings || []).map(id => find('coatings', id)).filter(Boolean).map(c => loc(c).name);
+    const extras = (it.coatings || []).map(id => find('coatings', id) || find('choices', id)).filter(Boolean).map(c => loc(c).name);   // 12/28: choices = the colour of a polarized lens, the colour and style of a tint
     const tier = it.use === 'progressive' ? find('tiers', it.tier || 'estandar') : null;
     const lenses = [loc(use).name, tier ? loc(tier).name : '', loc(mat).name, ...extras].filter(Boolean).join(' · ');
     return `<li class="cart-line" data-id="${esc(it.id)}">
