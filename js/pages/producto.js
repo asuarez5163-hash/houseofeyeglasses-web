@@ -161,7 +161,7 @@
   const ship0 = window.hoeCart && window.hoeCart.ship ? window.hoeCart.ship() : null;   // the ZIP the visitor already gave (one per cart)
   const state = {
     zip: '', st: '',   // 12/28: the ZIP code is no longer asked (kept empty: the eye-doctor rule reads the state)
-    use: onePiece ? 'non-rx' : editing ? editing.use : 'single',
+    use: onePiece ? 'non-rx' : editing ? editing.use : '',   // 12/29 (Armando: «no puedes caer en single vision… tienes que dejar que el cliente escoja»): nothing chosen until the visitor picks
     material: editing ? editing.material : null,
     sub: subsFrom(editing ? editing.coatings : []),   // the colour / style chosen for a polarized lens or a sun tint (SUBS)
     extras: new Set(editing ? (editing.coatings || []).filter(id => !LOCKED.includes(id) && !OFFERED_NOT.includes(id) && !SUB_IDS.includes(id)) : []),   // 12/28 (Armando: «ahí no puede haber nada marcado… cuando la persona llegue con el single vision, no puede haber nada marcado previamente»): NOTHING comes marked, not even the sun tint of a sunglass with a prescription (it was marked, and in the price, since 12/22): the customer marks what they want
@@ -580,12 +580,12 @@
   // sigue siendo mi última opción?»): «Non-prescription» goes FIRST — it is what most people buy — then the lenses with a prescription.
   const USES = () => { const l = OPTS.uses.filter(u => (onePiece ? u.id === 'non-rx' : !(isSun && u.id === 'office'))); return [...l.filter(u => u.id === 'non-rx'), ...l.filter(u => u.id !== 'non-rx')]; };
   function renderUse() {
-    bodyEl(2).innerHTML = `<div class="cfg-body-in"><div class="cfg-opts">${USES().map(u => opt('radio', 'use', u.id === 'non-rx' ? u : Object.assign({}, u, { desc: true, withFor: true, price: piezaPrecio(u.id) }), u.id === state.use)).join('')}</div></div>`;
+    bodyEl(2).innerHTML = `<div class="cfg-body-in"><div class="cfg-opts">${USES().map(u => opt('radio', 'use', u.id === 'non-rx' ? u : Object.assign({}, u, { desc: true, withFor: true, price: piezaPrecio(u.id) }), u.id === state.use)).join('')}</div>${errBox(2)}</div>`;
   }
   bodyEl(2).addEventListener('click', e => {
     const r = e.target.closest('input[name="use"]'); if (!r) return;
     if (state.use !== r.value) { state.use = r.value; state.material = null; renderRx(); renderLens(); }
-    state.done[2] = true;
+    state.done[2] = true; showErrs(2, []);
     renderBar(); syncFlow();
     if (noRx()) { const f = $('#cfg-foot'); if (f) setTimeout(() => f.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' }), 80); }   // nothing else to choose: «Add to cart» is right under it
     else openStep(nextOf(2));
@@ -903,6 +903,9 @@
       : `<div class="cfg-sub-g" role="radiogroup" aria-label="${T(g.label)}"><span class="cfg-sub-l">${T(g.label)}</span>` + g.ids.map(x =>
         `<label class="rxf-pd-opt" data-press><input type="radio" name="sub-${id}-${g.key}" value="${x}"${state.sub[id + '.' + g.key] === x ? ' checked' : ''}><span class="dot"></span><span>${choiceName(x)}</span></label>`).join('') + `</div>`)).join('') + `</div>`);
   const subMissing = () => (noRx() ? [] : Object.keys(SUBS).filter(id => state.extras.has(id)).flatMap(id => SUBS[id].filter(g => !subVal(id, g)).map(g => fill(T(g.err), { x: loc(OPTS.coatings.find(c => c.id === id)).name }))));
+  // 12/29 (Armando): sunglasses with a prescription always get a lens with colour: one of the three (polarized, sun tint, light-responsive) is required
+  const sunMissing = () => (isSun && !noRx() && !TRIO.some(x => state.extras.has(x)) ? [T('cfg.sunPick')] : []);
+  const lensMissing = () => [...sunMissing(), ...subMissing()];
   const coatingsOut = () => [...LOCKED, ...[...state.extras].flatMap(id => [id, ...(SUBS[id] || []).map(g => subVal(id, g)).filter(Boolean)])];
   const DEMO_OF = { 'light-responsive': 'sun', 'blue-light': 'blue', 'anti-reflective': 'ar', polarized: 'sun', tint: 'sun' };
   const recommended = () => {
@@ -918,7 +921,7 @@
   CAT.manifest().then(m => { tierPrices = (m && m.lentes && m.lentes.progressive) || null; piezaPrices = (m && m.lentes && (m.lentes.piezas || m.lentes.extras)) || {}; lxNums = { single: piezaPrecio('single'), sun: piezaPrecio('single') && piezaPrecio('tint') ? piezaPrecio('single') + piezaPrecio('tint') : 0, estandar: tierPrices && Number(tierPrices.estandar) }; renderUse(); renderLens(); renderBar(); paintLx(); });
   const showTiers = () => state.use === 'progressive' && !!tierPrices && (OPTS.tiers || []).some(t => Number(tierPrices[t.id]) > 0);
   const noRx = () => state.use === 'non-rx';       // «Sin graduación» = el armazón tal cual, con sus lentes de muestra: todo incluido, nada que elegir ni cobrar
-  const extrasPrice = () => noRx() ? 0 : [state.use, state.material, ...state.extras].reduce((s, id) => s + (piezaPrecio(id) || 0), 0);
+  const extrasPrice = () => noRx() || !state.use ? 0 : [state.use, state.material, ...state.extras].reduce((s, id) => s + (piezaPrecio(id) || 0), 0);
   const lensPrice = () => (showTiers() ? Number(tierPrices[state.tier]) || 0 : 0) + extrasPrice();
   const totalPrice = () => (Number(frame.p) || 0) + lensPrice();
   const tierName = () => { const t = (OPTS.tiers || []).find(x => x.id === state.tier); return t ? loc(t).name : ''; };
@@ -1053,9 +1056,16 @@
   opts4.addEventListener('focusout', e => { if (!opts4.contains(e.relatedTarget)) demoRest(); });
 
   // ---- bar, summaries, flow ----
+  // 12/29 (Armando: «dé el precio con un acento para que vea lo que va cambiando»): the figure is the accent of the bar; with nothing
+  // chosen it is the frame's price, and each choice of the visitor that moves it makes the figure pulse once
+  let barTotal = null, barLive = false;
+  ['pointerdown', 'keydown'].forEach(ev => $('#cfg-form').addEventListener(ev, () => { barLive = true; }, { capture: true, once: true }));
   function renderBar() {
+    const total = totalPrice(), el = $('#cfg-bar-price');
     $('#cfg-bar-name').textContent = `${name} · ${CAT.colorName(frame)}`;
-    $('#cfg-bar-price').textContent = `${CAT.price(totalPrice())} · ${T('prod.included')}`;
+    el.innerHTML = `<span class="cfg-bar-n">${CAT.price(total)}</span><span class="cfg-bar-w"> · ${T(state.use ? 'prod.included' : 'cfg.barFrame')}</span>`;
+    if (barLive && barTotal !== null && total !== barTotal) { el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
+    barTotal = total;
     renderSummaries();
   }
   const fmt = v => (!v || Number(v) === 0 ? '0.00' : (Number(v) > 0 ? '+' : MINUS) + Math.abs(Number(v)).toFixed(2));
@@ -1131,10 +1141,16 @@
     box.innerHTML = errs.length ? `<ul>${errs.map(e => `<li>${e}</li>`).join('')}</ul>` : '';
     if (errs.length) box.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
   }
+  const needUse = () => { if (state.use) return false; openStep(2, false); showErrs(2, [T('cfg.pickUse')]); return true; };
+  $('#cfg-form').addEventListener('click', e => {       // capture: before the accordion opens the row
+    const sum = e.target.closest('details.cfg-step > summary'); if (!sum || state.use || sum.parentElement === stepEl(2)) return;
+    e.preventDefault(); e.stopPropagation(); needUse();
+  }, true);
   $('#cfg-form').addEventListener('click', e => {
     const b = e.target.closest('[data-next]'); if (!b) return;
+    if (needUse()) return;
     const n = Number(b.dataset.next);
-    if (n === 4) { const miss = subMissing(); showErrs(4, miss); if (miss.length) return; }   // a polarized lens or a sun tint: its colour (and solid or gradient) first
+    if (n === 4) { const miss = lensMissing(); showErrs(4, miss); if (miss.length) return; }   // sunglasses: one of the three sun lenses first · a polarized lens or a sun tint: its colour (and solid or gradient) first
     state.done[n] = true;
     renderSummaries(); syncFlow();
     if (nextOf(n)) openStep(nextOf(n));
@@ -1152,7 +1168,7 @@
   STEPS.forEach(n => stepEl(n).addEventListener('toggle', syncActive));
   function openCfg(step) {
     step = Number(step) || 2;
-    if (!STEPS.includes(step) || noRx()) step = 2;   // 12/28: no ZIP step; with no prescription only the first step is there
+    if (!STEPS.includes(step) || noRx() || !state.use) step = 2;   // 12/28: no ZIP step; with no prescription only the first step is there
     cfg.classList.add('is-active');
     cta.setAttribute('aria-expanded', 'true');
     openStep(step || 1, false);
@@ -1170,7 +1186,8 @@
   let addedTimer = 0;
   $('#cfg-form').addEventListener('click', e => {
     if (!e.target.closest('#cfg-add') || !window.hoeCart || addBtn.dataset.busy || !inStock) return;
-    { const miss = subMissing(); if (miss.length) { openStep(4, false); showErrs(4, miss); return; } }
+    if (needUse()) return;
+    { const miss = lensMissing(); if (miss.length) { openStep(4, false); showErrs(4, miss); return; } }
     const errsRx = validateRx();                    // 12/28: the prescription and the PD are the last thing asked, so they are checked here
     if (errsRx.length) { if (!stepEl(3).open) openStep(3, false); showErrs(3, errsRx); return; }
     showErrs(3, []);
@@ -1193,6 +1210,31 @@
     const cartBtn = document.querySelector('.cart-btn');
     if (cartBtn && cartBtn.getAttribute('aria-expanded') !== 'true') setTimeout(() => cartBtn.click(), 180);
   });
+
+  /* 12/29 (Armando: «en similar frames to explore ponlos en una carrilera, no con letras que rueden»): the links the Central writes in
+     #pdp-chain become the tiles of a rail, each with the frame's clean photo (assets/p/<SKU>.webp: the SKU is in the link's own address).
+     Same links, same order (the page is the Central's memory of the chain); without this script it is still the list of links. */
+  (() => {
+    const chain = document.getElementById('pdp-chain'); if (!chain) return;
+    const skuOf = a => { const m = /-(hoe-[a-z]+-\d+)\.html(?:[?#].*)?$/i.exec(a.getAttribute('href') || ''); return m ? m[1].toUpperCase() : ''; };
+    const arrow = d => `<button type="button" data-dir="${d}" aria-label="${T(d < 0 ? 'prod.railPrev' : 'prod.railNext')}" data-i18n-aria="${d < 0 ? 'prod.railPrev' : 'prod.railNext'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d < 0 ? 'M12.5 4.5 7 10l5.5 5.5' : 'M7.5 4.5 13 10l-5.5 5.5'}"/></svg></button>`;
+    chain.querySelectorAll('ul.pdp-lenslist').forEach(ul => {
+      const links = [...ul.querySelectorAll('li > a[href]')];
+      if (!links.length || !links.every(skuOf)) return;
+      links.forEach(a => {
+        const tile = document.createElement('span'), im = new Image();
+        tile.className = 'chain-tile'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 800; im.height = 800;
+        im.addEventListener('error', () => im.remove());
+        im.src = 'assets/p/' + skuOf(a) + '.webp';
+        tile.appendChild(im); a.prepend(tile);
+      });
+      ul.classList.add('pdp-rail');
+      const nav = document.createElement('div'); nav.className = 'pdp-rail-nav'; nav.innerHTML = arrow(-1) + arrow(1); ul.after(nav);
+      const sync = () => { const max = ul.scrollWidth - ul.clientWidth, x = ul.scrollLeft; ul.classList.toggle('is-end', max - x < 6); nav.hidden = max < 6; nav.children[0].disabled = x < 6; nav.children[1].disabled = max - x < 6; };
+      nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ul.scrollBy({ left: Number(b.dataset.dir) * ul.clientWidth * .8, behavior: reduced.matches ? 'auto' : 'smooth' }); });
+      ul.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync, { passive: true }); sync();
+    });
+  })();
 
   /* =========================================================
      Second read: the same model in its other colours, then the same shape (the global card)
