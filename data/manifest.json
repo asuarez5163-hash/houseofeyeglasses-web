@@ -1,13 +1,13 @@
 {
- "v": "2026-12-29T12:32:25Z",
- "total": 12200,
+ "v": "2026-12-29T17:27:15Z",
+ "total": 12199,
  "chunks": {
   "men": "data/c/men.74ba87bb.json",
-  "women": "data/c/women.46655182.json",
+  "women": "data/c/women.efa2e5c8.json",
   "kids": "data/c/kids.0e43b01a.json",
   "sun": "data/c/sun.c49072a8.json"
  },
- "search": "data/s/index.8420c0c7.json",
+ "search": "data/s/index.d8bfda37.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
