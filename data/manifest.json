@@ -1,5 +1,5 @@
 {
- "v": "2026-12-28T23:05:21Z",
+ "v": "2026-12-29T03:34:48Z",
  "total": 12215,
  "chunks": {
   "men": "data/c/men.d2e6f9f3.json",
@@ -315,7 +315,7 @@
    "blue-light": 29,
    "light-responsive": 109,
    "polarized": 79,
-   "tint": 29
+   "tint": 39
   }
  },
  "tryon": {
