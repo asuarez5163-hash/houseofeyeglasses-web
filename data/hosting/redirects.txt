@@ -36,7 +36,6 @@
 /black-glasses-16.html /black-glasses.html 301
 /black-glasses-17.html /black-glasses.html 301
 /black-glasses-18.html /black-glasses.html 301
-/black-glasses-8.html /black-glasses.html 301
 /black-glasses-9.html /black-glasses.html 301
 /black-rectangle-glasses-4.html /black-rectangle-glasses.html 301
 /black-rectangle-glasses-5.html /black-rectangle-glasses.html 301
@@ -109,7 +108,6 @@
 /extra-wide-glasses-3.html /extra-wide-glasses.html 301
 /extra-wide-glasses-4.html /extra-wide-glasses.html 301
 /ferrari-fz8018d-529-hoe-m-1620.html /ferrari-scuderia-fz8018d-529-hoe-m-1620.html 301
-/full-rim-glasses-29.html /full-rim-glasses.html 301
 /full-rim-glasses-30.html /full-rim-glasses.html 301
 /full-rim-glasses-31.html /full-rim-glasses.html 301
 /full-rim-glasses-32.html /full-rim-glasses.html 301
