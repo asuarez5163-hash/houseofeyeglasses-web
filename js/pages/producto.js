@@ -143,7 +143,7 @@
   const subVal = (id, g) => (g.ids.length === 1 ? g.ids[0] : state.sub[id + '.' + g.key]);   // a group with one option is chosen by itself
   const subsFrom = ids => { const o = {}; for (const [id, gs] of Object.entries(SUBS)) for (const g of gs) { const hit = (ids || []).find(x => g.ids.includes(x)); if (hit) o[id + '.' + g.key] = hit; } return o; };
 
-  const freshRx = () => ({ path: 'now', od: { sph: '0.00', cyl: '0.00', axis: '' }, os: { sph: '0.00', cyl: '0.00', axis: '' }, add: '', pd: { mode: 'own', kind: 'two', od: '', os: '', total: '' }, doc: { name: '', phone: '' }, file: null, confirm: false });
+  const freshRx = () => ({ path: 'now', od: { sph: '0.00', cyl: '0.00', axis: '' }, os: { sph: '0.00', cyl: '0.00', axis: '' }, add: '', pd: { mode: 'own', kind: 'two', od: '', os: '', total: '' }, doc: { name: '', phone: '' }, file: null });
   const loadRx = src => {   // a saved package (maybe from an older shape of the form) → today's shape
     const rx = freshRx();
     if (!src || typeof src !== 'object') return rx;
@@ -155,7 +155,6 @@
     }
     if (src.doc && typeof src.doc === 'object') { rx.doc.name = src.doc.name || ''; rx.doc.phone = src.doc.phone || ''; }
     if (src.path === 'upload' && src.file && src.file.id) { rx.path = 'upload'; rx.file = { id: src.file.id, name: src.file.name || '', type: src.file.type || '', size: src.file.size || 0, ...(src.file.at ? { at: src.file.at } : {}) }; }
-    rx.confirm = !!src.confirm;
     return rx;
   };
   const ship0 = window.hoeCart && window.hoeCart.ship ? window.hoeCart.ship() : null;   // the ZIP the visitor already gave (one per cart)
@@ -722,7 +721,6 @@
         ${(state.use === 'progressive' || state.use === 'office') ? `<div class="rx-field rxf-one"><label for="rx-add">${T('rx.add')}</label><select class="rx-select" id="rx-add">${addOptions(rx.add)}</select></div>` : ''}`}
         ${pdBlock()}
         ${up ? '' : docBlock()}
-        <label class="rxf-confirm" data-press><input type="checkbox" id="rx-confirm"${rx.confirm ? ' checked' : ''}><span class="dot"></span><span>${T('rx.confirm')}</span></label>
         <p class="rxf-help"><a class="link-u" href="receta.html">${T('rx.howTo')}</a></p>`;
     }
     bodyEl(3).innerHTML = `<div class="cfg-body-in">${inner}${errBox(3)}</div>`;
@@ -744,7 +742,6 @@
       if (rx.doc.name.trim().length < 2) errs.push(T('rx.errDocName'));
       if (rx.doc.phone.replace(/\D/g, '').length < 10) errs.push(T('rx.errDocPhone'));
     }
-    if (!rx.confirm) errs.push(T('rx.errConfirm'));
     return errs;
   }
   // what goes to the cart: only the PD that was chosen (two numbers → also their sum as `total`, so a reader that knows only the total still shows a PD), the doctor only where it is asked
@@ -753,7 +750,7 @@
     const pd = rx.pd;
     if (pd.kind === 'one') rx.pd = { mode: 'own', kind: 'one', total: String(pd.total).replace(',', '.') };
     else rx.pd = { mode: 'own', kind: 'two', od: String(pd.od).replace(',', '.'), os: String(pd.os).replace(',', '.'), total: fmtMm(num(pd.od) + num(pd.os)) };
-    if (uploading() && rx.file && rx.file.id) return { path: 'upload', file: { id: rx.file.id, name: rx.file.name, type: rx.file.type, size: rx.file.size, ...(rx.file.at ? { at: rx.file.at } : {}) }, pd: rx.pd, confirm: rx.confirm };
+    if (uploading() && rx.file && rx.file.id) return { path: 'upload', file: { id: rx.file.id, name: rx.file.name, type: rx.file.type, size: rx.file.size, ...(rx.file.at ? { at: rx.file.at } : {}) }, pd: rx.pd };
     rx.path = 'now'; delete rx.file;
     if (!needsDoctor()) delete rx.doc; else { rx.doc.name = rx.doc.name.trim(); rx.doc.phone = rx.doc.phone.trim(); }
     return rx;
@@ -768,7 +765,6 @@
       renderLens();
     }
     if (el.id === 'rx-add') rx.add = el.value;
-    if (el.id === 'rx-confirm') rx.confirm = el.checked;
   });
   bodyEl(3).addEventListener('input', e => {
     const el = e.target;

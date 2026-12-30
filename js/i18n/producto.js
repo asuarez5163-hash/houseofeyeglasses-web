@@ -79,10 +79,9 @@ Object.assign(window.HOE_I18N.en, {
   "pd.s3": "Repeat three times and use the average.",
   "pd.sum": "Right + left is your total PD (an adult averages about 63 mm).",
   "pd.more": "Full guide (opens in a new tab)",
-  "rx.confirm": "My prescription is current",
   "rx.howTo": "How do I read my prescription?",
   "rx.errAxis": "{eye}: add the AXIS (1–180) when CYL is not 0.00.",
-  "rx.errAdd": "Add the ADD from your prescription.", "rx.errPd": "Type your PD (40–80 mm).", "rx.errConfirm": "Confirm your prescription is current.",
+  "rx.errAdd": "Add the ADD from your prescription.", "rx.errPd": "Type your PD (40–80 mm).",
   "rx.sumNone": "No prescription",
 });
 
@@ -155,9 +154,8 @@ Object.assign(window.HOE_I18N.es, {
   "pd.s3": "Repite tres veces y usa el promedio.",
   "pd.sum": "Derecho + izquierdo es tu DP total (un adulto promedia unos 63 mm).",
   "pd.more": "Guía completa (se abre en otra pestaña)",
-  "rx.confirm": "Mi receta está vigente",
   "rx.howTo": "¿Cómo leer mi receta?",
   "rx.errAxis": "{eye}: agrega el EJE (1–180) cuando CYL no es 0.00.",
-  "rx.errAdd": "Agrega el ADD de tu receta.", "rx.errPd": "Escribe tu DP (40–80 mm).", "rx.errConfirm": "Confirma que tu receta está vigente.",
+  "rx.errAdd": "Agrega el ADD de tu receta.", "rx.errPd": "Escribe tu DP (40–80 mm).",
   "rx.sumNone": "Sin receta",
 });
