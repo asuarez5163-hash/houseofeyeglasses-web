@@ -1,13 +1,13 @@
 {
- "v": "2026-12-31T07:51:52Z",
- "total": 12312,
+ "v": "2026-12-31T23:08:06Z",
+ "total": 12435,
  "chunks": {
-  "men": "data/c/men.39d407c5.json",
-  "women": "data/c/women.38d2c1c9.json",
-  "kids": "data/c/kids.70517416.json",
-  "sun": "data/c/sun.6c7e6c11.json"
+  "men": "data/c/men.070d91ae.json",
+  "women": "data/c/women.9b44b66c.json",
+  "kids": "data/c/kids.7e59e60d.json",
+  "sun": "data/c/sun.5fe49baa.json"
  },
- "search": "data/s/index.ab031993.json",
+ "search": "data/s/index.391a6fd5.json",
  "featured": [
   "HOE-K-58",
   "HOE-M-3648",
@@ -19,8 +19,8 @@
   "HOE-W-928",
   "HOE-M-3370",
   "HOE-M-752",
-  "HOE-M-924",
-  "HOE-W-723"
+  "HOE-W-723",
+  "HOE-M-924"
  ],
  "facets": {
   "brand": [
@@ -319,10 +319,10 @@
   }
  },
  "tryon": {
-  "kids": "data/t/kids.40a2c7b1.json",
-  "men": "data/t/men.e429bd4a.json",
-  "sun": "data/t/sun.d3c8dd9d.json",
-  "women": "data/t/women.d5b24fad.json"
+  "kids": "data/t/kids.ea9030cb.json",
+  "men": "data/t/men.1ca4e6fd.json",
+  "sun": "data/t/sun.55fc2bc6.json",
+  "women": "data/t/women.56f1f03b.json"
  },
  "fr": 1,
  "pages": 1
