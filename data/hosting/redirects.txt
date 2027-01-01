@@ -240,6 +240,7 @@
 /mens-rectangle-glasses-10.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-11.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-12.html /mens-rectangle-glasses.html 301
+/mens-rectangle-glasses-7.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-8.html /mens-rectangle-glasses.html 301
 /mens-rectangle-glasses-9.html /mens-rectangle-glasses.html 301
 /mens-round-glasses-2.html /mens-round-glasses.html 301
@@ -324,6 +325,7 @@
 /wide-glasses-11.html /wide-glasses.html 301
 /wide-glasses-12.html /wide-glasses.html 301
 /wide-glasses-13.html /wide-glasses.html 301
+/wide-glasses-3.html /wide-glasses.html 301
 /wide-glasses-4.html /wide-glasses.html 301
 /wide-glasses-5.html /wide-glasses.html 301
 /wide-glasses-6.html /wide-glasses.html 301
