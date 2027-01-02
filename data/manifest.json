@@ -1,8 +1,8 @@
 {
- "v": "2027-01-01T23:02:45Z",
+ "v": "2027-01-02T07:32:02Z",
  "total": 12393,
  "chunks": {
-  "men": "data/c/men.619e6d24.json",
+  "men": "data/c/men.79652c52.json",
   "women": "data/c/women.080b2827.json",
   "kids": "data/c/kids.4271714b.json",
   "sun": "data/c/sun.39f9b49a.json"
@@ -319,9 +319,9 @@
  },
  "tryon": {
   "kids": "data/t/kids.a7b9cb38.json",
-  "men": "data/t/men.af38c5f7.json",
+  "men": "data/t/men.eae6844e.json",
   "sun": "data/t/sun.55fc2bc6.json",
-  "women": "data/t/women.4d7c1830.json"
+  "women": "data/t/women.b50add5d.json"
  },
  "fr": 1,
  "pages": 1
