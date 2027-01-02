@@ -142,6 +142,7 @@
 /full-rim-glasses-62.html /full-rim-glasses.html 301
 /full-rim-glasses-63.html /full-rim-glasses.html 301
 /geometric-glasses-2.html /geometric-glasses.html 301
+/geometric-sunglasses-2.html /geometric-sunglasses.html 301
 /gold-glasses-3.html /gold-glasses.html 301
 /gold-glasses-4.html /gold-glasses.html 301
 /gold-glasses-5.html /gold-glasses.html 301
